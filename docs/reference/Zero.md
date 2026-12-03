@@ -1,6 +1,6 @@
 # Create a Zero Constraint
 
-Constrains an expression to equal zero elementwise: \\x = 0\\.
+Constrains an expression to equal zero elementwise: \\(x = 0\\).
 
 ## Usage
 

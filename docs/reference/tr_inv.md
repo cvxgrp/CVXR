@@ -1,6 +1,6 @@
 # Trace of matrix inverse
 
-Computes \\\mathrm{tr}(X^{-1})\\ for PSD matrix X.
+Computes \\(\mathrm{tr}(X^{-1})\\) for PSD matrix X.
 
 ## Usage
 
@@ -16,4 +16,4 @@ tr_inv(X)
 
 ## Value
 
-An expression representing \\\mathrm{tr}(X^{-1})\\
+An expression representing \\(\mathrm{tr}(X^{-1})\\)

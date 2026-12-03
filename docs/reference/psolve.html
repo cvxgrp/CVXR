@@ -13,7 +13,7 @@ solver_stats."><meta property="og:image" content="https://www.cvxgrp.org/CVXR/lo
 
     <a class="navbar-brand me-2" href="../index.html">CVXR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,7 +39,7 @@ solver_stats."><meta property="og:image" content="https://www.cvxgrp.org/CVXR/lo
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Solve a Convex Optimization Problem</h1>
-      <small class="dont-index">Source: <a href="https://github.com/cvxgrp/CVXR/blob/HEAD/R/142_problems_problem.R" class="external-link"><code>R/142_problems_problem.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/cvxgrp/CVXR/blob/HEAD/R/143_problems_problem.R" class="external-link"><code>R/143_problems_problem.R</code></a></small>
       <div class="d-none name"><code>psolve.Rd</code></div>
     </div>
 
@@ -64,6 +64,7 @@ dual values with <code><a href="dual_value.html">dual_value</a></code>, and solv
 <span>  enforce_dpp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  ignore_dpp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  solver_path <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  canon_backend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AUTO"</span>, <span class="st">"CPP"</span>, <span class="st">"COO"</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -79,7 +80,9 @@ dual values with <code><a href="dual_value.html">dual_value</a></code>, and solv
 <dt id="arg-solver">solver<a class="anchor" aria-label="anchor" href="#arg-solver"></a></dt>
 <dd><p>Character string naming the solver to use (e.g.,
 <code>"CLARABEL"</code>, <code>"SCS"</code>, <code>"OSQP"</code>, <code>"HIGHS"</code>),
-or <code>NULL</code> for automatic selection.</p></dd>
+or <code>NULL</code> for automatic selection (whether it tries installed
+commercial solvers first is a global option; see
+<code><a href="CVXR-options.html">CVXR-options</a></code>).</p></dd>
 
 
 <dt id="arg-gp">gp<a class="anchor" aria-label="anchor" href="#arg-gp"></a></dt>
@@ -132,6 +135,19 @@ with the per-solver error messages.  Cannot be combined with
 <code>solver</code>.  Mirrors CVXPY's <code>solver_path</code> argument.</p></dd>
 
 
+<dt id="arg-canon-backend">canon_backend<a class="anchor" aria-label="anchor" href="#arg-canon-backend"></a></dt>
+<dd><p>Canonicalization backend: <code>"AUTO"</code> (the default)
+to let CVXR choose, <code>"CPP"</code>, or <code>"COO"</code>.  With <code>"AUTO"</code>, a DPP
+problem whose parameters have 1000 or more entries in total is compiled
+with <code>"COO"</code>; every other problem uses the session default, which is
+<code>"CPP"</code> unless changed with
+<code>options(CVXR.default_canon_backend = "COO")</code> or the environment
+variable <code>CVXR_DEFAULT_CANON_BACKEND</code> (see <code><a href="CVXR-options.html">CVXR-options</a></code>
+and <code><a href="canon-backend-constants.html">canon-backend-constants</a></code>).
+The backend is fixed when a problem is first compiled for a solver; a
+later call that names a different one reuses that compilation.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Solver options passed to <code><a href="solver_opts.html">solver_opts()</a></code>.
 Includes chain-construction options (<code>use_quad_obj</code>), standard
@@ -151,7 +167,8 @@ For DQCP problems (<code>qcp = TRUE</code>), additional arguments include
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="Problem.html">Problem</a></code>, <code><a href="status.html">status</a></code>,
-<code><a href="solver_stats.html">solver_stats</a></code>, <code><a href="solver_default_param.html">solver_default_param</a></code></p></div>
+<code><a href="solver_stats.html">solver_stats</a></code>, <code><a href="solver_default_param.html">solver_default_param</a></code>,
+<code><a href="CVXR-options.html">CVXR-options</a></code></p></div>
     </div>
 
     <div class="section level2">

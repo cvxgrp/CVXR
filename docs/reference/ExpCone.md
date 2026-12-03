@@ -1,7 +1,7 @@
 # Create an Exponential Cone Constraint
 
-Constrains \\(x, y, z)\\ to lie in the exponential cone: \$\$K =
-\\(x,y,z) \mid y \exp(x/y) \le z,\\ y \> 0\\\$\$
+Constrains \\((x, y, z)\\) to lie in the exponential cone: \$\$K =
+\\{(x,y,z) \mid y \exp(x/y) \le z,\\; y \> 0\\}\$\$
 
 ## Usage
 

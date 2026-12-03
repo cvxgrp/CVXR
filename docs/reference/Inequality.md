@@ -1,7 +1,7 @@
 # Create an Inequality Constraint
 
 Constrains the left-hand side to be less than or equal to the right-hand
-side elementwise: \\lhs \le rhs\\. Typically created via the `<=`
+side elementwise: \\(lhs \le rhs\\). Typically created via the `<=`
 operator on CVXR expressions.
 
 ## Usage

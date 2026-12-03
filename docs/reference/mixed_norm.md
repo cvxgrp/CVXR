@@ -1,6 +1,6 @@
-# Mixed norm (\\L\_{p,q}\\ norm): column-wise p-norm, then q-norm
+# Mixed norm (\\(L\_{p,q}\\) norm): column-wise p-norm, then q-norm
 
-Mixed norm (\\L\_{p,q}\\ norm): column-wise p-norm, then q-norm
+Mixed norm (\\(L\_{p,q}\\) norm): column-wise p-norm, then q-norm
 
 ## Usage
 

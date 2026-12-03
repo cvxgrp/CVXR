@@ -47,8 +47,7 @@ test_that("the fixture really is below base solve()'s tolerance", {
 test_that("matrix_frac evaluates an ill-conditioned P, and warns", {
   B <- .ill_conditioned_B()
   expr <- matrix_frac(Constant(matrix(c(0, 1, 1), ncol = 1)), Constant(B))
-  expect_warning(value(expr), class = "matrixFracConditioning")
-  val <- suppressWarnings(value(expr))
+  expect_warning(val <- value(expr), class = "matrixFracConditioning")
   ## numpy on the identical matrix: -5.2394597073595286e-14
   expect_equal(as.numeric(val), -5.2394597073595286e-14, tolerance = 1e-6)
 })
@@ -103,7 +102,9 @@ test_that("the SLSEdesign shape solves end to end", {
   B <- bmat(list(list(1, matrix(0, 1, 2)), list(matrix(0, 2, 1), G2)))
   prob <- Problem(Minimize(matrix_frac(c(0, 1, 1), B)),
                   list(w >= 0, sum_entries(w) == 1))
-  val <- suppressWarnings(psolve(prob, solver = "SCS", reltol = 1e-6, abstol = 1e-6))
+  expect_warning(
+    val <- psolve(prob, solver = "SCS", reltol = 1e-6, abstol = 1e-6),
+    "Solution may be inaccurate")
   ## The SCS guard is ONLY that the solve completes and returns a number.
   ## SCS never converges here (100k iterations, `optimal_inaccurate` on
   ## every platform) and its terminal iterate is BLAS-dependent (-3.3e-09

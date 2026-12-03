@@ -174,9 +174,12 @@ test_that("OSQP respects custom solver options", {
   x <- Variable(2)
   prob <- Problem(Minimize(sum_squares(x - c(1, 2))),
                   list(x >= 0))
-  ## Solve with very few iterations (should hit max_iter)
-  result <- psolve(prob, solver = OSQP_SOLVER, verbose = FALSE,
-                   max_iter = 1L)
+  ## Solve with very few iterations (should hit max_iter). The status is
+  ## user_limit, so the solve warns, in CVXPY as here (measured on 1.9.4).
+  expect_warning(
+    result <- psolve(prob, solver = OSQP_SOLVER, verbose = FALSE,
+                     max_iter = 1L),
+    "Solution may be inaccurate")
   ## With only 1 iteration, likely won't converge
   ## Status should be user_limit (max_iter reached) or optimal_inaccurate
   status <- status(prob)

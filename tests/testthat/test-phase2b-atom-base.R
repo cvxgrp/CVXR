@@ -14,40 +14,13 @@
 # Atom and AffAtom are abstract. We create minimal concrete subclasses
 # for testing, implementing the required abstract generics.
 
-## Helper to build an AffAtom-like object with new_object()
-.make_affatom <- function(args, shape) {
-  args <- lapply(args, as_expr)
-  shape <- validate_shape(shape)
-  obj <- new_object(S7_object(),
-    id    = next_expr_id(),
-    .cache = new.env(parent = emptyenv()),
-    args  = args,
-    shape = shape
-  )
-  validate_arguments(obj)
-  obj
-}
-
-## Helper to build an Atom-like object with new_object()
-.make_atom <- function(args, shape) {
-  args <- lapply(args, as_expr)
-  shape <- validate_shape(shape)
-  obj <- new_object(S7_object(),
-    id    = next_expr_id(),
-    .cache = new.env(parent = emptyenv()),
-    args  = args,
-    shape = shape
-  )
-  validate_arguments(obj)
-  obj
-}
-
 ## A minimal AffAtom: identity function f(x) = x, shape = arg shape
 ## Increasing in arg 0, sign from args, affine.
 TestIdentityAtom <- new_class("TestIdentityAtom", parent = AffAtom, package = "CVXR",
   constructor = function(x) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
-    new_object(S7_object(),
+    .fast_new(TestIdentityAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x),
@@ -66,8 +39,9 @@ method(graph_implementation, TestIdentityAtom) <- function(x, arg_objs, shape, d
 ## Decreasing in arg 0, flips sign.
 TestNegAtom <- new_class("TestNegAtom", parent = AffAtom, package = "CVXR",
   constructor = function(x) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
-    new_object(S7_object(),
+    .fast_new(TestNegAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x),
@@ -91,8 +65,9 @@ method(graph_implementation, TestNegAtom) <- function(x, arg_objs, shape, data =
 ## Convex but NOT concave. Increasing for x >= 0, decreasing for x <= 0.
 TestSquareAtom <- new_class("TestSquareAtom", parent = Atom, package = "CVXR",
   constructor = function(x) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
-    obj <- new_object(S7_object(),
+    obj <- .fast_new(TestSquareAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x),
@@ -117,8 +92,9 @@ method(graph_implementation, TestSquareAtom) <- function(x, arg_objs, shape, dat
 ## A minimal concave (non-affine) atom: f(x) = -x^2 (scalar only)
 TestNegSquareAtom <- new_class("TestNegSquareAtom", parent = Atom, package = "CVXR",
   constructor = function(x) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
-    obj <- new_object(S7_object(),
+    obj <- .fast_new(TestNegSquareAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x),
@@ -144,8 +120,9 @@ method(graph_implementation, TestNegSquareAtom) <- function(x, arg_objs, shape, 
 ## This makes DCP fail for non-affine args.
 TestConvexNonMonotoneAtom <- new_class("TestConvexNonMonotoneAtom", parent = Atom, package = "CVXR",
   constructor = function(x) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
-    obj <- new_object(S7_object(),
+    obj <- .fast_new(TestConvexNonMonotoneAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x),
@@ -170,10 +147,11 @@ method(graph_implementation, TestConvexNonMonotoneAtom) <- function(x, arg_objs,
 ## A two-argument AffAtom: f(x, y) = x + y (same shape)
 TestAddAtom <- new_class("TestAddAtom", parent = AffAtom, package = "CVXR",
   constructor = function(x, y) {
+    if (FALSE) new_object(S7_object())  ## S7 static-check guard
     x <- as_expr(x)
     y <- as_expr(y)
     shape <- sum_shapes(list(x@shape, y@shape))
-    new_object(S7_object(),
+    .fast_new(TestAddAtom, S7_object(),
       id    = next_expr_id(),
       .cache = new.env(parent = emptyenv()),
       args  = list(x, y),

@@ -45,8 +45,8 @@ test_that(".lower_problem still reconstructs when lazy constraints exist", {
                 length(param_problem@constraints) + 1L)
 })
 
-## @cvxpy test_dqcp.py::TestDqcp::test_concave_frac -- end-to-end through the
-## fast path; the docs example that motivated D_PERF.9.
+## @cvxpy NONE -- R-specific: end-to-end guard of D_PERF.9 through the fast
+## path, on the docs example that motivated it (not CVXPY's test_concave_frac).
 test_that("concave-fractional solves through the fast path", {
   x <- Variable()
   problem <- Problem(Maximize(sqrt(x) / exp(x)))
@@ -55,7 +55,7 @@ test_that("concave-fractional solves through the fast path", {
   ## subproblems are marginally infeasible, and CLARABEL/MOSEK end in
   ## NumericalError there instead of certifying (CVXPY 1.9.2 fails
   ## identically with its default).  SCS and ECOS certify cleanly.
-  val <- suppressWarnings(psolve(problem, qcp = TRUE, solver = "SCS"))
+  val <- psolve(problem, qcp = TRUE, solver = "SCS")
   expect_true(status(problem) %in% SOLUTION_PRESENT)
   expect_equal(val, sqrt(0.5) * exp(-0.5), tolerance = 1e-3)
   expect_equal(as.numeric(value(x)), 0.5, tolerance = 1e-3)
@@ -66,7 +66,7 @@ test_that("concave-fractional solves through the fast path", {
 test_that("lazy-constraint DQCP problems still solve", {
   x <- Variable(5)
   problem <- Problem(Minimize(length_expr(x)), list(sum(x) >= 1))
-  val <- suppressWarnings(psolve(problem, qcp = TRUE, solver = "SCS"))
+  val <- psolve(problem, qcp = TRUE, solver = "SCS")
   expect_equal(val, 1)
   expect_true(status(problem) %in% SOLUTION_PRESENT)
 })

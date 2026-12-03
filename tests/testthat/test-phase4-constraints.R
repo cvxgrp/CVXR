@@ -899,23 +899,28 @@ test_that("All cones inherit from Cone and Constraint", {
 
 ## @cvxpy NONE
 test_that("constr_size generic dispatches on Constraint base", {
-  ## NonPos also gets constr_size via Constraint method
+  ## NonPos also gets constr_size via Constraint method. NonPos() is
+  ## deprecated and warns once per session; in this test and the two below,
+  ## "verbose" lifts the limit and the warning is asserted.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(c(3L, 1L))
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   expect_equal(constr_size(constr), 3L)
 })
 
 ## @cvxpy NONE
 test_that("is_dgp generic dispatches on Constraint base (FALSE)", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(c(3L, 1L))
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   expect_false(is_dgp(constr))
 })
 
 ## @cvxpy NONE
 test_that("save_dual_value generic dispatches on Constraint base", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(c(2L, 1L))
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   save_dual_value(constr, matrix(c(1, 2), 2, 1))
   dv <- value(constr@dual_variables[[1L]])
   expect_equal(as.numeric(dv), c(1, 2))

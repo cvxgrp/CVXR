@@ -1,7 +1,11 @@
-## MOSEK Warm-Start Tests
-## Tests for MOSEK warm-start support via solver cache (prob$sol).
-## NOTE: CVXPY does NOT implement MOSEK warm-start — this is an
-## R-specific enhancement using native Rmosek capabilities.
+## MOSEK with warm_start = TRUE
+## CVXPY 1.9.3 has no MOSEK warm start (mosek_conif.py takes solver_cache and
+## never reads it), and since 1.9.3.9120 neither has CVXR: the option is
+## accepted and ignored. CVXR's former warm start (85cc0551) passed the
+## previous solution to Rmosek; it changed no iteration count and no solution
+## in any measured case, and it failed when a recompiled problem changed its
+## cone sizes (notes/reduced_mat_stage6_2026-11-16.md, section 7.2). These
+## tests check the answers of solves made with warm_start = TRUE.
 
 skip_if_not_installed("Rmosek")
 
@@ -83,7 +87,7 @@ test_that("MOSEK cold solve after warm solve works", {
 # ── Independent caches per Problem ───────────────────────────────────────────
 
 ## @cvxpy NONE
-test_that("MOSEK warm-start: two Problems have independent caches", {
+test_that("MOSEK warm-start: two Problems solved in turn", {
   x1 <- Variable(2)
   prob1 <- Problem(Minimize(sum_entries(x1)), list(x1 >= 1))
 
@@ -144,4 +148,28 @@ test_that("MOSEK warm-start: conic path with parameter changes", {
   r4 <- psolve(prob, solver = "MOSEK", warm_start = TRUE)
   expect_equal(r4, 4, tolerance = 1e-4)
   expect_equal(as.numeric(value(x)), c(1, 2), tolerance = 1e-3)
+})
+
+# ── Recompiled problem whose cone sizes change ───────────────────────────────
+
+## @cvxpy NONE
+test_that("MOSEK warm-start: re-solve after the cone sizes change", {
+  ## quad_form(x, P) with P a parameter is recompiled on every solve and the
+  ## zero eigenvalue of P is dropped, so the second-order cone has 4 rows at
+  ## diag(1, 0, 1) and 5 at diag(3), with 4 variables both times. The former
+  ## warm start passed the old solution and Rmosek refused it ("Numeric
+  ## 'doty' has the wrong dimensions"), reported as "Solver MOSEK failed".
+  skip_if_not_installed("Rmosek")
+  x <- Variable(3)
+  P <- Parameter(c(3, 3), PSD = TRUE)
+  prob <- Problem(Minimize(quad_form(x, P) + sum(x)), list(x >= -1))
+  steps <- list(list(M = base::diag(c(1, 0, 1)), v = -1.5),
+                list(M = base::diag(3), v = -0.75),
+                list(M = base::diag(c(1, 0, 1)), v = -1.5))
+  for (st in steps) {
+    value(P) <- st$M
+    val <- psolve(prob, solver = "MOSEK", warm_start = TRUE, ignore_dpp = TRUE)
+    expect_equal(status(prob), OPTIMAL)
+    expect_equal(val, st$v, tolerance = 1e-5)
+  }
 })

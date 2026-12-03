@@ -58,7 +58,9 @@ test_that("DGP: the deprecated get_problem_data() takes the same cached path", {
   psolve(g$prob, solver = "CLARABEL", gp = TRUE)
   value(g$a) <- 2
   value(g$b) <- 3
-  suppressWarnings(invisible(get_problem_data(g$prob, solver = "CLARABEL", gp = TRUE)))
+  rlang::reset_warning_verbosity("cvxr_get_problem_data_deprecated")
+  expect_warning(get_problem_data(g$prob, solver = "CLARABEL", gp = TRUE),
+                 "deprecated")
   v2 <- psolve(g$prob, solver = "CLARABEL", gp = TRUE)
   expect_equal(v2, 2 * sqrt(6), tolerance = 1e-5)
 })

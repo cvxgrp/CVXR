@@ -247,11 +247,14 @@ test_that("equality violation: returns abs(lhs - rhs)", {
 ## @cvxpy test_constraints.py::TestConstraints::test_nonneg
 test_that("NonPos violation: returns L2 norm (scalar)", {
   ## CVXPY: NonPos(x-z) with x=[3,1,2], z=[2,2,2] → violation=1.0
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where the constraint is built.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
   z <- Variable(3)
   save_leaf_value(x, matrix(c(3, 1, 2), 3, 1))
   save_leaf_value(z, matrix(c(2, 2, 2), 3, 1))
-  np_constr <- NonPos(x - z)
+  expect_warning(np_constr <- NonPos(x - z), class = "CvxpyDeprecationWarning")
   viol <- violation(np_constr)
   expect_equal(viol, 1.0)
   expect_length(viol, 1)
@@ -438,8 +441,9 @@ test_that("equality expr_name format", {
 
 ## @cvxpy NONE
 test_that("NonPos expr_name format", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3, name = "x")
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   nm <- expr_name(constr)
   expect_true(grepl("<= 0", nm))
 })

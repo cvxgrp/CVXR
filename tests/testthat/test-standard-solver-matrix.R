@@ -796,7 +796,15 @@ test_that("AllSolvers: MIP solvers handle integer variables correctly", {
     if (requireNamespace(mi_pkgs[i], quietly = TRUE)) {
       x_fresh <- Variable(integer = TRUE)
       p <- Problem(Maximize(x_fresh), list(x_fresh <= 3.5, x_fresh >= 0))
-      val <- psolve(p, solver = mi_solvers[i])
+      if (mi_solvers[i] == "ECOS_BB") {
+        ## ECOSolveR 0.6.2's branch and bound runs to MI_MAX_ITERS on this
+        ## problem (exit flag 10, optimal_inaccurate), so the solve warns; the
+        ## answer is right. python-ecos 2.0.14 returns flag 0 (measured).
+        expect_warning(val <- psolve(p, solver = mi_solvers[i]),
+                       "Solution may be inaccurate")
+      } else {
+        val <- psolve(p, solver = mi_solvers[i])
+      }
       expect_equal(val, 3.0, tolerance = 1e-3,
                    label = paste(mi_solvers[i], "MIP objective"))
       tested <- TRUE
@@ -840,8 +848,10 @@ test_that("CPLEX: lp_2", {
 test_that("CPLEX: lp_3 (unbounded)", {
   skip_if_not_installed("Rcplex")
   h <- sth_lp_3()
-  psolve(h$prob, solver = "CPLEX")
-  ## CPLEX may return "infeasible_or_unbounded" for unbounded LPs
+  ## CPLEX returns "infeasible_or_unbounded" for this unbounded LP, and the
+  ## solve warns that the solver cannot tell which.
+  expect_warning(psolve(h$prob, solver = "CPLEX"),
+                 "either infeasible or unbounded")
   expect_true(status(h$prob) %in% c("unbounded", "infeasible_or_unbounded"))
 })
 
@@ -1198,7 +1208,11 @@ test_that("ECOS_BB: mi_lp_2 (knapsack)", {
 test_that("ECOS_BB: mi_lp_5", {
   skip_if_not_installed("ECOSolveR")
   h <- sth_mi_lp_5()
-  verify_obj(h$prob, h$expect_obj, 1e-3, "ECOS_BB")
+  ## ECOSolveR 0.6.2's branch and bound runs to its iteration limit here, so
+  ## the solve warns (see "AllSolvers: MIP solvers handle integer variables
+  ## correctly").
+  expect_warning(verify_obj(h$prob, h$expect_obj, 1e-3, "ECOS_BB"),
+                 "Solution may be inaccurate")
 })
 
 ## @cvxpy test_conic_solvers.py::TestECOS_BB::test_ecos_bb_mi_socp_1
@@ -1399,8 +1413,12 @@ test_that("GUROBI: time_limit_no_solution", {
                   list(sum_entries(x) <= n / 2))
   ## Set TimeLimit to nearly zero
   ## Use expect_no_error: with a near-zero time limit, Gurobi may return
-  ## any status (optimal if fast enough, or solver_error/infeasible)
-  expect_no_error(psolve(prob, solver = "GUROBI", TimeLimit = 1e-6))
+  ## any status (optimal if fast enough, or solver_error/infeasible). Measured:
+  ## the limit is hit with no solution, the status is infeasible_inaccurate,
+  ## and the solve warns.
+  expect_warning(
+    expect_no_error(psolve(prob, solver = "GUROBI", TimeLimit = 1e-6)),
+    "Solution may be inaccurate")
 })
 
 # ══════════════════════════════════════════════════════════════════

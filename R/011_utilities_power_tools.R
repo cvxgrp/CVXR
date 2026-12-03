@@ -41,26 +41,29 @@
 
 #' Get the maximum denominator from a bigq vector
 #' @param tup A bigq vector
-#' @returns Integer -- the maximum denominator
+#' @returns The maximum denominator, a double: exact for any power of 2 and
+#'   for any value up to 2^53
 #' @noRd
 get_max_denom <- function(tup) {
-  tup <- as.bigq(tup)
-  n <- length(tup)
-  max(vapply(seq_len(n), function(i) as.integer(denominator(tup[i])), integer(1)))
+  ## CVXPY: get_max_denom(tup) in power_tools.py:643
+  as.numeric(max(denominator(as.bigq(tup))))
 }
 
 #' First power of 2 >= n
 #'
-#' @param n Non-negative integer
-#' @returns Integer -- smallest power of 2 that is >= n
+#' @param n Non-negative number, or a bigz
+#' @returns The smallest power of 2 that is >= n: a bigz for a bigz `n`,
+#'   otherwise a double (exact, being a power of 2)
 #' @noRd
 next_pow2 <- function(n) {
-  ## CVXPY: next_pow2(n) in power_tools.py
-  n <- as.integer(n)
-  if (n <= 0L) return(1L)
-  if (is_power2(n)) return(n)
-  ## 2^ceil(log2(n)) -- safe for n up to ~2^30
-  as.integer(2L^as.integer(ceiling(log2(n))))
+  ## CVXPY: next_pow2(n) in power_tools.py:492-512. Python's int has no size
+  ## limit; the bit length is taken on a bigz so that n of any size is exact.
+  if (n <= 0) return(1)
+  m <- as.bigz(n)  # int(n): truncates
+  n2 <- as.bigz(2L)^(if (m == 0L) 0L else sizeinbase(m, 2L))
+  ## `n2 >> 1 == n`; a fractional n is never equal (gmp's == would truncate it)
+  res <- if (n2 %/% 2L == m && (is.bigz(n) || n == floor(n))) m else n2
+  if (is.bigz(n)) res else as.numeric(res)
 }
 
 #' Test if a number is a positive integer power of 2
@@ -71,22 +74,23 @@ next_pow2 <- function(n) {
 is_power2 <- function(num) {
   ## CVXPY: is_power2(num) in power_tools.py:175
   ## Must be integer-valued, positive, and n & (n-1) == 0
-  ## RECORDED DIVERGENCE (ADR D_PORT.14): upstream requires numbers.Integral, so
+  ## RECORDED DIVERGENCE (ADR D_PORT.20): upstream requires numbers.Integral, so
   ## a float exponent (2.0, a Parameter's value, and every p_used of a plain
   ## Power, power.py:185) is never a power of 2 there. R's literal 2 is a double,
   ## so an integer-valued double is accepted here. Measured against CVXPY 1.9.3
   ## (repro 42): with approx = FALSE upstream treats x^2 as increasing and solves
   ## min power(exp(x) - 3, 2) s.t. x <= 0 to a wrong "optimal" 7.93 (true min 4);
   ## CVXR rejects it as not DCP. Also no spurious x >= 0 domain for p = 2.0.
+  ## Any size, as upstream's int: a bigz is compared with 2^(bit length - 1);
+  ## a double is a power of 2 exactly when it equals 2^round(log2(num)).
   if (is.bigz(num)) {
-    if (num <= 0L) return(FALSE)
-    n <- as.integer(num)
-    return(bitwAnd(n, n - 1L) == 0L)
+    if (length(num) != 1L || is.na(num) || num <= 0L) return(FALSE)
+    return(num == as.bigz(2L)^(sizeinbase(num, 2L) - 1L))
   }
-  is.numeric(num) && length(num) == 1L &&
+  is.numeric(num) && length(num) == 1L && is.finite(num) &&
     num > 0 &&
-    num == as.integer(num) &&
-    bitwAnd(as.integer(num), as.integer(num) - 1L) == 0L
+    num == floor(num) &&
+    num == 2^round(log2(num))
 }
 
 #' Limit the denominator of a bigq fraction (CPython algorithm)
@@ -155,16 +159,16 @@ is_power2 <- function(num) {
 #' @returns Logical
 #' @noRd
 is_dyad <- function(frac) {
-  ## CVXPY: is_dyad(frac) in power_tools.py
+  ## CVXPY: is_dyad(frac) in power_tools.py:178-202 (denominators of any size)
   if (is.integer(frac) || is.bigz(frac)) {
     return(frac >= 0L)
   }
   if (is.bigq(frac)) {
-    return(frac >= 0L && is_power2(as.integer(denominator(frac))))
+    return(frac >= 0L && is_power2(denominator(frac)))
   }
   ## Plain numeric: must be non-negative integer
   if (is.numeric(frac) && length(frac) == 1L) {
-    return(frac >= 0 && frac == as.integer(frac))
+    return(is.finite(frac) && frac >= 0 && frac == floor(frac))
   }
   FALSE
 }
@@ -207,23 +211,28 @@ is_dyad_weight <- function(w) {
 #' @returns A bigq vector summing to 1
 #' @noRd
 make_frac <- function(a, denom) {
-  ## CVXPY: make_frac(a, denom) in power_tools.py
+  ## CVXPY: make_frac(a, denom) in power_tools.py:413-436. The products and
+  ## errors are doubles, as numpy's; the counts are bigz (upstream's ints have
+  ## no size limit), so any denom is exact.
   if (is.list(a)) {
     a_num <- vapply(a, function(v) as.numeric(v), numeric(1))
   } else {
     a_num <- as.numeric(a)
   }
   a_norm <- a_num / sum(a_num)
-  b <- as.integer(floor(denom * a_norm))
-  err <- b / denom - a_norm
+  dn <- as.numeric(denom)
+  b <- floor(dn * a_norm)
+  err <- b / dn - a_norm
 
+  b <- as.bigz(b)
+  denom <- as.bigz(denom)
   remainder <- as.integer(denom - sum(b))
   if (remainder > 0L) {
     inds <- order(err)[seq_len(remainder)]
     b[inds] <- b[inds] + 1L
   }
 
-  as.bigq(b, as.integer(denom))
+  as.bigq(b, denom)
 }
 
 #' Return the dyadic completion of a weight vector
@@ -235,13 +244,14 @@ make_frac <- function(a, denom) {
 #' @returns A bigq vector with all dyadic elements, summing to 1
 #' @noRd
 dyad_completion <- function(w) {
-  ## CVXPY: dyad_completion(w) in power_tools.py
+  ## CVXPY: dyad_completion(w) in power_tools.py:438-470 (bigz denominators,
+  ## of any size, as upstream's ints)
   w <- as.bigq(w)
-  n <- length(w)
 
   ## Find non-dyadic denominators
-  denoms <- vapply(seq_len(n), function(i) as.integer(denominator(w[i])), integer(1))
-  non_dyad <- denoms[!vapply(denoms, is_power2, logical(1))]
+  denoms <- denominator(w)
+  non_dyad <- denoms[!vapply(seq_along(denoms), function(i) is_power2(denoms[i]),
+                             logical(1))]
 
   if (length(non_dyad) > 0L) {
     d <- max(non_dyad)
@@ -297,12 +307,14 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
     cli_abort("Input {.arg a} must be numeric, bigq, or a list.")
   }
 
-  if (!is.numeric(max_denom) || length(max_denom) != 1L ||
-      max_denom <= 0 || max_denom != as.integer(max_denom)) {
+  ## Any positive whole number, as upstream's int (power_tools.py:387-388);
+  ## from here on a double power of 2, compared exactly with bigz denominators.
+  if (!is.numeric(max_denom) || length(max_denom) != 1L || !is.finite(max_denom) ||
+      max_denom <= 0 || max_denom != floor(max_denom)) {
     cli_abort("{.arg max_denom} must be a positive integer.")
   }
 
-  max_denom <- next_pow2(as.integer(max_denom))
+  max_denom <- next_pow2(max_denom)
 
   ## --- Compute weight fractions ---
   if (force_dyad) {
@@ -312,8 +324,7 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
     a_bigq <- do.call(c, lapply(a_list, as.bigq))
     total <- sum(a_bigq)
     w_frac <- a_bigq / total
-    d_max <- get_max_denom(w_frac)
-    if (d_max > max_denom) {
+    if (max(denominator(w_frac)) > max_denom) {
       cli_abort(.EXCEED_DENOM_MSG)
     }
   } else {
@@ -330,7 +341,7 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
 
   ## --- Dyadic completion ---
   w_dyad <- dyad_completion(w_frac)
-  if (get_max_denom(w_dyad) > max_denom) {
+  if (max(denominator(w_dyad)) > max_denom) {
     cli_abort(.EXCEED_DENOM_MSG)
   }
 
@@ -342,19 +353,22 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
 #' Greedy bit-peeling: double parent, peel bits into child1 until child1 sums to 1.
 #' Basis vectors (contain a 1 entry) return empty list (cannot be split).
 #'
-#' @param w_dyad A bigq dyadic weight vector
-#' @returns list(child1, child2) as bigq vectors, or list() for basis vectors
+#' @param w_dyad A dyadic weight vector: bigq, or double (see decompose())
+#' @returns list(child1, child2) of the same type, or list() for basis vectors
 #' @noRd
 .split_dyad <- function(w_dyad) {
-  ## CVXPY: split(w_dyad) in power_tools.py (renamed to avoid base::split conflict)
+  ## CVXPY: split(w_dyad) in power_tools.py:581-610 (renamed to avoid base::split)
+  ## Takes a bigq vector or a double vector and returns children of the same
+  ## type. decompose() passes doubles (ADR D_PERF.16). `bit` is a power of 2,
+  ## held as a double; bigq arithmetic with it is exact.
   n <- length(w_dyad)
 
   ## Basis vector check
   if (any(w_dyad == 1L)) return(list())
 
-  bit <- as.bigq(1L)
-  child1 <- as.bigq(rep(0L, n))
-  child2 <- as.bigq(2L) * w_dyad  # double the parent
+  bit <- 1
+  child1 <- w_dyad * 0
+  child2 <- 2 * w_dyad  # double the parent
 
   repeat {
     for (ind in seq_len(n)) {
@@ -362,11 +376,11 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
         child2[ind] <- child2[ind] - bit
         child1[ind] <- child1[ind] + bit
       }
-      if (sum(child1) == as.bigq(1L)) {
+      if (sum(child1) == 1) {
         return(list(child1, child2))
       }
     }
-    bit <- bit / as.bigq(2L)
+    bit <- bit / 2
   }
 }
 
@@ -380,10 +394,30 @@ fracify <- function(a, max_denom = 1024L, force_dyad = FALSE) {
 #' @returns List with `keys` (list of bigq vectors) and `children` (list of child pairs)
 #' @noRd
 decompose <- function(w_dyad) {
-  ## CVXPY: decompose(w_dyad) in power_tools.py
+  ## CVXPY: decompose(w_dyad) in power_tools.py:613-634
   w_dyad <- as.bigq(w_dyad)
   if (!is_dyad_weight(w_dyad)) {
     cli_abort("Input must be a dyadic weight vector, got: {prettytuple(w_dyad)}.")
+  }
+
+  ## RECORDED DIVERGENCE (ADR D_PERF.16): upstream splits tuples of Fractions.
+  ## Here the tuples are doubles whenever every denominator is at most 2^50,
+  ## and the tree goes back to bigq once, at the end. That is exact: with
+  ## denominators 2^K, K <= 50, every value the split makes is a multiple of
+  ## 2^-K between 0 and 2, an integer below 2^(K+2) times a power of 2, which a
+  ## double holds exactly; the split adds, subtracts, doubles, halves and
+  ## compares such values, and every result is again one. Larger denominators
+  ## (max_denom above 2^50) keep the exact bigq split. Why: a bigq element
+  ## read or write decodes the whole vector (gmp stores it as raw bytes), and
+  ## the split does a few per entry per bit; on the geo_mean benchmark one
+  ## call took 47 ms with bigq and 2.3 ms here.
+  in_dbl <- max(denominator(w_dyad)) <= 2^50
+  if (in_dbl) {
+    root <- as.double(w_dyad)
+    key_of <- function(tup) paste(sprintf("%a", tup), collapse = ",")
+  } else {
+    root <- w_dyad
+    key_of <- .bigq_to_key
   }
 
   keys <- list()
@@ -391,11 +425,11 @@ decompose <- function(w_dyad) {
   seen <- new.env(hash = TRUE, parent = emptyenv())
 
   ## BFS queue
-  todo <- list(w_dyad)
+  todo <- list(root)
   i <- 1L
   while (i <= length(todo)) {
     tup <- todo[[i]]
-    key_str <- .bigq_to_key(tup)
+    key_str <- key_of(tup)
 
     if (!exists(key_str, envir = seen, inherits = FALSE)) {
       assign(key_str, TRUE, envir = seen)
@@ -410,6 +444,10 @@ decompose <- function(w_dyad) {
     i <- i + 1L
   }
 
+  if (in_dbl) {
+    keys <- lapply(keys, as.bigq)
+    children <- lapply(children, function(ch) lapply(ch, as.bigq))
+  }
   list(keys = keys, children = children)
 }
 
@@ -509,7 +547,7 @@ prettytuple <- function(tup) {
 prettydict <- function(d) {
   ## CVXPY: prettydict(d) in power_tools.py
   ## Sort keys by max_denom desc
-  max_denoms <- vapply(d$keys, get_max_denom, integer(1))
+  max_denoms <- vapply(d$keys, get_max_denom, numeric(1))
   key_order <- order(max_denoms, decreasing = TRUE)
 
   result <- ""
@@ -556,9 +594,12 @@ pow_high <- function(p, max_denom = 1024L, approx = TRUE) {
     )
     inv_p <- as.bigq(1L) / p_frac
     w <- .bigq_vec(p_frac, as.bigq(1L) - p_frac)
-    ## If 1/p is integer, return int; otherwise return bigq
+    ## If 1/p is integer, return int; otherwise return bigq. An R integer
+    ## when it fits, else a double (upstream's int(1/p) has no size limit).
     if (denominator(inv_p) == 1L) {
-      return(list(p = as.integer(numerator(inv_p)), w = w))
+      p_int <- numerator(inv_p)
+      p_int <- if (p_int <= .Machine$integer.max) as.integer(p_int) else as.numeric(p_int)
+      return(list(p = p_int, w = w))
     }
     return(list(p = inv_p, w = w))
   }

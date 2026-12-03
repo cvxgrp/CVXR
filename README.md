@@ -27,7 +27,7 @@ into standard conic form and passed to an appropriate backend solver.
 
 This version is a ground-up rewrite built on the
 [S7](https://rconsortium.github.io/S7/) object system, designed to
-mirror CVXPY 1.9.1 closely. It is **~4–5x faster** than the previous
+mirror CVXPY 1.9.4 closely. It is **~10x faster** than the previous
 S4-based release, ships with 15 solvers (4 built-in), and supports DCP,
 DGP, DQCP, disciplined nonlinear programming (DNLP), complex variables,
 mixed-integer programming, warm-starting, and a derivative /

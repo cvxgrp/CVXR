@@ -350,10 +350,13 @@ test_that("Gurobi time limit with no solution does not error", {
   x <- Variable(2)
   prob <- Problem(Minimize(x[1]), list(x[1] >= 1))
 
-  ## Solve with TimeLimit=0 — should not throw an error
-  expect_no_error({
-    psolve(prob, solver = "GUROBI", TimeLimit = 0.0)
-  })
+  ## Solve with TimeLimit=0 — should not throw an error. The limit is hit with
+  ## no solution (infeasible_inaccurate), so the solve warns.
+  expect_warning(
+    expect_no_error({
+      psolve(prob, solver = "GUROBI", TimeLimit = 0.0)
+    }),
+    "Solution may be inaccurate")
 
   ## Solver stats should be returned regardless of status
   stats <- solver_stats(prob)

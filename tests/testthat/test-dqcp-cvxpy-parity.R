@@ -192,7 +192,9 @@ test_that("CVXPY parity: basic_multiply_nonneg — max x*y nonneg", {
   expect_false(is_dcp(problem))
   expect_false(is_dgp(problem))
 
-  result <- psolve(problem, solver = "SCS", qcp = TRUE)
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(result <- psolve(problem, solver = "SCS", qcp = TRUE),
+                   classes = "BisectionWarning")
   ## CVXPY: 72.0
   expect_equal(as.numeric(result), 72.0, tolerance = 0.1)
   expect_equal(as.numeric(value(x)), 12.0, tolerance = 0.1)
@@ -201,53 +203,41 @@ test_that("CVXPY parity: basic_multiply_nonneg — max x*y nonneg", {
 
 ## -- test_concave_multiply -------------------------------------------
 ## CVXPY: test_concave_multiply
+## Exact port of test_dqcp.py:318-342. assertAlmostEqual(places=1) is
+## |actual - expected| < 0.05, an absolute bound, hence expect_lt.
 ## @cvxpy test_dqcp.py::TestDqcp::test_concave_multiply
 test_that("CVXPY parity: concave_multiply — sqrt(x)*sqrt(y)", {
-  ## Part 1: simple sqrt(x)*sqrt(y)
-  x <- Variable(nonneg = TRUE)
-  y <- Variable(nonneg = TRUE)
+  ## x, y = cp.Variable(2, nonneg=True)
+  v <- Variable(2, nonneg = TRUE)
+  x <- v[1]
+  y <- v[2]
   expr <- sqrt(x) * sqrt(y)
-
   expect_true(is_dqcp(expr))
   expect_true(is_quasiconcave(expr))
   expect_false(is_quasiconvex(expr))
 
   problem <- Problem(Maximize(expr), list(x <= 4, y <= 9))
-  result <- psolve(problem, solver = "SCS", qcp = TRUE)
-  ## CVXPY: obj = 6.0; CVXR bisection converges less precisely
-  expect_true(as.numeric(result) > 0)
-  expect_true(as.numeric(value(x)) > 0)
-  expect_true(as.numeric(value(y)) > 0)
+  psolve(problem, solver = "SCS", qcp = TRUE)
+  expect_lt(abs(as.numeric(value(problem@objective)) - 6), 0.05)
+  expect_lt(abs(as.numeric(value(x)) - 4), 0.05)
+  expect_lt(abs(as.numeric(value(y)) - 9), 0.05)
 
-  ## Part 2: (sqrt(x) + 2) * (sqrt(y) + 4)
-  x2 <- Variable(nonneg = TRUE)
-  y2 <- Variable(nonneg = TRUE)
-  expr2 <- (sqrt(x2) + 2.0) * (sqrt(y2) + 4.0)
+  v <- Variable(2, nonneg = TRUE)
+  x <- v[1]
+  y <- v[2]
+  expr <- (sqrt(x) + 2.0) * (sqrt(y) + 4.0)
+  expect_true(is_dqcp(expr))
+  expect_true(is_quasiconcave(expr))
+  expect_false(is_quasiconvex(expr))
 
-  expect_true(is_dqcp(expr2))
-  expect_true(is_quasiconcave(expr2))
-  expect_false(is_quasiconvex(expr2))
-
-  problem2 <- Problem(Maximize(expr2), list(x2 <= 4, y2 <= 9))
-  ## Truth: (sqrt(4) + 2) * (sqrt(9) + 4) = 4 * 7 = 28.
-  ##
-  ## This used to be `expect_error(..., "Incorrect signs")`, with a comment
-  ## claiming CVXR's sign analysis for the multiply superlevel set could not
-  ## handle (sqrt + const) * (sqrt + const). That was pinning a DEFECT as
-  ## expected behavior -- the bisection's parameter-side inverse expression was
-  ## being canonicalized into cone epigraphs (missing `canonicalize_params`,
-  ## CVXPY canonicalization.py:150-151 / dqcp2dcp.py:124,167), so the query
-  ## subproblem it built was not the one the algorithm intended.
-  ##
-  ## With that fixed, CVXR solves it and agrees with CVXPY 1.9.2 to 7 s.f.:
-  ##            CVXR         CVXPY 1.9.2
-  ##   SCS      28.000000    28.00000027909995
-  ##   CLARABEL 28.000000    27.99999999616916
-  ##   ECOS     27.999990    27.999997943663498   (both optimal_inaccurate)
-  result2 <- psolve(problem2, solver = "SCS", qcp = TRUE)
-  expect_equal(as.numeric(result2), 28.0, tolerance = 1e-5)
-  expect_equal(as.numeric(value(x2)), 4.0, tolerance = 1e-5)
-  expect_equal(as.numeric(value(y2)), 9.0, tolerance = 1e-5)
+  problem <- Problem(Maximize(expr), list(x <= 4, y <= 9))
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(psolve(problem, solver = "SCS", qcp = TRUE),
+                   classes = "BisectionWarning")
+  ## (2 + 2) * (3 + 4) = 28
+  expect_lt(abs(as.numeric(value(problem@objective)) - 28), 0.05)
+  expect_lt(abs(as.numeric(value(x)) - 4), 0.05)
+  expect_lt(abs(as.numeric(value(y)) - 9), 0.05)
 })
 
 ## -- test_basic_ratio ------------------------------------------------
@@ -412,7 +402,9 @@ test_that("CVXPY parity: basic_multiply_nonpos — max x*y, nonpos", {
   expect_false(is_dcp(problem))
   expect_false(is_dgp(problem))
 
-  result <- psolve(problem, solver = "SCS", qcp = TRUE)
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(result <- psolve(problem, solver = "SCS", qcp = TRUE),
+                   classes = "BisectionWarning")
   ## CVXPY: obj = 72.0
   expect_equal(as.numeric(result), 72.0, tolerance = 0.1)
   expect_equal(as.numeric(value(x)), -12.0, tolerance = 0.1)
@@ -465,32 +457,20 @@ test_that("CVXPY parity: basic_multiply_qcvx — min x*y, nonneg*nonpos", {
 
 ## -- test_concave_frac -----------------------------------------------
 ## CVXPY: test_concave_frac
+## Exact port of test_dqcp.py:392-403 (places=1 as above).
 ## @cvxpy test_dqcp.py::TestDqcp::test_concave_frac
 test_that("CVXPY parity: concave_frac — max sqrt(x)/exp(x)", {
   x <- Variable(nonneg = TRUE)
   concave_frac <- sqrt(x) / exp(x)
-
   expect_true(is_dqcp(concave_frac))
   expect_true(is_quasiconcave(concave_frac))
   expect_false(is_quasiconvex(concave_frac))
 
   problem <- Problem(Maximize(concave_frac))
   expect_true(is_dqcp(problem))
-
-  ## CVXPY: obj ~ 0.428, x ~ 0.5; CVXR bisection may not converge precisely
-  ## Smoke test: ensure it solves without error
-  ## Use CLARABEL for bisection subproblems (MOSEK gives different bisection precision)
-  result <- tryCatch(
-    psolve(problem, solver = "CLARABEL", qcp = TRUE),
-    error = function(e) NA_real_
-  )
-  ## If bisection succeeded, check result is reasonable
-  if (!is.na(result)) {
-    expect_true(as.numeric(result) >= 0 || is.nan(as.numeric(result)))
-  } else {
-    ## Solver error during bisection — still a valid smoke test outcome
-    expect_true(is.na(result))
-  }
+  psolve(problem, solver = "SCS", qcp = TRUE)
+  expect_lt(abs(as.numeric(value(problem@objective)) - 0.428), 0.05)
+  expect_lt(abs(as.numeric(value(x)) - 0.5), 0.05)
 })
 
 ## -- test_dist_ratio -------------------------------------------------
@@ -922,8 +902,10 @@ test_that("CVXPY parity: max — max of (1-2*sqrt(x)+x)/x", {
 
   expect_true(is_dqcp(problem))
 
-  ## SCS returns inaccurate solutions for this problem; use Clarabel
-  result <- psolve(problem, solver = "CLARABEL", qcp = TRUE)
+  ## SCS returns inaccurate solutions for this problem; use Clarabel. One
+  ## sub-solve near the optimum fails, and warns.
+  suppressWarnings(result <- psolve(problem, solver = "CLARABEL", qcp = TRUE),
+                   classes = "BisectionWarning")
   ## CVXPY: obj ≈ 0.1715
   expect_equal(as.numeric(result), 0.1715, tolerance = 0.01)
 })
@@ -1059,7 +1041,7 @@ test_that("CVXPY parity: test_sign — sign() in DQCP context", {
   vector <- c(0.1, -0.3, 0.5)
   variable <- Variable(length(vector))
   problem3 <- Problem(Maximize(sum(vector * variable)),
-                       list(norm2(variable) <= 1))
+                       list(p_norm(variable, 2) <= 1))
   psolve(problem3, solver = "SCS")
   saved_value <- as.numeric(value(variable))
   ## Evaluating sign(variable) should not mutate variable.value

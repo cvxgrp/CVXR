@@ -179,7 +179,7 @@ test_that("DPP: non-DPP problem does NOT cache param_prog", {
   x <- Variable()
   prob <- Problem(Minimize(p1 * p2 * x), list(x >= 1))
 
-  psolve(prob)
+  expect_warning(psolve(prob), class = "DPPWarning")
   ## Non-DPP: EvalParams is used, no tensor caching
   expect_null(prob@.cache$param_prog)
 })

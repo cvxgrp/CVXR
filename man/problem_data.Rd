@@ -10,6 +10,7 @@ problem_data(
   gp = FALSE,
   enforce_dpp = FALSE,
   ignore_dpp = FALSE,
+  canon_backend = c("AUTO", "CPP", "COO"),
   ...
 )
 }
@@ -26,6 +27,12 @@ parametrized problem is not DPP instead of compiling it as non-DPP.}
 
 \item{ignore_dpp}{Logical; if \code{TRUE}, treat a DPP problem as non-DPP
 (skip the DPP fast path).}
+
+\item{canon_backend}{Canonicalization backend: \code{"AUTO"} (the default)
+to let CVXR choose, \code{"CPP"}, or \code{"COO"}, as in
+\code{\link{psolve}}. The session default that \code{"AUTO"} falls back
+to is the option \code{CVXR.default_canon_backend} (see
+\code{\link{CVXR-options}}).}
 
 \item{...}{Additional solver options.}
 }

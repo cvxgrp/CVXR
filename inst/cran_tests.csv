@@ -1,6 +1,8 @@
 file
 helper-solver-test-problems.R
 helper-solvers.R
+helper-coo-fixtures.R
+test-coo-backend-slice.R
 test-cran-solver-matrix.R
 test-phase2h-index-transpose.R
 test-cvxpy-atoms-parity.R

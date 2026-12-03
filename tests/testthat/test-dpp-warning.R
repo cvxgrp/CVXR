@@ -82,6 +82,6 @@ test_that("enforce_dpp still aborts, and does not also warn", {
 test_that("the warning still solves the problem correctly", {
   ## A warning must not change the answer: min p1*p2*x s.t. x >= 1, p1*p2 = 6.
   prob <- non_dpp_problem()
-  val <- suppressWarnings(psolve(prob, solver = "CLARABEL"))
+  expect_warning(val <- psolve(prob, solver = "CLARABEL"), class = "DPPWarning")
   expect_equal(drop(val), 6, tolerance = 1e-6)
 })

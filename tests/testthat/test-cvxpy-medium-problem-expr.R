@@ -424,11 +424,10 @@ test_that("Multiply expression by scalar (CVXPY parity)", {
   result <- psolve(prob, solver = "SCS")
   expect_equal(result, 8, tolerance = 1e-3)
 
-  ## Also test that multiply function still works (deprecated but functional)
+  ## The deprecated multiply() still works, and warns that it is deprecated.
   x2 <- Variable(2, name = "x2")
-  suppressWarnings({
-    obj2 <- Minimize(sum(multiply(2, x2)))
-  })
+  rlang::reset_warning_verbosity("cvxr_multiply_deprecated")
+  expect_warning(obj2 <- Minimize(sum(multiply(2, x2))), "deprecated")
   prob2 <- Problem(obj2, list(x2 == 2))
   result2 <- psolve(prob2, solver = "SCS")
   expect_equal(result2, 8, tolerance = 1e-3)
@@ -516,28 +515,67 @@ test_that("Constant.is_psd() and Constant.is_nsd() queries (CVXPY parity)", {
   expect_false(is_psd(P4))
   expect_false(is_nsd(P4))
 
-  ## GitHub issue 1451 equivalent: [[1,2],[2,1]] is indefinite
-  P_indef <- Constant(matrix(c(1, 2, 2, 1), 2, 2))
+  ## Try a test case given in GitHub issue 1451.
+  ## (Should be equivalent to v4 above).
+  P <- Constant(matrix(c(1, 2, 2, 1), 2, 2))
   x <- Variable(2)
-  expr <- quad_form(x, matrix(c(1, 2, 2, 1), 2, 2))
+  expr <- quad_form(x, P)
   expect_false(is_dcp(expr))
-  suppressWarnings(expect_false(is_dcp(-expr)))
+  expect_false(is_dcp(-expr))
+  expect_false(CVXR:::gershgorin_psd_check(value(P), tol = 0.99))
 
-  ## Large eigenvalue spread: diag(9 x 1e-4, -1e4)
-  P_large <- Constant(diag(c(rep(1e-4, 9), -1e4)))
-  expect_false(is_psd(P_large))
-  expect_false(is_nsd(P_large))
+  ## Useful Gershgorin disc check
+  P <- Constant(matrix(c(2, 1, 1, 2), 2, 2))
+  expect_true(CVXR:::gershgorin_psd_check(value(P), tol = 0.0))
 
-  ## Actually PSD: ones(5,5) has eigenvalues {5, 0, 0, 0, 0}
-  P_psd <- Constant(matrix(1, 5, 5))
-  expect_true(is_psd(P_psd))
-  expect_false(is_nsd(P_psd))
+  ## Verify good behavior for large eigenvalues
+  P <- Constant(diag(c(rep(1e-4, 9), -1e4)))
+  expect_false(is_psd(P))
+  expect_false(is_nsd(P))
 
-  ## Sparse PSD: identity matrix
-  P_eye <- Constant(diag(10))
-  expect_true(is_psd(P_eye))
-  neg_eye <- Constant(-diag(10))
-  expect_true(is_nsd(neg_eye))
+  ## Check a case when the matrix is in fact PSD.
+  P <- Constant(matrix(1, 5, 5))
+  expect_true(is_psd(P))
+  expect_false(is_nsd(P))
+
+  ## Check with sparse inputs (sp.eye_array(10); Constant stores a dgCMatrix)
+  tol <- CVXR:::EIGVAL_TOL
+  P <- Constant(Matrix::Diagonal(10))
+  expect_true(CVXR:::gershgorin_psd_check(value(P), tol))
+  expect_true(is_psd(P))
+  expect_true(is_nsd(-P))
+  Q <- -tol / 2 * P
+  expect_true(CVXR:::gershgorin_psd_check(value(Q), tol))
+  Q <- -1.1 * tol * P
+  expect_false(CVXR:::gershgorin_psd_check(value(Q), tol))
+  expect_false(is_psd(Q))
+})
+
+## @cvxpy NONE
+## A constant's PSD and NSD tests try upstream's certificates in upstream's order
+## (utilities/linalg.py:77-138): Gershgorin, then the diagonal shortcut, and an
+## eigendecomposition only when both fail. Through 1.9.4.9005 every test was a
+## full eigen(): on the dense 3000 x 3000 diagonal of CVXPY's plasticity
+## benchmark, is_psd and is_nsd took 3.5 s each, where CVXPY takes milliseconds.
+## The expected values are CVXPY 1.9.4's for the same matrices.
+test_that("constant PSD tests reach eigen() only when the cheap tests fail", {
+  testthat::local_mocked_bindings(
+    .eigvalsh = function(A, only_values = TRUE) stop("eigendecomposition reached"),
+    .package = "CVXR")
+  tol <- CVXR:::EIGVAL_TOL
+  D <- (1 / 99) * diag(50)                               # plasticity's H * eye(N)
+  expect_true(is_psd(Constant(D)))                       # Gershgorin
+  expect_false(is_nsd(Constant(D)))                      # the diagonal shortcut
+  expect_false(is_psd(Constant(diag(c(1, -1)))))
+  expect_false(is_psd(Constant(Matrix::Diagonal(x = c(1, -1)))))  # stored entries
+  ## Off-diagonals within np.allclose's atol count as diagonal: True upstream,
+  ## although the smallest eigenvalue is -1e-9.
+  expect_true(CVXR:::is_psd_within_tol(matrix(c(0, 1e-9, 1e-9, 0), 2, 2), tol))
+  ## Complex Hermitian: numpy orders complex numbers by real part first.
+  expect_true(is_psd(Constant(matrix(c(2, -1i, 1i, 2), 2, 2))))
+  expect_false(is_psd(Constant(-diag(c(1 + 0i, 3 + 0i)))))
+  ## No cheap certificate: the eigendecomposition is the last resort.
+  expect_error(is_psd(Constant(matrix(1, 5, 5))), "eigendecomposition reached")
 })
 
 # ── 3. constant_skew_symmetric ──────────────────────────────────────

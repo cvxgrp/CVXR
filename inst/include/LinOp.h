@@ -49,7 +49,12 @@ enum operatortype {
 	NO_OP,
 	KRON,
 	KRON_L,
-	PARAM
+	PARAM,
+	/* Appended for the COO backend (ADR D_PERF.11); cvxcore does not
+	 * implement them and stops on them. New values go at the end: the
+	 * integer codes are shared with RcppLinOp.cpp and lin_ops/LinOp.R. */
+	BROADCAST_TO,
+	CONCATENATE
 };
 
 /* linOp TYPE */
@@ -88,10 +93,22 @@ public:
 	 * row vector). Matches CVXPY LinOp.data_ndim_. */
 	int data_ndim;
 
+	/* Axis data, as CVXPY's LinOp.data carries it (ADR D_PERF.11):
+	 *   TRANSPOSE    data[0], the axes permutation (lin_utils.py:476);
+	 *   SUM_ENTRIES  data[0], an axis or a tuple of axes (lin_utils.py:391);
+	 *   CONCATENATE  data[0], the axis (lin_utils.py:608).
+	 * The values are numpy's, unchanged: 0-based, negatives allowed. Any
+	 * conversion from R's 1-based convention happens in R. has_axis is false
+	 * where CVXPY's value is None (reverse the axes; sum every entry;
+	 * flatten). Read by the COO backend only; cvxcore ignores both. */
+	std::vector<int> axis;
+	bool has_axis;
+
 	/* Constructor */
 	LinOp(){
 		sparse = false; // sparse by default
 		linOp_data = nullptr;
+		has_axis = false;
 		data_ndim = 2; // default: 2D (R shapes are always 2D)
 	}
 	/* Checks if LinOp is constant type */

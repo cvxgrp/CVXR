@@ -390,7 +390,13 @@ test_that("ECOS_BB boolean variable", {
   ## Need at least 2 of 3 true → opt = 2
   x <- Variable(3, boolean = TRUE)
   prob <- Problem(Minimize(sum_entries(x)), list(x[1] + x[2] >= 1.5))
-  val <- psolve(prob, solver = "ECOS_BB")
+  ## ECOSolveR 0.6.2's branch and bound runs to MI_MAX_ITERS on this problem
+  ## and returns exit flag 10 ("Maximum iterations reached with feasible
+  ## solution found"), which is optimal_inaccurate, so the solve warns. The
+  ## answer is right. python-ecos 2.0.14 returns flag 0 on the same problem and
+  ## CVXPY 1.9.4 reports optimal (measured). Four solves in this file do this.
+  expect_warning(val <- psolve(prob, solver = "ECOS_BB"),
+                 "Solution may be inaccurate")
   ## CVXPY reference: value ≈ 2.0, x = [1, 1, 0]
   expect_equal(val, 2.0, tolerance = 1e-3)
   xv <- round(as.numeric(value(x)))
@@ -451,7 +457,9 @@ test_that("ECOS_BB mi_lp_3 (infeasible boolean MIP)", {
                        x[3] + x[4] <= 1,
                        x[2] + x[4] <= 1,
                        x[2] + x[3] <= 1))
-  psolve(prob, solver = "ECOS_BB")
+  ## ECOSolveR's branch and bound runs to its iteration limit here too (see
+  ## "ECOS_BB boolean variable"): infeasible_inaccurate, with the warning.
+  expect_warning(psolve(prob, solver = "ECOS_BB"), "Solution may be inaccurate")
   expect_true(status(prob) %in% c("infeasible", "infeasible_inaccurate"))
 })
 
@@ -461,10 +469,14 @@ test_that("ECOS_BB solver_opts (mi params)", {
   skip_if_not_installed("ECOSolveR")
   x <- Variable(3, boolean = TRUE)
   prob <- Problem(Minimize(sum_entries(x)), list(x[1] + x[2] >= 1.5))
-  val <- psolve(prob, solver = "ECOS_BB",
-                mi_max_iters = 1000L,
-                mi_abs_eps = 1e-6,
-                mi_rel_eps = 1e-6)
+  ## ECOSolveR's branch and bound runs to its iteration limit (see "ECOS_BB
+  ## boolean variable"), so the solve warns.
+  expect_warning(
+    val <- psolve(prob, solver = "ECOS_BB",
+                  mi_max_iters = 1000L,
+                  mi_abs_eps = 1e-6,
+                  mi_rel_eps = 1e-6),
+    "Solution may be inaccurate")
   expect_equal(round(val), 2.0, tolerance = 1e-3)
 })
 
@@ -475,7 +487,10 @@ test_that("ECOS_BB integer LP where integrality matters", {
   ## Continuous optimum: x = 3.5, integer optimum: x = 3
   x <- Variable(integer = TRUE, name = "x_int")
   prob <- Problem(Maximize(x), list(x <= 3.5, x >= 0))
-  val <- psolve(prob, solver = "ECOS_BB")
+  ## ECOSolveR's branch and bound runs to its iteration limit (see "ECOS_BB
+  ## boolean variable"), so the solve warns.
+  expect_warning(val <- psolve(prob, solver = "ECOS_BB"),
+                 "Solution may be inaccurate")
   expect_equal(val, 3.0, tolerance = 1e-3)
   expect_equal(round(as.numeric(value(x))), 3L)
 })

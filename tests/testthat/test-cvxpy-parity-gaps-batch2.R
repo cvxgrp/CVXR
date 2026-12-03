@@ -243,8 +243,10 @@ test_that("log_sum_exp: vstack + log_sum_exp optimization", {
   expr3 <- Reduce(`+`, expr2)
   obj <- Minimize(expr3)
   p <- Problem(obj)
-  ## Just run 1 iteration to check compilation works
-  psolve(p, solver = "SCS", max_iters = 1L)
+  ## Just run 1 iteration to check compilation works. One iteration ends at
+  ## the limit, so the solve warns that the solution may be inaccurate.
+  expect_warning(psolve(p, solver = "SCS", max_iters = 1L),
+                 "Solution may be inaccurate")
   ## If it didn't error, the test passes
   expect_true(TRUE)
 })
@@ -468,7 +470,7 @@ test_that("issue_2402_vector: vector ridge coefficient param", {
   ridge_coef <- Parameter(5, value = 0:4, nonneg = TRUE)
 
   obj_func <- t(r) %*% w - risk_aversion * quad_form(w, Sigma) -
-    sum_entries(multiply(multiply(ridge_coef, c(5, 6, 7, 8, 9)), square(w)))
+    sum_entries(ridge_coef * c(5, 6, 7, 8, 9) * square(w))
   objective <- Maximize(obj_func)
   fixed_w <- c(10, 11, 12, 13, 14)
   constraints <- list(w == fixed_w)
@@ -505,7 +507,7 @@ test_that("issue_2437: quad_obj vs non-quad_obj consistency", {
   ivol <- c(0.07, 0.08, 0.09)
 
   w <- Variable(N, name = "w")
-  risk <- sum_entries(power(multiply(w, ivol), 2))
+  risk <- sum_entries(power(w * ivol, 2))
   U <- t(w) %*% alpha - risk - t(abs(w)) %*% t_cost
   problem <- Problem(Maximize(U), list())
 
@@ -1234,27 +1236,34 @@ test_that("solve_solver_path: fallback chain (CVXPY parity)", {
   ## CVXPY v1.9.0 fix: #3324 -- OSQP with max_iter=1 returns a NON-OPTIMAL
   ## status (user_limit), which now falls through to CLARABEL; the final
   ## problem status is OPTIMAL (the loop continues on any non-OPTIMAL status,
-  ## not only on a thrown error).
-  res <- psolve(prob, solver_path = list(
-    list("OSQP", list(max_iter = 1L)),
-    "CLARABEL"
-  ))
+  ## not only on a thrown error). The OSQP attempt itself warns that its
+  ## solution may be inaccurate, in CVXPY as here (measured on 1.9.4).
+  expect_warning(
+    res <- psolve(prob, solver_path = list(
+      list("OSQP", list(max_iter = 1L)),
+      "CLARABEL"
+    )),
+    "Solution may be inaccurate")
   expect_true(is.numeric(res))
   expect_equal(status(prob), "optimal")
 
   ## (b) all entries as length-2 lists, one with empty opts
-  res <- psolve(prob, solver_path = list(
-    list("OSQP",     list(max_iter = 1L)),
-    list("CLARABEL", list())
-  ))
+  expect_warning(
+    res <- psolve(prob, solver_path = list(
+      list("OSQP",     list(max_iter = 1L)),
+      list("CLARABEL", list())
+    )),
+    "Solution may be inaccurate")
   expect_true(is.numeric(res))
   expect_equal(status(prob), "optimal")
 
   ## (c) case-insensitive names (CVXPY parity)
-  res <- psolve(prob, solver_path = list(
-    list("osqp", list(max_iter = 1L)),
-    "Clarabel"
-  ))
+  expect_warning(
+    res <- psolve(prob, solver_path = list(
+      list("osqp", list(max_iter = 1L)),
+      "Clarabel"
+    )),
+    "Solution may be inaccurate")
   expect_true(is.numeric(res))
   expect_equal(status(prob), "optimal")
 

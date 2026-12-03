@@ -81,7 +81,9 @@ test_that("DQCP parity: maximize x*y, nonneg", {
   x <- Variable(nonneg = TRUE)
   y <- Variable(nonneg = TRUE)
   prob <- Problem(Maximize(x * y), list(x <= 12, y <= 6))
-  result <- psolve(prob, qcp = TRUE, solver = "CLARABEL")
+  ## Sub-solves fail near the optimum, in CVXPY as here, and each one warns.
+  suppressWarnings(result <- psolve(prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
 
   expect_equal(status(prob), "optimal")
   expect_equal(as.numeric(result), 72.0, tolerance = 0.1)
@@ -94,7 +96,9 @@ test_that("DQCP parity: maximize x*y, nonpos", {
   x <- Variable(nonpos = TRUE)
   y <- Variable(nonpos = TRUE)
   prob <- Problem(Maximize(x * y), list(x >= -12, y >= -6))
-  result <- psolve(prob, qcp = TRUE, solver = "CLARABEL")
+  ## Sub-solves fail near the optimum, in CVXPY as here, and each one warns.
+  suppressWarnings(result <- psolve(prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
 
   expect_equal(status(prob), "optimal")
   expect_equal(as.numeric(result), 72.0, tolerance = 0.1)
@@ -113,25 +117,6 @@ test_that("DQCP parity: minimize x*y, nonneg*nonpos (quasiconvex)", {
   expect_equal(as.numeric(result), -42.0, tolerance = 0.1)
   expect_equal(as.numeric(value(x)), 7.0, tolerance = 0.1)
   expect_equal(as.numeric(value(y)), -6.0, tolerance = 0.1)
-})
-
-## @cvxpy test_dqcp.py::TestDqcp::test_concave_multiply
-test_that("DQCP parity: maximize sqrt(x)*sqrt(y), nonneg", {
-  x <- Variable(nonneg = TRUE)
-  y <- Variable(nonneg = TRUE)
-  prob <- Problem(Maximize(sqrt(x) * sqrt(y)), list(x <= 4, y <= 9))
-  ## `solver = "SCS"` is part of the port, not a workaround: upstream is
-  ## `problem.solve(cp.SCS, qcp=True)` (test_dqcp.py:326).  This test had
-  ## dropped the pin and used auto-selection, so it was never mirroring the
-  ## case it names.  The pin matters -- CVXPY 1.9.2 itself returns `user_limit`
-  ## with value 0.0 on this problem under its DEFAULT solver, so an unpinned
-  ## version asserts behavior upstream does not have.
-  result <- psolve(prob, qcp = TRUE, solver = "SCS")
-
-  expect_equal(status(prob), "optimal")
-  expect_equal(as.numeric(result), 6.0, tolerance = 0.1)
-  expect_equal(as.numeric(value(x)), 4.0, tolerance = 0.1)
-  expect_equal(as.numeric(value(y)), 9.0, tolerance = 0.1)
 })
 
 ## ── DQCP parity: ratio ──────────────────────────────────────────

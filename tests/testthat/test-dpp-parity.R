@@ -246,11 +246,12 @@ test_that("DPP parity: can solve non-DPP problem", {
   expect_true(is_dcp(problem))
 
   ## Should still solve (via EvalParams path)
-  result1 <- suppressWarnings(psolve(problem, solver = "SCS"))
+  ## Not DPP: the first solve warns; the re-solve does not.
+  expect_warning(result1 <- psolve(problem, solver = "SCS"), class = "DPPWarning")
   expect_equal(result1, 25, tolerance = 1e-3)
 
   value(x) <- 3
-  result2 <- suppressWarnings(psolve(problem, solver = "SCS"))
+  result2 <- psolve(problem, solver = "SCS")
   expect_equal(result2, 9, tolerance = 1e-3)
 })
 
@@ -489,7 +490,7 @@ test_that("DPP parity: non-DPP powers solve correctly", {
   cons <- list(x <= 1)
   prob <- Problem(obj, cons)
   value(s) <- 1.0
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  psolve(prob, solver = "SCS")
   expect_equal(value(prob), 2.0, tolerance = 1e-3)
 
   ## Case 2: s^2 in objective (nonlinear in param, NOT DPP)
@@ -499,7 +500,7 @@ test_that("DPP parity: non-DPP powers solve correctly", {
   cons <- list(x <= 1)
   prob <- Problem(obj, cons)
   value(s) <- 1.0
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  expect_warning(psolve(prob, solver = "SCS"), class = "DPPWarning")
   expect_equal(value(prob), 2.0, tolerance = 1e-3)
 
   ## Case 3: multiply(x, s^2) (nonlinear param * variable, NOT DPP)
@@ -509,7 +510,7 @@ test_that("DPP parity: non-DPP powers solve correctly", {
   cons <- list(x <= 1)
   prob <- Problem(obj, cons)
   value(s) <- 1.0
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  expect_warning(psolve(prob, solver = "SCS"), class = "DPPWarning")
   expect_equal(value(prob), 1.0, tolerance = 1e-3)
 })
 
@@ -552,7 +553,7 @@ test_that("DPP parity: chain for non-DPP problem DOES contain EvalParams", {
   y <- Variable()
   problem <- Problem(Minimize(x * x), list(x == y))
 
-  pd <- suppressWarnings(problem_data(problem, solver = "SCS"))
+  expect_warning(pd <- problem_data(problem, solver = "SCS"), class = "DPPWarning")
   chain <- pd$chain
   expect_false(is_dpp(problem))
 
@@ -746,7 +747,7 @@ test_that("DPP parity: non-DPP problem falls back to EvalParams (no caching)", {
   problem <- Problem(Minimize(x * x), list(x == y))
   expect_false(is_dpp(problem))
 
-  suppressWarnings(psolve(problem, solver = "SCS"))
+  expect_warning(psolve(problem, solver = "SCS"), class = "DPPWarning")
   ## Non-DPP: no param_prog cached
   expect_null(problem@.cache$param_prog)
 })

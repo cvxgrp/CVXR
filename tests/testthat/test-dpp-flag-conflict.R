@@ -84,9 +84,8 @@ test_that("either flag alone still works", {
   ## The guard must not break the legitimate single-flag uses.
   expect_equal(drop(psolve(dpp_problem(), solver = "CLARABEL",
                            enforce_dpp = TRUE)), 2, tolerance = 1e-6)
-  expect_equal(drop(suppressWarnings(
-    psolve(dpp_problem(), solver = "CLARABEL", ignore_dpp = TRUE))),
-    2, tolerance = 1e-6)
+  expect_equal(drop(psolve(dpp_problem(), solver = "CLARABEL",
+                           ignore_dpp = TRUE)), 2, tolerance = 1e-6)
   expect_equal(drop(psolve(param_free_problem(), solver = "CLARABEL",
                            enforce_dpp = TRUE)), 1, tolerance = 1e-6)
 })

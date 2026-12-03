@@ -42,25 +42,38 @@ test_that("base reduction_invert(ConicSolver) adds the objective offset", {
 
 ## @cvxpy test_qp_solvers.py::TestQpSolverValidation::test_qp_solver_rejects_soc_cones
 test_that("QpSolver apply rejects ND power cones like the other cones", {
-  mk_dims <- function(prop, value) {
-    dims <- CVXR:::ConeDims(list())
-    S7::prop(dims, prop) <- value
-    dims
+  ## As upstream's TestQpSolverValidation._apply_reductions: the stuffed
+  ## ParamConeProg the QP solver would receive (since 1.9.3.9124 the solver
+  ## interfaces receive it, ADR D_PORT.18 removed).
+  stuffed <- function(prob) {
+    out <- prob
+    for (r in list(CVXR:::Dcp2Cone(), CVXR:::CvxAttr2Constr(),
+                   CVXR:::ConeMatrixStuffing())) {
+      out <- CVXR:::reduction_apply(r, out)[[1L]]
+    }
+    out
   }
   slv <- CVXR:::OSQP_QP_Solver()
-  expect_error(
-    CVXR:::reduction_apply(slv, list(x_id = 1L, dims = mk_dims("pnd", list(c(0.3, 0.7))))),
-    "cannot handle"
-  )
+
+  W <- Variable(c(2, 1), pos = TRUE)
+  z <- Variable(1)
+  pnd <- stuffed(Problem(Minimize(-z),
+                         list(PowConeND(W, z, matrix(c(0.3, 0.7), 2, 1)), W <= 1)))
+  expect_false(CVXR:::reduction_accepts(slv, pnd))
+  expect_error(CVXR:::reduction_apply(slv, pnd), "cannot handle")
+
   ## Existing guards, unchanged.
-  expect_error(
-    CVXR:::reduction_apply(slv, list(x_id = 1L, dims = mk_dims("p3d", 0.5))),
-    "cannot handle"
-  )
-  expect_error(
-    CVXR:::reduction_apply(slv, list(x_id = 1L, dims = mk_dims("soc", 3L))),
-    "cannot handle"
-  )
+  u <- Variable(3)
+  p3d <- stuffed(Problem(Minimize(-u[3]),
+                         list(PowCone3D(u[1], u[2], u[3], 0.5), u[1:2] <= 1)))
+  expect_false(CVXR:::reduction_accepts(slv, p3d))
+  expect_error(CVXR:::reduction_apply(slv, p3d), "cannot handle")
+
+  t_var <- Variable(1)
+  x <- Variable(2)
+  soc <- stuffed(Problem(Minimize(t_var), list(SOC(t_var, x), x >= 1)))
+  expect_false(CVXR:::reduction_accepts(slv, soc))
+  expect_error(CVXR:::reduction_apply(slv, soc), "cannot handle")
 })
 
 # -- C0886: EXTRA_STATS, the systemic set ---------------------------------

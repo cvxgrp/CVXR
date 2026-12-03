@@ -10,8 +10,10 @@ export("sample_bounds<-")
 export("value<-")
 export(And)
 export(CLARABEL_SOLVER)
+export(COO_CANON_BACKEND)
 export(COPT_SOLVER)
 export(CPLEX_SOLVER)
+export(CPP_CANON_BACKEND)
 export(CVXOPT_SOLVER)
 export(CallbackParam)
 export(Constant)
@@ -286,7 +288,8 @@ importFrom(gmp,
   denominator,
   is.bigq,
   is.bigz,
-  numerator
+  numerator,
+  sizeinbase
 )
 importFrom(highs,highs_solve)
 importFrom(methods,

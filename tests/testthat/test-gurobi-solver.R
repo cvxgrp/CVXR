@@ -204,7 +204,10 @@ test_that("Gurobi infeasible problem", {
   skip_if_not_installed("gurobi")
   x <- Variable()
   prob <- Problem(Minimize(x), list(x >= 1, x <= -1))
-  val <- psolve(prob, solver = "GUROBI")
+  ## Gurobi's presolve reports "infeasible or unbounded" here, and the solve
+  ## warns that the solver cannot tell which.
+  expect_warning(val <- psolve(prob, solver = "GUROBI"),
+                 "either infeasible or unbounded")
   expect_true(status(prob) %in%
     c("infeasible", "infeasible_inaccurate", "infeasible_or_unbounded"))
   ## Value is +Inf for definite infeasible, NA for infeasible_or_unbounded

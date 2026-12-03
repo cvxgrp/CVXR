@@ -46,3 +46,17 @@ with_imports_solvers <- function(code) {
   on.exit(CVXR::set_excluded_solvers(old), add = TRUE)
   force(code)
 }
+
+## The warnings of a DQCP solve. Bisection ends within `eps` of the optimum,
+## and just past the optimum the feasibility sub-problem is infeasible by less
+## than the solver can certify. Clarabel then returns InsufficientProgress or
+## NumericalError (both SOLVER_ERROR), or AlmostPrimalInfeasible. A failed
+## sub-solve warns twice (bisection.py:38-43 and :147-151); an inaccurate one
+## warns once. CVXPY 1.9.4 raises the same warnings, in the same numbers, on
+## the problems measured at 1.9.3.9147 (minimize x / y: 59; maximize x * y: 80);
+## the number depends on the solver build and the platform. All of them carry
+## class BisectionWarning, so a test about the ANSWER of a DQCP solve muffles
+## that class and nothing else:
+##     suppressWarnings(val <- psolve(prob, qcp = TRUE), classes = "BisectionWarning")
+## This is the one use of suppressWarnings() in the suite. What the warnings
+## say, and how many there are, is tested in test-bisection-solver-failure.R.

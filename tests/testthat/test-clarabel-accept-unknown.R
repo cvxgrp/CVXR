@@ -49,10 +49,11 @@ test_that("accept_unknown does NOT reach DQCP bisection subproblems", {
     x <- Variable(nonneg = TRUE)
     y <- Variable(nonneg = TRUE)
     prob <- Problem(Maximize(x * y), list(x + y <= 1e-4))
-    val <- suppressWarnings(testthat::with_mocked_bindings(
-      psolve(prob, solver = "CLARABEL", qcp = TRUE, ...),
-      .bisect_solve = tracer, .package = "CVXR"))
-    list(value = val, status = status(prob), trace = log$rows)
+    warns <- testthat::capture_warnings(
+      val <- testthat::with_mocked_bindings(
+        psolve(prob, solver = "CLARABEL", qcp = TRUE, ...),
+        .bisect_solve = tracer, .package = "CVXR"))
+    list(value = val, status = status(prob), trace = log$rows, warnings = warns)
   }
   plain <- trace_bisection()
   flagged <- trace_bisection(accept_unknown = TRUE)
@@ -60,6 +61,13 @@ test_that("accept_unknown does NOT reach DQCP bisection subproblems", {
   expect_identical(flagged$trace, plain$trace)
   expect_identical(flagged$status, plain$status)
   expect_identical(flagged$value, plain$value)
+  ## Clarabel stalls on a sub-solve here, so the run warns: of the failed
+  ## bisection query, and of an inaccurate solution. The flag changes none of
+  ## it, and no other warning is raised.
+  expect_identical(flagged$warnings, plain$warnings)
+  for (w in plain$warnings) {
+    expect_match(w, "^Solver failed|^Solution may be inaccurate")
+  }
   ## The flag did not promote anything: a stalled sub-solve stays solver_error
   ## in the flagged run exactly where it is in the plain one.
   expect_true(any(vapply(plain$trace, function(r) r$status, "") == "solver_error"))
@@ -114,8 +122,7 @@ test_that("accept_unknown does not weaken ordinary statuses", {
   ## infeasible, not promoted because the flag happens to be on.
   x <- Variable(nonneg = TRUE)
   p <- Problem(Minimize(sum(x)), list(x >= 3, x <= 1))
-  val <- suppressWarnings(
-    psolve(p, solver = "CLARABEL", accept_unknown = TRUE))
+  val <- psolve(p, solver = "CLARABEL", accept_unknown = TRUE)
   expect_equal(status(p), "infeasible")
   expect_true(is.infinite(val))
 })

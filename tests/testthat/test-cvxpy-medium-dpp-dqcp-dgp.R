@@ -100,12 +100,13 @@ test_that("DPP medium: non-DPP problem can still be solved via EvalParams", {
   expect_true(is_dcp(problem))
 
   ## Solve with x=5: objective is 25 (constant)
-  result1 <- suppressWarnings(psolve(problem, solver = "SCS"))
+  ## Not DPP: the first solve warns; the re-solve does not.
+  expect_warning(result1 <- psolve(problem, solver = "SCS"), class = "DPPWarning")
   expect_equal(result1, 25, tolerance = 1e-3)
 
   ## Re-solve with x=3: objective is 9
   value(x) <- 3
-  result2 <- suppressWarnings(psolve(problem, solver = "SCS"))
+  result2 <- psolve(problem, solver = "SCS")
   expect_equal(result2, 9, tolerance = 1e-3)
 })
 
@@ -155,7 +156,7 @@ test_that("DPP medium: power with non-constant exponent is not DPP", {
   x1 <- Variable(1L)
   prob1 <- Problem(Maximize(x1 + s1), list(x1 <= 1))
   value(s1) <- 1.0
-  val1 <- suppressWarnings(psolve(prob1, solver = "SCS"))
+  val1 <- psolve(prob1, solver = "SCS")
   expect_equal(val1, 2.0, tolerance = 1e-3)
 
   ## Case 2: x + s^2 (NOT DPP, s^2 is nonlinear in param)
@@ -166,7 +167,7 @@ test_that("DPP medium: power with non-constant exponent is not DPP", {
   ## CVXPY: s^2 is_dpp is True because power(nonneg_param, 2) -> const*param^2
   ## which is handled as DPP (the param expression is still affine/const).
   ## Actually CVXPY says (x+s^2).is_dpp() == True. But multiply(x, s^2) is not.
-  val2 <- suppressWarnings(psolve(prob2, solver = "SCS"))
+  expect_warning(val2 <- psolve(prob2, solver = "SCS"), class = "DPPWarning")
   expect_equal(val2, 2.0, tolerance = 1e-3)
 
   ## Case 3: multiply(x, s^2) => NOT DPP (nonlinear param * variable)
@@ -174,7 +175,7 @@ test_that("DPP medium: power with non-constant exponent is not DPP", {
   x3 <- Variable(1L)
   prob3 <- Problem(Maximize(x3 * power(s3, 2)), list(x3 <= 1))
   value(s3) <- 1.0
-  val3 <- suppressWarnings(psolve(prob3, solver = "SCS"))
+  expect_warning(val3 <- psolve(prob3, solver = "SCS"), class = "DPPWarning")
   expect_equal(val3, 1.0, tolerance = 1e-3)
 })
 
@@ -204,7 +205,8 @@ test_that("DPP medium: ignore_dpp behavior — DPP and non-DPP both solvable", {
   prob_non_dpp <- Problem(Minimize(x2 * x2), list(x2 == y2))
   expect_false(is_dpp(prob_non_dpp))
   expect_true(is_dcp(prob_non_dpp))
-  result_non_dpp <- suppressWarnings(psolve(prob_non_dpp, solver = "SCS"))
+  expect_warning(result_non_dpp <- psolve(prob_non_dpp, solver = "SCS"),
+                 class = "DPPWarning")
   expect_equal(result_non_dpp, 25, tolerance = 1e-3)
 })
 
@@ -302,7 +304,9 @@ test_that("DQCP medium: multiply nonpos variables", {
   expect_true(is_dqcp(problem))
   expect_false(is_dcp(problem))
 
-  result <- psolve(problem, solver = "SCS", qcp = TRUE)
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(result <- psolve(problem, solver = "SCS", qcp = TRUE),
+                   classes = "BisectionWarning")
   expect_equal(as.numeric(result), 72.0, tolerance = 0.5)
   expect_equal(as.numeric(value(x)), -12.0, tolerance = 0.5)
   expect_equal(as.numeric(value(y)), -6.0, tolerance = 0.5)
@@ -333,33 +337,7 @@ test_that("DQCP medium: multiply quasiconvex (nonneg * nonpos)", {
   expect_equal(as.numeric(value(y)), -6.0, tolerance = 0.5)
 })
 
-## -- 4. concave_frac --------------------------------------------------
-## CVXPY: test_concave_frac
-## Maximize sqrt(x)/exp(x), x >= 0. Quasiconcave.
-## Optimal: obj ~ 0.428, x ~ 0.5.
-## @cvxpy test_dqcp.py::TestDqcp::test_concave_frac
-test_that("DQCP medium: concave fraction sqrt(x)/exp(x)", {
-  x <- Variable(nonneg = TRUE)
-  concave_frac <- sqrt(x) / exp(x)
-
-  expect_true(is_dqcp(concave_frac))
-  expect_true(is_quasiconcave(concave_frac))
-  expect_false(is_quasiconvex(concave_frac))
-
-  problem <- Problem(Maximize(concave_frac))
-  expect_true(is_dqcp(problem))
-
-  result <- tryCatch(
-    psolve(problem, solver = "SCS", qcp = TRUE),
-    error = function(e) NA_real_
-  )
-  ## CVXPY: obj ~ 0.428, x ~ 0.5
-  ## Bisection may produce solver errors; if it succeeds, check values
-  if (!is.na(result) && is.finite(result)) {
-    expect_true(as.numeric(result) > 0.3)
-    expect_true(as.numeric(result) < 0.5)
-  }
-})
+## -- 4. concave_frac: ported exactly in test-dqcp-cvxpy-parity.R -------
 
 ## -- 5. dist_ratio ----------------------------------------------------
 ## CVXPY: test_dist_ratio
@@ -719,7 +697,7 @@ test_that("DGP medium: QP solver rejected for DGP", {
   ## Auto-selection under gp never takes the QP path either: the same problem
   ## solves (unbounded in log space, objective exp(-Inf) = 0) on a conic solver.
   prob2 <- Problem(Minimize(x))
-  val <- suppressWarnings(psolve(prob2, gp = TRUE))
+  val <- psolve(prob2, gp = TRUE)
   expect_equal(status(prob2), "unbounded")
   expect_equal(val, 0)
 })
@@ -745,7 +723,7 @@ test_that("DGP medium: sum atom in DGP context", {
   w2 <- Variable(2, pos = TRUE)
   h2 <- Variable(2, pos = TRUE)
   prob2 <- Problem(Minimize(sum(h2)),
-                   list(multiply(w2, h2) >= 10, sum(w2) <= 10))
+                   list(w2 * h2 >= 10, sum(w2) <= 10))
   val2 <- psolve(prob2, gp = TRUE, solver = "SCS")
   expect_equal(val2, 4.0, tolerance = 0.1)
   expect_equal(as.numeric(value(h2)), c(2, 2), tolerance = 0.1)
@@ -756,7 +734,7 @@ test_that("DGP medium: sum atom in DGP context", {
   w3 <- Variable(c(2, 2), pos = TRUE)
   h3 <- Variable(c(2, 2), pos = TRUE)
   prob3 <- Problem(Minimize(sum(h3)),
-                   list(multiply(w3, h3) >= 10, sum(w3) <= 20))
+                   list(w3 * h3 >= 10, sum(w3) <= 20))
   val3 <- psolve(prob3, gp = TRUE, solver = "SCS")
   expect_equal(val3, 8.0, tolerance = 0.1)
 })

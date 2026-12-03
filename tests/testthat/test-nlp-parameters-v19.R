@@ -110,18 +110,18 @@ test_that("DNLP parameters: A shared across objective and constraint", {
 })
 
 ## @cvxpy nlp_tests/test_nlp_parameters.py::TestNlpParameters::test_parameter_promote
-test_that("DNLP parameters: multiply(promote(a, m), x) with parametric scalar a", {
+test_that("DNLP parameters: promote(a, m) * x with parametric scalar a", {
   set.seed(0)
   m <- 10
   a1 <- 2.0; a2 <- 0.5
   b1 <- runif(m); b2 <- runif(m)
   x <- Variable(m, bounds = list(0, 10)); start <- rep(1, m)
 
-  h1 <- .par_solve(Problem(Minimize(sum_squares(multiply(cvxr_promote(a1, c(m, 1L)), x) - b1))), x, start)
-  h2 <- .par_solve(Problem(Minimize(sum_squares(multiply(cvxr_promote(a2, c(m, 1L)), x) - b2))), x, start)
+  h1 <- .par_solve(Problem(Minimize(sum_squares(cvxr_promote(a1, c(m, 1L)) * x - b1))), x, start)
+  h2 <- .par_solve(Problem(Minimize(sum_squares(cvxr_promote(a2, c(m, 1L)) * x - b2))), x, start)
 
   a <- Parameter(); b <- Parameter(m)
-  prob <- Problem(Minimize(sum_squares(multiply(cvxr_promote(a, c(m, 1L)), x) - b)))
+  prob <- Problem(Minimize(sum_squares(cvxr_promote(a, c(m, 1L)) * x - b)))
   value(a) <- a1; value(b) <- b1; p1 <- .par_solve(prob, x, start)
   value(a) <- a2; value(b) <- b2; p2 <- .par_solve(prob, x, start)
   expect_equal(p1, h1, tolerance = 1e-5)

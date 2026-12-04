@@ -730,11 +730,9 @@ test_that("QuadForm: NSD with eigenvalue at tolerance boundary", {
   EIGVAL_TOL <- 1e-10
   P <- matrix(c(0.999 * EIGVAL_TOL, 0, 0, -10), 2, 2)
   x <- Variable(2)
-  suppressWarnings({
-    cost <- QuadForm(x, P)
-    prob <- Problem(Maximize(cost), list(x == c(1, 2)))
-    psolve(prob, solver = "SCS")
-  })
+  cost <- QuadForm(x, P)
+  prob <- Problem(Maximize(cost), list(x == c(1, 2)))
+  psolve(prob, solver = "SCS")
   expect_equal(status(prob), "optimal")
   expect_equal(as.numeric(value(prob)), -40, tolerance = 0.1)
 })
@@ -896,12 +894,10 @@ test_that("problem: quad_form error handling and solving", {
   )
 
   ## Non-PSD matrix with variable x: DCP error
-  suppressWarnings({
-    expect_error({
-      obj <- Minimize(quad_form(x, matrix(c(-1, 0, 0, 9), 2, 2)))
-      psolve(Problem(obj), solver = "CLARABEL")
-    }, regexp = ".*DCP.*|.*convex.*|.*not follow.*")
-  })
+  expect_error({
+    obj <- Minimize(quad_form(x, matrix(c(-1, 0, 0, 9), 2, 2)))
+    psolve(Problem(obj), solver = "CLARABEL")
+  }, regexp = ".*DCP.*|.*convex.*|.*not follow.*")
 
   ## Valid PSD matrix
   P <- matrix(c(4, 0, 0, 9), 2, 2)

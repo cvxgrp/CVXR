@@ -86,6 +86,353 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// coo_build_matrix
+Rcpp::List coo_build_matrix(SEXP xp, Rcpp::IntegerVector id_to_col, Rcpp::IntegerVector param_to_size, Rcpp::IntegerVector param_to_col, int param_size_plus_one, int var_length, std::string order);
+RcppExport SEXP _CVXR_coo_build_matrix(SEXP xpSEXP, SEXP id_to_colSEXP, SEXP param_to_sizeSEXP, SEXP param_to_colSEXP, SEXP param_size_plus_oneSEXP, SEXP var_lengthSEXP, SEXP orderSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type id_to_col(id_to_colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_size(param_to_sizeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_col(param_to_colSEXP);
+    Rcpp::traits::input_parameter< int >::type param_size_plus_one(param_size_plus_oneSEXP);
+    Rcpp::traits::input_parameter< int >::type var_length(var_lengthSEXP);
+    Rcpp::traits::input_parameter< std::string >::type order(orderSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_build_matrix(xp, id_to_col, param_to_size, param_to_col, param_size_plus_one, var_length, order));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_build_matrix_reduced
+Rcpp::List coo_build_matrix_reduced(SEXP xp, Rcpp::IntegerVector id_to_col, Rcpp::IntegerVector param_to_size, Rcpp::IntegerVector param_to_col, int param_size_plus_one, int var_length);
+RcppExport SEXP _CVXR_coo_build_matrix_reduced(SEXP xpSEXP, SEXP id_to_colSEXP, SEXP param_to_sizeSEXP, SEXP param_to_colSEXP, SEXP param_size_plus_oneSEXP, SEXP var_lengthSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type id_to_col(id_to_colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_size(param_to_sizeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_col(param_to_colSEXP);
+    Rcpp::traits::input_parameter< int >::type param_size_plus_one(param_size_plus_oneSEXP);
+    Rcpp::traits::input_parameter< int >::type var_length(var_lengthSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_build_matrix_reduced(xp, id_to_col, param_to_size, param_to_col, param_size_plus_one, var_length));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_compute_indptr
+Rcpp::List coo_test_compute_indptr(Rcpp::NumericVector indices, double size);
+RcppExport SEXP _CVXR_coo_test_compute_indptr(SEXP indicesSEXP, SEXP sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type indices(indicesSEXP);
+    Rcpp::traits::input_parameter< double >::type size(sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_compute_indptr(indices, size));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_to_stacked_sparse
+Rcpp::List coo_test_to_stacked_sparse(Rcpp::List tensor);
+RcppExport SEXP _CVXR_coo_test_to_stacked_sparse(SEXP tensorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_to_stacked_sparse(tensor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_from_stacked_sparse
+Rcpp::List coo_test_from_stacked_sparse(Rcpp::NumericVector data, Rcpp::NumericVector row, Rcpp::NumericVector col, Rcpp::NumericVector shape, double param_size);
+RcppExport SEXP _CVXR_coo_test_from_stacked_sparse(SEXP dataSEXP, SEXP rowSEXP, SEXP colSEXP, SEXP shapeSEXP, SEXP param_sizeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type row(rowSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type col(colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< double >::type param_size(param_sizeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_from_stacked_sparse(data, row, col, shape, param_size));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_select_rows
+Rcpp::List coo_test_select_rows(Rcpp::List tensor, Rcpp::NumericVector rows);
+RcppExport SEXP _CVXR_coo_test_select_rows(SEXP tensorSEXP, SEXP rowsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type rows(rowsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_select_rows(tensor, rows));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_scale
+Rcpp::List coo_test_scale(Rcpp::List tensor, double factor);
+RcppExport SEXP _CVXR_coo_test_scale(SEXP tensorSEXP, SEXP factorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type factor(factorSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_scale(tensor, factor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_negate
+Rcpp::List coo_test_negate(Rcpp::List tensor);
+RcppExport SEXP _CVXR_coo_test_negate(SEXP tensorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_negate(tensor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_transpose_helper
+Rcpp::List coo_test_transpose_helper(Rcpp::List tensor);
+RcppExport SEXP _CVXR_coo_test_transpose_helper(SEXP tensorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_transpose_helper(tensor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_add
+Rcpp::List coo_test_add(Rcpp::List lhs, Rcpp::List rhs);
+RcppExport SEXP _CVXR_coo_test_add(SEXP lhsSEXP, SEXP rhsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type lhs(lhsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type rhs(rhsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_add(lhs, rhs));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_kron_eye_r
+Rcpp::List coo_test_kron_eye_r(Rcpp::List tensor, double reps);
+RcppExport SEXP _CVXR_coo_test_kron_eye_r(SEXP tensorSEXP, SEXP repsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type reps(repsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_kron_eye_r(tensor, reps));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_kron_eye_l
+Rcpp::List coo_test_kron_eye_l(Rcpp::List tensor, double reps);
+RcppExport SEXP _CVXR_coo_test_kron_eye_l(SEXP tensorSEXP, SEXP repsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type reps(repsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_kron_eye_l(tensor, reps));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_kron_nd_structure_mul
+Rcpp::List coo_test_kron_nd_structure_mul(Rcpp::List tensor, double batch_size, double n);
+RcppExport SEXP _CVXR_coo_test_kron_nd_structure_mul(SEXP tensorSEXP, SEXP batch_sizeSEXP, SEXP nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type batch_size(batch_sizeSEXP);
+    Rcpp::traits::input_parameter< double >::type n(nSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_kron_nd_structure_mul(tensor, batch_size, n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_build_interleaved_mul
+Rcpp::List coo_test_build_interleaved_mul(Rcpp::NumericVector const_data, Rcpp::NumericVector const_shape, Rcpp::NumericVector var_shape);
+RcppExport SEXP _CVXR_coo_test_build_interleaved_mul(SEXP const_dataSEXP, SEXP const_shapeSEXP, SEXP var_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_data(const_dataSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_shape(const_shapeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type var_shape(var_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_build_interleaved_mul(const_data, const_shape, var_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_build_interleaved_param_mul
+Rcpp::List coo_test_build_interleaved_param_mul(Rcpp::List column, Rcpp::NumericVector const_shape, Rcpp::NumericVector var_shape);
+RcppExport SEXP _CVXR_coo_test_build_interleaved_param_mul(SEXP columnSEXP, SEXP const_shapeSEXP, SEXP var_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type column(columnSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_shape(const_shapeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type var_shape(var_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_build_interleaved_param_mul(column, const_shape, var_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_kron_nd_structure_rmul
+Rcpp::List coo_test_kron_nd_structure_rmul(Rcpp::List tensor, double batch_size, double m);
+RcppExport SEXP _CVXR_coo_test_kron_nd_structure_rmul(SEXP tensorSEXP, SEXP batch_sizeSEXP, SEXP mSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type batch_size(batch_sizeSEXP);
+    Rcpp::traits::input_parameter< double >::type m(mSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_kron_nd_structure_rmul(tensor, batch_size, m));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_build_interleaved_rmul
+Rcpp::List coo_test_build_interleaved_rmul(Rcpp::NumericVector const_data, Rcpp::NumericVector const_shape, Rcpp::NumericVector var_shape);
+RcppExport SEXP _CVXR_coo_test_build_interleaved_rmul(SEXP const_dataSEXP, SEXP const_shapeSEXP, SEXP var_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_data(const_dataSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_shape(const_shapeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type var_shape(var_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_build_interleaved_rmul(const_data, const_shape, var_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_build_interleaved_param_rmul
+Rcpp::List coo_test_build_interleaved_param_rmul(Rcpp::List column, Rcpp::NumericVector const_shape, Rcpp::NumericVector var_shape);
+RcppExport SEXP _CVXR_coo_test_build_interleaved_param_rmul(SEXP columnSEXP, SEXP const_shapeSEXP, SEXP var_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type column(columnSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type const_shape(const_shapeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type var_shape(var_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_build_interleaved_param_rmul(column, const_shape, var_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_matmul
+Rcpp::List coo_test_matmul(Rcpp::List lhs, Rcpp::List rhs);
+RcppExport SEXP _CVXR_coo_test_matmul(SEXP lhsSEXP, SEXP rhsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type lhs(lhsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type rhs(rhsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_matmul(lhs, rhs));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_mul_elem
+Rcpp::List coo_test_mul_elem(Rcpp::List lhs, Rcpp::List rhs);
+RcppExport SEXP _CVXR_coo_test_mul_elem(SEXP lhsSEXP, SEXP rhsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type lhs(lhsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type rhs(rhsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_mul_elem(lhs, rhs));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_reshape
+Rcpp::List coo_test_reshape(Rcpp::List tensor, double new_m, double new_n);
+RcppExport SEXP _CVXR_coo_test_reshape(SEXP tensorSEXP, SEXP new_mSEXP, SEXP new_nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type new_m(new_mSEXP);
+    Rcpp::traits::input_parameter< double >::type new_n(new_nSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_reshape(tensor, new_m, new_n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_reshape_parametric_constant
+Rcpp::List coo_test_reshape_parametric_constant(Rcpp::List tensor, double new_m, double new_n);
+RcppExport SEXP _CVXR_coo_test_reshape_parametric_constant(SEXP tensorSEXP, SEXP new_mSEXP, SEXP new_nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type tensor(tensorSEXP);
+    Rcpp::traits::input_parameter< double >::type new_m(new_mSEXP);
+    Rcpp::traits::input_parameter< double >::type new_n(new_nSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_reshape_parametric_constant(tensor, new_m, new_n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_deduplicate_parametric_entries
+Rcpp::List coo_test_deduplicate_parametric_entries(Rcpp::NumericVector data, Rcpp::NumericVector param_idx, Rcpp::NumericVector positions, double num_positions);
+RcppExport SEXP _CVXR_coo_test_deduplicate_parametric_entries(SEXP dataSEXP, SEXP param_idxSEXP, SEXP positionsSEXP, SEXP num_positionsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type param_idx(param_idxSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type positions(positionsSEXP);
+    Rcpp::traits::input_parameter< double >::type num_positions(num_positionsSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_deduplicate_parametric_entries(data, param_idx, positions, num_positions));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_get_variable_tensor
+Rcpp::List coo_test_get_variable_tensor(Rcpp::NumericVector shape, int variable_id);
+RcppExport SEXP _CVXR_coo_test_get_variable_tensor(SEXP shapeSEXP, SEXP variable_idSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< int >::type variable_id(variable_idSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_get_variable_tensor(shape, variable_id));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_get_data_tensor
+Rcpp::List coo_test_get_data_tensor(SEXP xp);
+RcppExport SEXP _CVXR_coo_test_get_data_tensor(SEXP xpSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_get_data_tensor(xp));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_get_constant_data
+Rcpp::List coo_test_get_constant_data(SEXP xp, Rcpp::IntegerVector id_to_col, Rcpp::IntegerVector param_to_size, Rcpp::IntegerVector param_to_col, int param_size_plus_one, int var_length, Rcpp::Nullable<Rcpp::NumericVector> target_shape);
+RcppExport SEXP _CVXR_coo_test_get_constant_data(SEXP xpSEXP, SEXP id_to_colSEXP, SEXP param_to_sizeSEXP, SEXP param_to_colSEXP, SEXP param_size_plus_oneSEXP, SEXP var_lengthSEXP, SEXP target_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type id_to_col(id_to_colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_size(param_to_sizeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_to_col(param_to_colSEXP);
+    Rcpp::traits::input_parameter< int >::type param_size_plus_one(param_size_plus_oneSEXP);
+    Rcpp::traits::input_parameter< int >::type var_length(var_lengthSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<Rcpp::NumericVector> >::type target_shape(target_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_get_constant_data(xp, id_to_col, param_to_size, param_to_col, param_size_plus_one, var_length, target_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
+// coo_test_get_kron_row_indices
+Rcpp::NumericVector coo_test_get_kron_row_indices(Rcpp::NumericVector lhs_shape, Rcpp::NumericVector rhs_shape);
+RcppExport SEXP _CVXR_coo_test_get_kron_row_indices(SEXP lhs_shapeSEXP, SEXP rhs_shapeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type lhs_shape(lhs_shapeSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type rhs_shape(rhs_shapeSEXP);
+    rcpp_result_gen = Rcpp::wrap(coo_test_get_kron_row_indices(lhs_shape, rhs_shape));
+    return rcpp_result_gen;
+END_RCPP
+}
 // CseKeys__new
 SEXP CseKeys__new();
 RcppExport SEXP _CVXR_CseKeys__new() {
@@ -452,6 +799,28 @@ BEGIN_RCPP
     return R_NilValue;
 END_RCPP
 }
+// LinOp__set_axis
+void LinOp__set_axis(SEXP xp, Rcpp::IntegerVector value);
+RcppExport SEXP _CVXR_LinOp__set_axis(SEXP xpSEXP, SEXP valueSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type value(valueSEXP);
+    LinOp__set_axis(xp, value);
+    return R_NilValue;
+END_RCPP
+}
+// LinOp__get_axis
+SEXP LinOp__get_axis(SEXP xp);
+RcppExport SEXP _CVXR_LinOp__get_axis(SEXP xpSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    rcpp_result_gen = Rcpp::wrap(LinOp__get_axis(xp));
+    return rcpp_result_gen;
+END_RCPP
+}
 // LinOp__set_linOp_data
 void LinOp__set_linOp_data(SEXP xp, SEXP yp);
 RcppExport SEXP _CVXR_LinOp__set_linOp_data(SEXP xpSEXP, SEXP ypSEXP) {
@@ -610,6 +979,35 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// ProblemData__get_tensor_reduced
+Rcpp::List ProblemData__get_tensor_reduced(SEXP xp, Rcpp::IntegerVector param_ids, Rcpp::IntegerVector param_sizes, Rcpp::IntegerVector col_offsets, int constr_length, int n_cols);
+RcppExport SEXP _CVXR_ProblemData__get_tensor_reduced(SEXP xpSEXP, SEXP param_idsSEXP, SEXP param_sizesSEXP, SEXP col_offsetsSEXP, SEXP constr_lengthSEXP, SEXP n_colsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type xp(xpSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_ids(param_idsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type param_sizes(param_sizesSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type col_offsets(col_offsetsSEXP);
+    Rcpp::traits::input_parameter< int >::type constr_length(constr_lengthSEXP);
+    Rcpp::traits::input_parameter< int >::type n_cols(n_colsSEXP);
+    rcpp_result_gen = Rcpp::wrap(ProblemData__get_tensor_reduced(xp, param_ids, param_sizes, col_offsets, constr_length, n_cols));
+    return rcpp_result_gen;
+END_RCPP
+}
+// reduce_flat_rows
+Rcpp::List reduce_flat_rows(Rcpp::NumericVector I, int nrow, int ncol);
+RcppExport SEXP _CVXR_reduce_flat_rows(SEXP ISEXP, SEXP nrowSEXP, SEXP ncolSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type I(ISEXP);
+    Rcpp::traits::input_parameter< int >::type nrow(nrowSEXP);
+    Rcpp::traits::input_parameter< int >::type ncol(ncolSEXP);
+    rcpp_result_gen = Rcpp::wrap(reduce_flat_rows(I, nrow, ncol));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_CVXR_build_matrix_0", (DL_FUNC) &_CVXR_build_matrix_0, 4},
@@ -618,6 +1016,33 @@ static const R_CallMethodDef CallEntries[] = {
     {"_CVXR_multiply_dgCMatrix_vector", (DL_FUNC) &_CVXR_multiply_dgCMatrix_vector, 2},
     {"_CVXR_sweep_in_place", (DL_FUNC) &_CVXR_sweep_in_place, 2},
     {"_CVXR_upper_tri_to_full", (DL_FUNC) &_CVXR_upper_tri_to_full, 1},
+    {"_CVXR_coo_build_matrix", (DL_FUNC) &_CVXR_coo_build_matrix, 7},
+    {"_CVXR_coo_build_matrix_reduced", (DL_FUNC) &_CVXR_coo_build_matrix_reduced, 6},
+    {"_CVXR_coo_test_compute_indptr", (DL_FUNC) &_CVXR_coo_test_compute_indptr, 2},
+    {"_CVXR_coo_test_to_stacked_sparse", (DL_FUNC) &_CVXR_coo_test_to_stacked_sparse, 1},
+    {"_CVXR_coo_test_from_stacked_sparse", (DL_FUNC) &_CVXR_coo_test_from_stacked_sparse, 5},
+    {"_CVXR_coo_test_select_rows", (DL_FUNC) &_CVXR_coo_test_select_rows, 2},
+    {"_CVXR_coo_test_scale", (DL_FUNC) &_CVXR_coo_test_scale, 2},
+    {"_CVXR_coo_test_negate", (DL_FUNC) &_CVXR_coo_test_negate, 1},
+    {"_CVXR_coo_test_transpose_helper", (DL_FUNC) &_CVXR_coo_test_transpose_helper, 1},
+    {"_CVXR_coo_test_add", (DL_FUNC) &_CVXR_coo_test_add, 2},
+    {"_CVXR_coo_test_kron_eye_r", (DL_FUNC) &_CVXR_coo_test_kron_eye_r, 2},
+    {"_CVXR_coo_test_kron_eye_l", (DL_FUNC) &_CVXR_coo_test_kron_eye_l, 2},
+    {"_CVXR_coo_test_kron_nd_structure_mul", (DL_FUNC) &_CVXR_coo_test_kron_nd_structure_mul, 3},
+    {"_CVXR_coo_test_build_interleaved_mul", (DL_FUNC) &_CVXR_coo_test_build_interleaved_mul, 3},
+    {"_CVXR_coo_test_build_interleaved_param_mul", (DL_FUNC) &_CVXR_coo_test_build_interleaved_param_mul, 3},
+    {"_CVXR_coo_test_kron_nd_structure_rmul", (DL_FUNC) &_CVXR_coo_test_kron_nd_structure_rmul, 3},
+    {"_CVXR_coo_test_build_interleaved_rmul", (DL_FUNC) &_CVXR_coo_test_build_interleaved_rmul, 3},
+    {"_CVXR_coo_test_build_interleaved_param_rmul", (DL_FUNC) &_CVXR_coo_test_build_interleaved_param_rmul, 3},
+    {"_CVXR_coo_test_matmul", (DL_FUNC) &_CVXR_coo_test_matmul, 2},
+    {"_CVXR_coo_test_mul_elem", (DL_FUNC) &_CVXR_coo_test_mul_elem, 2},
+    {"_CVXR_coo_test_reshape", (DL_FUNC) &_CVXR_coo_test_reshape, 3},
+    {"_CVXR_coo_test_reshape_parametric_constant", (DL_FUNC) &_CVXR_coo_test_reshape_parametric_constant, 3},
+    {"_CVXR_coo_test_deduplicate_parametric_entries", (DL_FUNC) &_CVXR_coo_test_deduplicate_parametric_entries, 4},
+    {"_CVXR_coo_test_get_variable_tensor", (DL_FUNC) &_CVXR_coo_test_get_variable_tensor, 2},
+    {"_CVXR_coo_test_get_data_tensor", (DL_FUNC) &_CVXR_coo_test_get_data_tensor, 1},
+    {"_CVXR_coo_test_get_constant_data", (DL_FUNC) &_CVXR_coo_test_get_constant_data, 7},
+    {"_CVXR_coo_test_get_kron_row_indices", (DL_FUNC) &_CVXR_coo_test_get_kron_row_indices, 2},
     {"_CVXR_CseKeys__new", (DL_FUNC) &_CVXR_CseKeys__new, 0},
     {"_CVXR_CseKeys__class_code", (DL_FUNC) &_CVXR_CseKeys__class_code, 2},
     {"_CVXR_CseKeys__memo_get", (DL_FUNC) &_CVXR_CseKeys__memo_get, 2},
@@ -649,6 +1074,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_CVXR_LinOp__get_slice", (DL_FUNC) &_CVXR_LinOp__get_slice, 1},
     {"_CVXR_LinOp__set_slice", (DL_FUNC) &_CVXR_LinOp__set_slice, 2},
     {"_CVXR_LinOp__set_data_ndim", (DL_FUNC) &_CVXR_LinOp__set_data_ndim, 2},
+    {"_CVXR_LinOp__set_axis", (DL_FUNC) &_CVXR_LinOp__set_axis, 2},
+    {"_CVXR_LinOp__get_axis", (DL_FUNC) &_CVXR_LinOp__get_axis, 1},
     {"_CVXR_LinOp__set_linOp_data", (DL_FUNC) &_CVXR_LinOp__set_linOp_data, 2},
     {"_CVXR_LinOpVector__new", (DL_FUNC) &_CVXR_LinOpVector__new, 0},
     {"_CVXR_LinOpVector__push_back", (DL_FUNC) &_CVXR_LinOpVector__push_back, 2},
@@ -663,6 +1090,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_CVXR_ProblemData__get_param_ids", (DL_FUNC) &_CVXR_ProblemData__get_param_ids, 1},
     {"_CVXR_ProblemData__get_num_vecs", (DL_FUNC) &_CVXR_ProblemData__get_num_vecs, 2},
     {"_CVXR_ProblemData__get_tensor", (DL_FUNC) &_CVXR_ProblemData__get_tensor, 5},
+    {"_CVXR_ProblemData__get_tensor_reduced", (DL_FUNC) &_CVXR_ProblemData__get_tensor_reduced, 6},
+    {"_CVXR_reduce_flat_rows", (DL_FUNC) &_CVXR_reduce_flat_rows, 3},
     {NULL, NULL, 0}
 };
 

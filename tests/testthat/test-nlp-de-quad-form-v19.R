@@ -105,7 +105,7 @@ test_that("DE quad_form: sparse constant P over a sliced x[1:k] passes the deriv
 ## @cvxpy nlp_tests/stress_tests_diff_engine/test_quad_form.py::TestQuadFormDiffEngine::test_quad_form_dense_P_nonlinear_composition
 test_that("DE quad_form: dense constant P over sin(x * x) passes the derivative check", {
   x <- .de_qf_var(6, 15)
-  prob <- Problem(Minimize(quad_form(sin(multiply(x, x)), .de_spd(6, 5))))
+  prob <- Problem(Minimize(quad_form(sin(x * x), .de_spd(6, 5))))
   nlp_derivative_check(prob)
 })
 

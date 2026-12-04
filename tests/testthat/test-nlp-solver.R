@@ -41,10 +41,13 @@ test_that("Bounds lowers constraints and extracts cl/cu/lb/ub/x0", {
 ## x = (1, 1) for the NonNeg problem below, whose optimum is 2 at x = (2, 2)).
 ## CVXR lowers all three instead; 1.9.2.9137 aborted on them.
 test_that("Bounds lowers NonNeg, NonPos, and Zero constraints (C0841)", {
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where the constraint is built.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(2L)
   value(x) <- c(0, 0)
   c1 <- NonNeg(x - 2)
-  c2 <- NonPos(x - 0.5)
+  expect_warning(c2 <- NonPos(x - 0.5), class = "CvxpyDeprecationWarning")
   c3 <- Zero(x[1] - 3)
   prob <- Problem(Minimize(sum_squares(x - 1)), list(c1, c2, c3))
   expect_true(is_dnlp(prob))

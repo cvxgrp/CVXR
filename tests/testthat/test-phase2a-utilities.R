@@ -285,7 +285,7 @@ test_that("is_scalar_linop: scalar constant is scalar", {
   expect_true(CVXR:::is_scalar_linop(op))
 })
 
-## CVXPY takes `value[0, 0]` for a (1, 1) shape (lin_utils.py:114-117); the R
+## CVXPY takes `value[0, 0]` for a (1, 1) shape (lin_utils.py:115-118); the R
 ## port had an extra arm returning `value[1L]` of a longer or empty vector
 ## (sweep item 4, pass A1).
 ## @cvxpy lin_utils.py::create_const

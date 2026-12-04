@@ -198,6 +198,48 @@ test_that("SymbolicQuadForm without block_indices keeps NULL", {
 })
 
 ## @cvxpy NONE
+test_that("an atom whose get_data() holds a NULL or a list still has a name", {
+  ## Before 1.9.4 expr_name(Atom) and format_labeled(Atom) rendered each data
+  ## element with as.character() and required one string back, so a
+  ## SymbolicQuadForm (data: the original expression and block_indices) could
+  ## not be named or printed: "values must be length 1". CVXPY's Atom.name
+  ## uses str(elem), which takes any object (atom.py:57-64).
+  x <- Variable(2, name = "x")
+  P <- diag(2)
+  sqf <- SymbolicQuadForm(x, Constant(P), quad_form(x, P))
+  nm <- "CVXR::SymbolicQuadForm(x, [2x2 matrix], CVXR::QuadForm(x, [2x2 matrix]), NULL)"
+  expect_identical(expr_name(sqf), nm)
+  expect_identical(format_labeled(sqf), nm)
+  expect_identical(utils::capture.output(print(sqf))[[1L]], nm)
+
+  sqf2 <- SymbolicQuadForm(x, Constant(P), quad_form(x, P), block_indices = list(1L, 2L))
+  expect_identical(
+    expr_name(sqf2),
+    "CVXR::SymbolicQuadForm(x, [2x2 matrix], CVXR::QuadForm(x, [2x2 matrix]), list(1, 2))"
+  )
+})
+
+## @cvxpy NONE
+test_that("every kind of get_data() element renders as one string", {
+  ## What rendered before is unchanged: a scalar, a logical, an Expression.
+  expect_identical(.atom_data_str(2), "2")
+  expect_identical(.atom_data_str(0.5), "0.5")
+  expect_identical(.atom_data_str(FALSE), "FALSE")
+  expect_identical(.atom_data_str("F"), "F")
+  expect_identical(.atom_data_str(matrix(2)), "2")
+  expect_identical(.atom_data_str(Parameter(1, name = "p")), "p")
+  expect_identical(.atom_data_str(Constant(3)), "3")
+  ## What aborted before.
+  expect_identical(.atom_data_str(NULL), "NULL")
+  expect_identical(.atom_data_str(c(3, 2, 1)), "c(3, 2, 1)")
+  expect_identical(.atom_data_str(c(2L, 3L)), "c(2, 3)")
+  expect_identical(.atom_data_str(numeric(0)), "c()")
+  expect_identical(.atom_data_str(list(1:2, 3L)), "list(1:2, 3)")
+  expect_identical(.atom_data_str(matrix(0, 2, 3)), "[2x3 matrix]")
+  expect_identical(.atom_data_str(Matrix::Diagonal(3)), "[3x3 matrix]")
+})
+
+## @cvxpy NONE
 test_that("quad_over_lin with axis reaches the QP path with per-output blocks", {
   ## Before 1.9.2.9141 the quad canon returned NULL for any axis, so the atom
   ## went to the SOC canon and a QP-only solver refused the problem

@@ -32,9 +32,12 @@ test_that("bisection survives a solver failure near the optimum", {
   x <- Variable(nonneg = TRUE)
   y <- Variable(nonneg = TRUE)
   prob <- Problem(Maximize(x * y), list(x + y <= 1e-4))
-  expect_warning(
-    val <- psolve(prob, solver = "CLARABEL", qcp = TRUE),
-    "Solver failed at iteration")                 # pytest.warns(RuntimeWarning)
+  ## pytest.warns(RuntimeWarning): the first of bisection's warnings is
+  ## asserted; the rest of them are muffled by class.
+  suppressWarnings(
+    expect_warning(val <- psolve(prob, solver = "CLARABEL", qcp = TRUE),
+                   "Solver failed", class = "BisectionWarning"),
+    classes = "BisectionWarning")
   expect_true(status(prob) %in% SOLUTION_PRESENT)
   expect_lt(abs(val - 2.5e-9), 5e-7)
 })
@@ -53,7 +56,9 @@ test_that("ordinary DQCP bisection is unaffected", {
   a <- Variable(nonneg = TRUE)
   b <- Variable(nonneg = TRUE)
   rp <- Problem(Minimize((a + 1) / (b + 1)), list(a >= 1, b <= 3, a <= 2))
-  rv <- psolve(rp, solver = "CLARABEL", qcp = TRUE)
+  ## Sub-solves fail near the optimum, and each one warns.
+  suppressWarnings(rv <- psolve(rp, solver = "CLARABEL", qcp = TRUE),
+                   classes = "BisectionWarning")
   expect_equal(rv, 0.5, tolerance = 1e-4)
 })
 
@@ -113,11 +118,22 @@ test_that("a solver that fails at every query point stops with the upstream mess
   b <- Variable(nonneg = TRUE)
   prob <- Problem(Minimize((a + 1) / (b + 1)), list(a >= 1, b <= 3, a <= 2))
   inj <- .failing_bisect_solve(2:1000)
+  ## Every failed query warns before the loop gives up; each warning is
+  ## collected and checked below.
+  warns <- character()
   expect_error(
-    suppressWarnings(testthat::with_mocked_bindings(
-      psolve(prob, solver = "CLARABEL", qcp = TRUE, low = 0, high = 2),
-      .bisect_solve = inj$fake, .package = "CVXR")),
+    withCallingHandlers(
+      testthat::with_mocked_bindings(
+        psolve(prob, solver = "CLARABEL", qcp = TRUE, low = 0, high = 2),
+        .bisect_solve = inj$fake, .package = "CVXR"),
+      warning = function(w) {
+        warns <<- c(warns, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }),
     "Solver failed at every query point")
+  expect_gt(length(warns), 0L)
+  expect_match(warns, "^Solver failed at iteration [0-9]+, querying a point closer",
+               all = TRUE)
   ## The query point halves its distance to `high` on every failure and
   ## reaches it in finite steps, well inside max_iters = 100.
   expect_lt(inj$counter$n, 100L)
@@ -161,11 +177,20 @@ test_that("the bisection loop aborts with class SolverError", {
   b <- Variable(nonneg = TRUE)
   prob <- Problem(Minimize((a + 1) / (b + 1)), list(a >= 1, b <= 3, a <= 2))
   inj <- .failing_bisect_solve(2:1000)
+  warns <- character()
   expect_error(
-    suppressWarnings(testthat::with_mocked_bindings(
-      psolve(prob, solver = "CLARABEL", qcp = TRUE, low = 0, high = 2),
-      .bisect_solve = inj$fake, .package = "CVXR")),
+    withCallingHandlers(
+      testthat::with_mocked_bindings(
+        psolve(prob, solver = "CLARABEL", qcp = TRUE, low = 0, high = 2),
+        .bisect_solve = inj$fake, .package = "CVXR"),
+      warning = function(w) {
+        warns <<- c(warns, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }),
     "Solver failed at every query point", class = "SolverError")
+  expect_gt(length(warns), 0L)
+  expect_match(warns, "^Solver failed at iteration [0-9]+, querying a point closer",
+               all = TRUE)
 
   a <- Variable(nonneg = TRUE)
   b <- Variable(nonneg = TRUE)
@@ -198,6 +223,9 @@ test_that("the bisection loop aborts with class SolverError", {
       cli::cli_warn("Solution may be inaccurate. (injected)")
     if (identical(mode, "warn_dpp"))
       cli::cli_warn("injected: problem is not DPP", class = "DPPWarning")
+    ## A real inaccurate solve: SCS stopped after one iteration.
+    if (identical(mode, "inaccurate"))
+      return(real(problem, solver = "SCS", max_iters = 1L))
     real(problem, ...)
   }
   list(fake = fake, counter = counter, real = real)
@@ -246,6 +274,59 @@ test_that("sub-solve warnings reach the user except the DPP one", {
     psolve = inj$fake, .package = "CVXR"))
   expect_equal(res$value, 12)
   expect_identical(res$warnings, "Solution may be inaccurate. (injected)")
+})
+
+## R-only condition classes (CVXR 1.9.3.9150), so that the warnings of a
+## bisection can be handled apart from every other warning: the two bisection
+## raises (bisection.py:38-43, :147-151) carry BisectionWarning; "Solution may
+## be inaccurate" (problem.py:1444-1449) carries InaccurateSolutionWarning, and
+## BisectionWarning as well when it comes from a sub-solve. Seen failing on
+## 9149, where none of the three carries a class.
+.collect_warning_conditions <- function(expr) {
+  cnds <- list()
+  withCallingHandlers(expr, warning = function(w) {
+    cnds[[length(cnds) + 1L]] <<- w
+    invokeRestart("muffleWarning")
+  })
+  cnds
+}
+
+## @cvxpy NONE (R-only condition classes)
+test_that("bisection's warnings carry class BisectionWarning, a direct solve's do not", {
+  ## A direct solve that is inaccurate.
+  x <- Variable(2)
+  direct <- Problem(Minimize(sum_squares(x - c(1, 2))), list(x >= 0))
+  cnds <- .collect_warning_conditions(psolve(direct, solver = "SCS", max_iters = 1L))
+  expect_length(cnds, 1L)
+  expect_match(conditionMessage(cnds[[1L]]), "^Solution may be inaccurate\\. ")
+  expect_true(inherits(cnds[[1L]], "InaccurateSolutionWarning"))
+  expect_false(inherits(cnds[[1L]], "BisectionWarning"))
+
+  ## A bisection whose first query fails (two warnings) and whose second is
+  ## inaccurate (one).
+  prob <- .ceil_prob()
+  inj <- .failing_psolve(c("2" = "solvererror", "3" = "inaccurate"))
+  cnds <- .collect_warning_conditions(testthat::with_mocked_bindings(
+    inj$real(prob, solver = "CLARABEL", qcp = TRUE, low = 12, high = 17),
+    psolve = inj$fake, .package = "CVXR"))
+  msgs <- gsub("\\s+", " ", vapply(cnds, conditionMessage, character(1)))
+  expect_identical(msgs[1:2], c(
+    "Solver failed, attempting to continue bisection.",
+    "Solver failed at iteration 0, querying a point closer to the feasible end of the interval."))
+  expect_match(msgs[3L], "^Solution may be inaccurate\\. Try another solver")
+  expect_length(cnds, 3L)
+  expect_true(all(vapply(cnds, inherits, logical(1), what = "BisectionWarning")))
+  expect_identical(vapply(cnds, inherits, logical(1), what = "InaccurateSolutionWarning"),
+                   c(FALSE, FALSE, TRUE))
+
+  ## What the tests of a DQCP answer rely on: the class muffles them all.
+  prob <- .ceil_prob()
+  inj <- .failing_psolve(c("2" = "solvererror", "3" = "inaccurate"))
+  expect_no_warning(suppressWarnings(
+    testthat::with_mocked_bindings(
+      inj$real(prob, solver = "CLARABEL", qcp = TRUE, low = 12, high = 17),
+      psolve = inj$fake, .package = "CVXR"),
+    classes = "BisectionWarning"))
 })
 
 ## @cvxpy NONE (bisection.py:78-79, :92-93 and :98-100 raise error.SolverError)

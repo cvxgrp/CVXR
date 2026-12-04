@@ -86,11 +86,13 @@ test_that("problem_data() for DIFFCP keeps parameter-driven zeros in A", {
   expect_true(inherits(A, "sparseMatrix"))
   ## At p = 0 that entry is numerically zero but must still be STORED.
   expect_gt(sum(A@x == 0), 0)
-  ## ...and it disappears from an ordinary (non-DIFFCP) compile, which is the
-  ## contrast that shows the flag is doing the work rather than some accident.
+  ## Since 1.9.3.9118 an ordinary (non-DIFFCP) compile stores it too: A keeps
+  ## one sparsity pattern at every parameter value, as in CVXPY (ReducedMat
+  ## port, second half). Through 1.9.3.9117 the entry was absent here, and
+  ## `keep_zeros` was what put it back.
   h2 <- .kz_problem(0)
   pd2 <- problem_data(h2$prob, solver = "SCS")
-  expect_equal(sum(pd2$data[["A"]]@x == 0), 0)
+  expect_gt(sum(pd2$data[["A"]]@x == 0), 0)
 })
 
 test_that("A_mapping_nonzero_rows finds the parameter-driven rows", {
@@ -102,8 +104,19 @@ test_that("A_mapping_nonzero_rows finds the parameter-driven rows", {
   skip_if(is.null(pp), "solver data carries no param_prob")
   rows <- CVXR:::A_mapping_nonzero_rows(pp@A_tensor, pp@x_length,
                                         const_col = pp@param_id_to_col[["-1"]])
+  ## Since 1.9.3.9116 the tensor is reduced and the result is 0-based positions
+  ## in its row list (ReducedMat port, stage 2).
   expect_gt(length(rows), 0)
-  expect_true(all(rows >= 1))
-  ## Every returned row must lie inside the A block, never the trailing b block.
-  expect_true(all(rows <= (nrow(pp@A_tensor) %/% (pp@x_length + 1L)) * pp@x_length))
+  expect_true(all(rows >= 0))
+  ## Every returned row must lie inside the A block, never the trailing b
+  ## column: the reduced rows are in column-major order, so those are the
+  ## positions before the pointer of matrix column x_length.
+  expect_true(all(rows < pp@A_tensor$p[pp@x_length + 1L]))
+  ## The same rows as the tall-tensor function found through 1.9.3.9115.
+  At <- pp@A_tensor
+  flat <- At$i + rep.int(seq_len(At$dim[2L]) - 1L, diff(At$p)) * At$dim[1L]
+  expect_identical(
+    as.integer(flat[rows + 1L]) + 1L,
+    ref_A_mapping_nonzero_rows(rt_to_tall(At), pp@x_length,
+                               const_col = pp@param_id_to_col[["-1"]]))
 })

@@ -1,6 +1,6 @@
 # Tests for NLP constraint-dual recovery (CVXR extension, CVXPY 1.9.0).
 #
-# CVXPY's UNO interface returns an empty dual map (uno_nlpif.py:94). CVXR
+# CVXPY's UNO interface returns an empty dual map (uno_nlpif.py:116). CVXR
 # recovers constraint duals from Uno's constraint_dual: the lowered-constraint
 # duals are mapped back to the user's constraints (Zero from an equality keeps
 # the sign; NonNeg from an inequality flips it). These tests pin the convention

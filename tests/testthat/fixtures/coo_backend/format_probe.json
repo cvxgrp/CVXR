@@ -1,0 +1,1231 @@
+{
+ "cvxpy_version": "1.9.4",
+ "generator": "scripts/dump_coo_fixtures.py",
+ "group": "format_probe",
+ "cases": [
+  {
+   "name": "vector_variable/call0",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "2": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "1": 6
+    },
+    "param_to_col": {
+     "1": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null,
+       null
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     3,
+     7
+    ],
+    "row": [
+     0,
+     1
+    ],
+    "col": [
+     6,
+     6
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "vector_variable/call1",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "2": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "1": 6
+    },
+    "param_to_col": {
+     "1": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "dense_const",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3
+        ],
+        "values": [
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "type": "neg",
+       "shape": [
+        3
+       ],
+       "args": [
+        {
+         "type": "mul",
+         "shape": [
+          3
+         ],
+         "args": [
+          {
+           "type": "variable",
+           "shape": [
+            2
+           ],
+           "args": [],
+           "data": {
+            "kind": "int",
+            "value": 2
+           }
+          }
+         ],
+         "data": {
+          "kind": "linop",
+          "node": {
+           "type": "param",
+           "shape": [
+            3,
+            2
+           ],
+           "args": [],
+           "data": {
+            "kind": "int",
+            "value": 1
+           }
+          }
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "neg",
+    "param",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     9,
+     7
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     6,
+     6
+    ],
+    "values": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "nd_batch_parameter/call0",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "2": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "1": 12
+    },
+    "param_to_col": {
+     "1": 0,
+     "-1": 12
+    },
+    "param_size_plus_one": 13,
+    "var_length": 16
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2,
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null,
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 3,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     17,
+     13
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "col": [
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "nd_batch_parameter/call1",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "2": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "1": 12
+    },
+    "param_to_col": {
+     "1": 0,
+     "-1": 12
+    },
+    "param_size_plus_one": 13,
+    "var_length": 16
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      2,
+      3,
+      4
+     ],
+     "args": [
+      {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3,
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3,
+         4
+        ],
+        "values": [
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "type": "neg",
+       "shape": [
+        2,
+        3,
+        4
+       ],
+       "args": [
+        {
+         "type": "mul",
+         "shape": [
+          2,
+          3,
+          4
+         ],
+         "args": [
+          {
+           "type": "variable",
+           "shape": [
+            2,
+            2,
+            4
+           ],
+           "args": [],
+           "data": {
+            "kind": "int",
+            "value": 2
+           }
+          }
+         ],
+         "data": {
+          "kind": "linop",
+          "node": {
+           "type": "param",
+           "shape": [
+            2,
+            3,
+            2
+           ],
+           "args": [],
+           "data": {
+            "kind": "int",
+            "value": 1
+           }
+          }
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "neg",
+    "param",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 3,
+   "min_ndim": 3,
+   "result": {
+    "shape": [
+     408,
+     13
+    ],
+    "row": [
+     0,
+     102,
+     204,
+     306,
+     25,
+     127,
+     229,
+     331,
+     2,
+     104,
+     206,
+     308,
+     27,
+     129,
+     231,
+     333,
+     4,
+     106,
+     208,
+     310,
+     29,
+     131,
+     233,
+     335,
+     48,
+     150,
+     252,
+     354,
+     73,
+     175,
+     277,
+     379,
+     50,
+     152,
+     254,
+     356,
+     75,
+     177,
+     279,
+     381,
+     52,
+     154,
+     256,
+     358,
+     77,
+     179,
+     281,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393,
+     394,
+     395,
+     396,
+     397,
+     398,
+     399,
+     400,
+     401,
+     402,
+     403,
+     404,
+     405,
+     406,
+     407
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     8,
+     8,
+     8,
+     8,
+     9,
+     9,
+     9,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11,
+     11,
+     11,
+     11,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12,
+     12
+    ],
+    "values": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "constants_index_transpose_axis/call0",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 8
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null,
+       null
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     9,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "constants_index_transpose_axis/call1",
+   "source": "CVXPY problem compiled with canon_backend='COO'",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 8
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      2,
+      4
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        4
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          4
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "sparse_const",
+         "shape": [
+          2,
+          4
+         ],
+         "args": [],
+         "data": {
+          "kind": "sparse",
+          "shape": [
+           2,
+           4
+          ],
+          "row": [
+           0,
+           1,
+           1
+          ],
+          "col": [
+           0,
+           0,
+           3
+          ],
+          "values": [
+           1.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       }
+      },
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        4
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          4
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "dense_const",
+         "shape": [
+          2,
+          4
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           4
+          ],
+          "values": [
+           2.5,
+           2.5,
+           2.5,
+           2.5,
+           2.5,
+           2.5,
+           2.5,
+           2.5
+          ]
+         }
+        }
+       }
+      },
+      {
+       "type": "dense_const",
+       "shape": [
+        2,
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         4
+        ],
+        "values": [
+         -0.0,
+         -0.0,
+         -0.0,
+         -0.0,
+         -0.0,
+         -0.0,
+         -0.0,
+         -0.0
+        ]
+       }
+      }
+     ],
+     "data": null
+    },
+    {
+     "type": "sum",
+     "shape": [
+      4
+     ],
+     "args": [
+      {
+       "type": "dense_const",
+       "shape": [
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         4
+        ],
+        "values": [
+         1.0,
+         1.0,
+         1.0,
+         1.0
+        ]
+       }
+      },
+      {
+       "type": "neg",
+       "shape": [
+        4
+       ],
+       "args": [
+        {
+         "type": "mul",
+         "shape": [
+          4
+         ],
+         "args": [
+          {
+           "type": "mul",
+           "shape": [
+            3,
+            4
+           ],
+           "args": [
+            {
+             "type": "variable",
+             "shape": [
+              2,
+              4
+             ],
+             "args": [],
+             "data": {
+              "kind": "int",
+              "value": 1
+             }
+            }
+           ],
+           "data": {
+            "kind": "linop",
+            "node": {
+             "type": "dense_const",
+             "shape": [
+              3,
+              2
+             ],
+             "args": [],
+             "data": {
+              "kind": "dense",
+              "shape": [
+               3,
+               2
+              ],
+              "values": [
+               0.0,
+               2.0,
+               4.0,
+               1.0,
+               3.0,
+               5.0
+              ]
+             }
+            }
+           }
+          }
+         ],
+         "data": {
+          "kind": "linop",
+          "node": {
+           "type": "dense_const",
+           "shape": [
+            3
+           ],
+           "args": [],
+           "data": {
+            "kind": "dense",
+            "shape": [
+             3
+            ],
+            "values": [
+             1.0,
+             1.0,
+             1.0
+            ]
+           }
+          }
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    },
+    {
+     "type": "sum",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "index",
+       "shape": [
+        2
+       ],
+       "args": [
+        {
+         "type": "transpose",
+         "shape": [
+          4,
+          2
+         ],
+         "args": [
+          {
+           "type": "variable",
+           "shape": [
+            2,
+            4
+           ],
+           "args": [],
+           "data": {
+            "kind": "int",
+            "value": 1
+           }
+          }
+         ],
+         "data": {
+          "kind": "list",
+          "tuple": false,
+          "items": [
+           null
+          ]
+         }
+        }
+       ],
+       "data": {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "slice",
+          "start": 0,
+          "stop": 2,
+          "step": 1
+         },
+         {
+          "kind": "slice",
+          "start": 0,
+          "stop": 1,
+          "step": 1
+         }
+        ]
+       }
+      },
+      {
+       "type": "dense_const",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2
+        ],
+        "values": [
+         -0.0,
+         -0.0
+        ]
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "index",
+    "mul",
+    "mul_elem",
+    "neg",
+    "sparse_const",
+    "sum",
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     126,
+     1
+    ],
+    "row": [
+     0,
+     8,
+     12,
+     15,
+     22,
+     30,
+     37,
+     41,
+     45,
+     51,
+     60,
+     66,
+     75,
+     80,
+     90,
+     95,
+     105,
+     109,
+     120,
+     121,
+     122,
+     123
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     3.5,
+     -6.0,
+     1.0,
+     2.5,
+     -9.0,
+     2.5,
+     -6.0,
+     1.0,
+     2.5,
+     -9.0,
+     2.5,
+     -6.0,
+     2.5,
+     -9.0,
+     2.5,
+     -6.0,
+     5.5,
+     -9.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ ]
+}

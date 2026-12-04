@@ -161,7 +161,8 @@ test_that("an iteration-limited CPLEX solve returns its solution", {
   prob <- Problem(Minimize(t(cv) %*% x), list(A %*% x <= bv, x >= 0, x <= 5))
   ## itlim = 1 makes CPLEX stop at CPX_STAT_ABORT_IT_LIM (10) WITH a feasible
   ## primal. Pre-fix this raised 'Solver "CPLEX" failed.'
-  val <- suppressWarnings(psolve(prob, solver = "CPLEX", itlim = 1L))
+  expect_warning(val <- psolve(prob, solver = "CPLEX", itlim = 1L),
+                 "Solution may be inaccurate")
   expect_true(is.numeric(val))
   expect_true(is.finite(as.numeric(val)))
   expect_equal(status(prob), "optimal_inaccurate")

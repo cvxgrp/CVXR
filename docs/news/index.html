@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">CVXR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,7 +37,52 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.9.3" id="cvxr-193">CVXR 1.9.3<a class="anchor" aria-label="anchor" href="#cvxr-193"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.9.4" id="cvxr-194">CVXR 1.9.4<a class="anchor" aria-label="anchor" href="#cvxr-194"></a></h2>
+<ul><li>Dividing by a complex constant or <code>Parameter</code> now gives the right result, as in CVXPY 1.9.4; it used to return a wrong answer silently.</li>
+<li>
+<code><a href="../reference/dist_ratio.html">dist_ratio()</a></code> with <code>Parameter</code> arguments now follows their current values, as in CVXPY 1.9.4.</li>
+<li>
+<code><a href="../reference/log_det.html">log_det()</a></code> of a matrix that is not positive definite is now <code>-Inf</code>, as in CVXPY 1.9.4; a matrix with an even number of negative eigenvalues used to give a finite value.</li>
+<li>With the Uno solver under <code>preset = "filtersqp"</code>, an infeasible problem is now reported <code>infeasible</code>, as in CVXPY 1.9.4; it used to be reported <code>optimal</code>.</li>
+<li>The gradient of <code><a href="../reference/max_elemwise.html">max_elemwise()</a></code>, <code><a href="../reference/min_elemwise.html">min_elemwise()</a></code>, <code><a href="../reference/rel_entr.html">rel_entr()</a></code> and <code><a href="../reference/kl_div.html">kl_div()</a></code> with a scalar argument alongside a vector or matrix one is now computed, as in CVXPY 1.9.4; it used to raise an error.</li>
+<li>DNLP (<code>psolve(..., nlp = TRUE)</code>) now needs sparsediff 0.10.0 or later, as CVXPY 1.9.4 needs sparsediffpy 0.10. With it, a re-solve after changing a <code>Parameter</code> under <code><a href="../reference/vstack.html">vstack()</a></code> or <code><a href="../reference/hstack.html">hstack()</a></code> no longer returns the old solution, and problems that multiply variables solve far faster: a risk-parity problem with 2,000 assets takes 1.5 s instead of 19 s.</li>
+<li>A HiGHS solve no longer fails with “Solver HIGHS failed” after a UNO solve, or after <code>threads</code> changes between HiGHS solves, in the same R session.</li>
+<li>
+<code>psolve(..., solver = "HIGHS", verbose = TRUE)</code> prints HiGHS’s log again, as in CVXPY; since highs 1.14 it printed none.</li>
+<li>Two warnings can now be handled by class: “Solution may be inaccurate” has class <code>InaccurateSolutionWarning</code>, and every warning raised during a DQCP bisection (<code>psolve(..., qcp = TRUE)</code>) has class <code>BisectionWarning</code>. Their messages are unchanged.</li>
+<li>CVXR now requires S7 1.0.0 or later.</li>
+<li>Compiling a problem is 17–27% faster: CVXR’s own generics find their methods directly in S7’s method tables. <code>options(CVXR.fast_dispatch = FALSE)</code>, set before CVXR is loaded, keeps S7’s dispatch.</li>
+<li>A problem without parameters is now cached when it is first solved, as in CVXPY: solving it again takes 36–89% less time.</li>
+<li>Overall, <code><a href="../reference/psolve.html">psolve()</a></code> takes 47% less time than in 1.9.3 on CVXR’s 19 benchmark problems (geometric mean).</li>
+<li>Problems with many constraints, variables or parameters compile faster, and building the problem matrices now takes time linear in the problem size: an LP with 8,000 dense constraints solves in 18% less time.</li>
+<li>Problems with <code><a href="../reference/geo_mean.html">geo_mean()</a></code> compile faster: on CVXR’s benchmark problem (30 weights), a solve takes 57% less time and 67% less memory.</li>
+<li>A <code><a href="../reference/max_elemwise.html">max_elemwise()</a></code> or <code><a href="../reference/min_elemwise.html">min_elemwise()</a></code> of known sign, such as <code><a href="../reference/pos.html">pos()</a></code> and <code><a href="../reference/neg.html">neg()</a></code>, no longer adds a redundant sign constraint for each element, as in CVXPY: <code>sum(pos(x))</code> with 5 elements now compiles to 15 rows instead of 20.</li>
+<li>Testing whether a constant matrix is positive or negative semidefinite, as <code><a href="../reference/quad_form.html">quad_form()</a></code> does, now tries CVXPY’s cheap tests (Gershgorin disks, a diagonal matrix) before an eigendecomposition: CVXPY’s plasticity benchmark (a 3000 x 3000 diagonal matrix) compiles in 0.06 s instead of 7 s.</li>
+<li>Problems with many second-order, exponential or power cones compile faster: CVXPY’s tv_inpainting benchmark, with 261,121 second-order cones, compiles in 8% less time.</li>
+<li>
+<code><a href="../reference/psolve.html">psolve()</a></code> and <code><a href="../reference/problem_data.html">problem_data()</a></code> gain <code>canon_backend</code> (<code>"AUTO"</code>, <code>"CPP"</code> or <code>"COO"</code>), as in CVXPY, where <code>"AUTO"</code>, the default, is CVXPY’s <code>None</code>. <code>"COO"</code> is a C++ port of CVXPY’s COO backend: it builds the same problem data, and is far faster and smaller in memory when parameters are large. Under <code>"AUTO"</code> it is selected for a DPP problem whose parameters have 1000 or more entries in total. For other problems the default stays <code>"CPP"</code>; change it with <code>options(CVXR.default_canon_backend = "COO")</code> or the environment variable <code>CVXR_DEFAULT_CANON_BACKEND</code>.</li>
+<li>Under <code>"COO"</code>, dividing by a constant that contains a zero is an error, as in CVXPY.</li>
+<li>New help page <code>?CVXR-options</code> lists CVXR’s global options.</li>
+<li>A problem with a <code>Parameter</code> no longer needs memory that grows with the square of the problem size: one scalar <code>Parameter</code> and 23,575 variables took 15 GB and now takes 0.6 GB. Such problems are also no longer limited to 2^31 - 1 rows in the parameter tensor.</li>
+<li>The matrices of a DPP problem keep one sparsity pattern at every parameter value, as in CVXPY: an entry whose parameter is zero is a stored zero.</li>
+<li>CPLEX and HiGHS no longer receive a quadratic objective when every entry of it is zero, as in CVXPY. CPLEX solved such a problem as a QP, and on an LP with several optimal points it could return a different one.</li>
+<li>MOSEK no longer warm-starts, as in CVXPY: <code>warm_start = TRUE</code> is ignored. The warm start changed no solve, and it made MOSEK fail when a re-solve changed the size of a cone (for example <code>quad_form(x, P)</code> after the rank of the parameter <code>P</code> changed).</li>
+<li>
+<code>problem_data()$data</code> now always holds <code>param_prob</code>, the compiled <code>ParamConeProg</code>, as in CVXPY. Conic solvers that do not handle integer variables no longer receive <code>bool_idx</code> and <code>int_idx</code>, as in CVXPY.</li>
+<li>A label set on a constraint after the constraint is in a problem now shows in the problem too, as in CVXPY. It used to change only the caller’s copy.</li>
+<li>SCS now runs with SCS’s own acceleration defaults, as in CVXPY (CVXR had set <code>acceleration_interval = 10</code>; SCS’s default is 5). CVXR now requires scs 3.3.1 or later.</li>
+<li>
+<code>max_denom</code> in <code><a href="../reference/geo_mean.html">geo_mean()</a></code>, <code><a href="../reference/cvxr_power.html">power()</a></code> and <code><a href="../reference/p_norm.html">p_norm()</a></code> can now exceed 2^30, as in CVXPY. Larger values used to fail with an error.</li>
+<li>
+<code>solver = "UNO"</code> could fail at the starting point, for example on <code>sum(p * log(p))</code>: with its default <code>"ipopt"</code> preset, Uno asks for a gradient before the objective has been evaluated there. Fixed (CVXPY 1.9.3 still fails with <code>"uno_ipm"</code>).</li>
+<li>
+<code>solver = "UNO"</code> is now silent unless <code>verbose = TRUE</code> (CVXPY prints Uno’s log either way), and no longer prints the solution vectors when verbose, as in CVXPY. Uno’s <code>logger</code> and <code>print_solution</code> options, if given, win.</li>
+<li>
+<code>psolve(..., nlp = TRUE, verbose = TRUE)</code> now prints CVXR’s header, as in CVXPY.</li>
+<li>Printing an atom whose data holds a <code>NULL</code>, a vector or a matrix no longer fails with “values must be length 1”.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.9.3" id="cvxr-193">CVXR 1.9.3<a class="anchor" aria-label="anchor" href="#cvxr-193"></a></h2><p class="text-muted">CRAN release: 2026-10-19</p>
 <div class="section level3">
 <h3 id="changed-results-1-9-3">Changed results<a class="anchor" aria-label="anchor" href="#changed-results-1-9-3"></a></h3>
 <p>These fix wrong answers, so code that relied on the old results will see different numbers.</p>

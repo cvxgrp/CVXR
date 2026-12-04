@@ -186,5 +186,25 @@ if (!dir.exists(test_src)) {
     cat(sprintf("Copied %d problem files to tests/testthat/_problems/\n", length(problem_files)))
   }
 
+  ## Copy the fixtures/ subdirectory (reference data read by tests, e.g. the
+  ## CVXPY COO backend fixtures written by scripts/dump_coo_fixtures.py), with
+  ## its subdirectories, in dev mode ONLY. Fixtures never go into a CRAN
+  ## build (user decision, 2026-11-14): no test listed in inst/cran_tests.csv
+  ## reads them, and they are 1.3 MB. A CRAN-listed test that needs reference
+  ## data must carry it inline.
+  fixtures_src <- file.path(test_src, "fixtures")
+  if (cran_build) {
+    cat("CRAN_BUILD=true: tests/testthat/fixtures/ NOT copied\n")
+  } else if (dir.exists(fixtures_src)) {
+    fixture_files <- list.files(fixtures_src, recursive = TRUE)
+    for (f in fixture_files) {
+      dst <- file.path(test_dst, "fixtures", f)
+      dir.create(dirname(dst), recursive = TRUE, showWarnings = FALSE)
+      file.copy(file.path(fixtures_src, f), dst)
+    }
+    cat(sprintf("Copied %d fixture files to tests/testthat/fixtures/\n",
+                length(fixture_files)))
+  }
+
   cat(sprintf("Copied %d test files to tests/testthat/\n", length(test_files)))
 }

@@ -161,7 +161,7 @@ test_that("c2r_imag_canon returns imag arg as real", {
 # ── Binary canon ──────────────────────────────────────────────────
 
 ## @cvxpy NONE
-test_that("c2r_binary_canon handles (a+bi)(c+di)", {
+test_that("c2r_multiply_like_canon handles (a+bi)(c+di)", {
   a <- Constant(matrix(c(1, 0), 2, 1))
   b <- Constant(matrix(c(0, 1), 2, 1))
   c_ <- Constant(matrix(c(2, 0), 2, 1))
@@ -169,7 +169,7 @@ test_that("c2r_binary_canon handles (a+bi)(c+di)", {
 
   ## Multiply atom — need some expression with 2 args
   expr <- a * c_  # just for shape
-  result <- c2r_binary_canon(expr, list(a, c_), list(b, d_), NULL)
+  result <- c2r_multiply_like_canon(expr, list(a, c_), list(b, d_), NULL)
   ## real: a*c - b*d; imag: a*d + b*c
   expect_false(is.null(result[[1L]]))
   expect_false(is.null(result[[2L]]))

@@ -118,6 +118,20 @@ test_that("verbose=TRUE produces CVXR header message", {
 })
 
 ## @cvxpy NONE
+test_that("verbose banners show the DESCRIPTION version, dash kept (1.9.3-1, not 1.9.3.1)", {
+  skip_if_not_installed("clarabel")
+  ver <- paste0("CVXR v", utils::packageDescription("CVXR", fields = "Version"))
+  x <- Variable()
+  prob <- Problem(Minimize(x), list(x >= 5))
+  expect_message(psolve(prob, verbose = TRUE), ver, fixed = TRUE)
+  ## the DQCP banner
+  y <- Variable(pos = TRUE)
+  qprob <- Problem(Minimize(ceiling(y)), list(y >= 1.5))
+  expect_message(psolve(qprob, qcp = TRUE, solver = "CLARABEL", verbose = TRUE),
+                 ver, fixed = TRUE)
+})
+
+## @cvxpy NONE
 test_that("verbose=TRUE produces Compilation message", {
   skip_if_not_installed("clarabel")
   x <- Variable()

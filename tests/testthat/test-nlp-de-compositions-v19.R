@@ -108,8 +108,12 @@ test_that("DE composition: sum(1 / ((x / A) @ x)) -> x = 2", {
   A <- matrix(runif(n * n), n, n)
   value(x) <- matrix(runif(n) + 1, n, 1)
   prob <- Problem(Minimize(sum_entries(1 / ((x / A) %*% x))))
-  nlp_derivative_check(prob)
-  .de_nlp_solve(prob)
+  ## x has bounds, not a sign attribute, so the sign of the denominator is
+  ## unknown and each canonicalization warns (div_canon.py).
+  expect_warning(nlp_derivative_check(prob),
+                 "could not verify that the denominator")
+  expect_warning(.de_nlp_solve(prob),
+                 "could not verify that the denominator")
   expect_equal(as.numeric(value(x)), rep(2, n), tolerance = 1e-3)
 })
 

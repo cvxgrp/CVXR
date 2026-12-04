@@ -41,6 +41,25 @@
 ## check and the sign scan once per scope (`qp` mem_alloc +16%,
 ## notes/benchmark_results.md "Regression B"); 9144 restores CVXPY's split.
 ## The audit gate fails `scoped = FALSE` on a member CVXPY decorates.
+##
+## RECORDED DIVERGENCE (ADR D_PORT.4, follow-up; registry row CACHE): the
+## cache is the object's `.cache` environment rather than an attribute dict,
+## and `scoped` is an R-only argument with no counterpart in compute_once.
+##
+## 1.9.4.9001 (user, 2026-11-30; notes/many_cons_2026-11-30.md, section 7.3):
+## the lookup is written out in the one body, as CVXPY's wrapper is (lines
+## 77-86), instead of four helper calls (.dpp_key, cache_get, cache_miss,
+## cache_set). Same key, same environment, same answers; a hit costs 0.59 us
+## instead of 1.60. Three things to keep when editing it:
+##   - outside both scopes the key is `name` itself, which is what .dpp_key
+##     returns there. The scope flags are read here, so compute_once has a row
+##     in the reader table of test-dpp-pass-skip.R (ADR D_PERF.17);
+##   - `e[[key]]` is NULL for a miss AND for a cached NULL. get0() with the
+##     sentinel tells the two apart, on that path only;
+##   - `.cache` is read by attr() (ADR D_PERF.8) and written by assign()
+##     (ADR D_PERF.15).
+## cache_get / cache_miss / cache_set (zzz_R_specific/utility.R) are kept, and
+## read and write the same store; nothing else in rsrc_tree calls them.
 
 #' Cache a member's result per (object, member, DPP scope, quad_form_dpp scope)
 #'
@@ -61,10 +80,18 @@
 #' @returns The cached or freshly computed result.
 #' @noRd
 compute_once <- function(x, name, fn, scoped = TRUE) {
-  key <- if (scoped) .dpp_key(name) else name
-  cached <- cache_get(x, key)
-  if (!cache_miss(cached)) return(cached)
+  key <- if (scoped && (.dpp_state$active || .quad_form_dpp_state$active)) {
+    .dpp_key(name)
+  } else {
+    name
+  }
+  e <- attr(x, ".cache", exact = TRUE)   ## @-bypass: D_PERF.8
+  cached <- e[[key]]
+  if (!is.null(cached)) return(cached)
+  ## NULL: a miss, or a cached NULL
+  cached <- get0(key, envir = e, inherits = FALSE, ifnotfound = .NOT_CACHED)
+  if (!identical(cached, .NOT_CACHED)) return(cached)
   result <- fn(x)
-  cache_set(x, key, result)
+  assign(key, result, envir = e)   ## ADR D_PERF.15
   result
 }

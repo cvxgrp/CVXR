@@ -347,11 +347,11 @@ test_that("ExpCone saves duals in argument order and rejects bad arguments", {
 
 ## @cvxpy test_lin_ops.py::test_lin_ops::test_parameter_and_replacement_helpers
 test_that("the LinOp constructors build the operators CVXPY's lin_utils does", {
-  ## PARTIAL PORT. CVXR's lin_utils.R carries 24 of upstream's 38 helpers; the
-  ## other 14 have no counterpart because CVXR assembles and rewrites the
+  ## PARTIAL PORT. CVXR's lin_utils.R carries 26 of upstream's 38 helpers; the
+  ## other 12 have no counterpart because CVXR assembles and rewrites the
   ## constraint/parameter graph at the Expression level (eval_params.R,
   ## canonicalization.R) or in the C++ backend, never on R-level LinOps:
-  ##   sub_expr, promote_lin_ops_for_mul, broadcast_to, concatenate,
+  ##   sub_expr, promote_lin_ops_for_mul,
   ##   get_constr_expr, create_eq, create_leq, create_geq, get_expr_vars,
   ##   get_expr_params, copy_constr, replace_new_vars, check_param_val,
   ##   replace_params_with_consts (an Expression-level `.replace_params_with_consts`
@@ -394,6 +394,9 @@ test_that("the LinOp constructors build the operators CVXPY's lin_utils does", {
   expect_equal(reshape_linop(x, c(4L, 1L))$type, "reshape_expr")
   expect_equal(hstack_linop(list(x, y), c(2L, 4L))$type, "hstack")
   expect_equal(vstack_linop(list(x, y), c(4L, 2L))$type, "vstack")
+  expect_equal(broadcast_to_linop(list(x, y), c(2L, 2L))$type, "broadcast_to")
+  ## upstream's axis=0 is axis 1 here
+  expect_equal(concatenate_linop(list(x, y), c(4L, 2L), axis = 1L)$type, "concatenate")
 
   ## Shapes, where upstream checks a shape rather than a type. CVXR has no 1-D
   ## shapes -- upstream's transpose(create_var((3,))) -> (3,) is the degenerate

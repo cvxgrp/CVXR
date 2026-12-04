@@ -230,6 +230,12 @@ void LinOp__set_type(SEXP xp, int typeValue) {
   case 25:
     oType = PARAM;
     break;
+  case 26:
+    oType = BROADCAST_TO;
+    break;
+  case 27:
+    oType = CONCATENATE;
+    break;
   default:
     err = 1;
     // std::cerr << "Error: linOp type invalid." << lin.type << std::endl;
@@ -332,6 +338,12 @@ int LinOp__get_type(SEXP xp) {
   case PARAM:
     oType = 25;
     break;
+  case BROADCAST_TO:
+    oType = 26;
+    break;
+  case CONCATENATE:
+    oType = 27;
+    break;
   default:
     oType = -255;
     Rcpp::stop("Error: LinOp type invalid");
@@ -385,6 +397,33 @@ void LinOp__set_slice(SEXP xp, std::vector<std::vector<int> > value) {
 void LinOp__set_data_ndim(SEXP xp, int ndim) {
   Rcpp::XPtr<LinOp> ptr(xp);
   ptr->data_ndim = ndim;
+}
+
+// Set the \code{axis} field of the LinOp object (see LinOp.h): numpy axes,
+// 0-based, negatives allowed. Setting it, even to an empty vector, marks the
+// axis as present; a LinOp never set has no axis (CVXPY's None).
+//
+// @param xp the LinOp Object XPtr
+// @param value an integer vector of axes
+// [[Rcpp::export(.LinOp__set_axis)]]
+void LinOp__set_axis(SEXP xp, Rcpp::IntegerVector value) {
+  Rcpp::XPtr<LinOp> ptr(xp);
+  for (R_xlen_t i = 0; i < value.size(); ++i) {
+    if (value[i] == NA_INTEGER) Rcpp::stop("LinOp axis must not contain NA");
+  }
+  ptr->axis.assign(value.begin(), value.end());
+  ptr->has_axis = true;
+}
+
+// Get the \code{axis} field of the LinOp object
+//
+// @param xp the LinOp Object XPtr
+// @return an integer vector, or NULL when no axis was set
+// [[Rcpp::export(.LinOp__get_axis)]]
+SEXP LinOp__get_axis(SEXP xp) {
+  Rcpp::XPtr<LinOp> ptr(xp);
+  if (!ptr->has_axis) return R_NilValue;
+  return Rcpp::wrap(ptr->axis);
 }
 
 // Set the \code{linOp_data} pointer of the LinOp object

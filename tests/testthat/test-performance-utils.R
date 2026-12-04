@@ -61,6 +61,29 @@ test_that("compute_once caches FALSE and NULL results, not just truthy ones", {
   expect_identical(m, 1L)
 })
 
+## Since 1.9.4.9001 compute_once has the lookup in its own body and no longer
+## calls cache_get / cache_miss / cache_set. The helpers are kept: they and
+## compute_once read and write one store, under the same keys.
+## @cvxpy NONE
+test_that("compute_once and the kept cache helpers share one store and one key rule", {
+  x <- Constant(1)
+  never <- function(obj) stop("the body must not run on a hit")
+  ## what compute_once stores, the helpers read
+  expect_identical(compute_once(x, "a", function(obj) "stored"), "stored")
+  expect_identical(cache_get(x, "a"), "stored")
+  expect_identical(with_dpp_scope(compute_once(x, "a", function(obj) "scoped")), "scoped")
+  expect_identical(cache_get(x, with_dpp_scope(.dpp_key("a"))), "scoped")
+  ## what the helpers store, compute_once serves, NULL included
+  cache_set(x, "b", "set")
+  expect_identical(compute_once(x, "b", never), "set")
+  cache_set(x, "c", NULL)
+  expect_null(compute_once(x, "c", never))
+  cache_set(x, with_quad_form_dpp_scope(.dpp_key("d")), "q")
+  expect_identical(with_quad_form_dpp_scope(compute_once(x, "d", never)), "q")
+  ## a miss is still a miss for the helper
+  expect_true(cache_miss(cache_get(x, "e")))
+})
+
 ## `scoped = FALSE` is CVXPY's plain instance attribute set once
 ## (`if self._x is None: self._x = ...`): one answer per object, whatever scope
 ## is active, and the body runs once.

@@ -211,8 +211,8 @@ size_metrics <- new_generic("size_metrics", "x")
 #'
 #' @param x An expression object.
 #' @param ... Not used.
-#' @returns Character string: \code{"POSITIVE"}, \code{"NEGATIVE"},
-#'   \code{"ZERO"}, or \code{"UNKNOWN"}.
+#' @returns Character string: \code{"NONNEGATIVE"}, \code{"NONPOSITIVE"},
+#'   \code{"ZERO"}, or \code{"UNKNOWN"}, as in CVXPY.
 #' @export
 expr_sign <- new_generic("expr_sign", "x")
 
@@ -407,6 +407,19 @@ sample_bounds <- new_generic("sample_bounds", "x")
 #' @returns List of atom objects.
 #' @keywords internal
 atoms <- new_generic("atoms", "x")
+
+## CVXPY SOURCE: utilities/canonical.py:114-119 (Canonical._supports_cpp),
+## problems/problem.py:308-313 (Problem._supports_cpp).
+## Whether cvxcore (the "CPP" canonicalization backend) implements this atom;
+## on a Problem, whether it implements every atom of the problem.
+#' @noRd
+.supports_cpp <- new_generic(".supports_cpp", "x")
+
+## CVXPY SOURCE: utilities/canonical.py:194-197 (Canonical._max_ndim),
+## problems/problem.py:301-306 (Problem._max_ndim).
+## The largest number of dimensions of any sub-expression.
+#' @noRd
+.max_ndim <- new_generic(".max_ndim", "x")
 
 #' Check if Expression is Complex
 #' @param x An expression object.
@@ -946,12 +959,18 @@ solve_via_data <- new_generic("solve_via_data", "x",
 #'   parametrized problem is not DPP instead of compiling it as non-DPP.
 #' @param ignore_dpp Logical; if \code{TRUE}, treat a DPP problem as non-DPP
 #'   (skip the DPP fast path).
+#' @param canon_backend Canonicalization backend: \code{"AUTO"} (the default)
+#'   to let CVXR choose, \code{"CPP"}, or \code{"COO"}, as in
+#'   \code{\link{psolve}}. The session default that \code{"AUTO"} falls back
+#'   to is the option \code{CVXR.default_canon_backend} (see
+#'   \code{\link{CVXR-options}}).
 #' @param ... Additional solver options.
 #' @returns A list with components \code{data}, \code{chain}, and
 #'   \code{inverse_data}.
 #' @export
 problem_data <- new_generic("problem_data", "x",
-  function(x, solver = NULL, gp = FALSE, enforce_dpp = FALSE, ignore_dpp = FALSE, ...)
+  function(x, solver = NULL, gp = FALSE, enforce_dpp = FALSE, ignore_dpp = FALSE,
+           canon_backend = c("AUTO", "CPP", "COO"), ...)
     S7_dispatch())
 
 #' Get Problem Data for a Solver (deprecated)
@@ -968,11 +987,17 @@ problem_data <- new_generic("problem_data", "x",
 #'   parametrized problem is not DPP instead of compiling it as non-DPP.
 #' @param ignore_dpp Logical; if \code{TRUE}, treat a DPP problem as non-DPP
 #'   (skip the DPP fast path).
+#' @param canon_backend Canonicalization backend: \code{"AUTO"} (the default)
+#'   to let CVXR choose, \code{"CPP"}, or \code{"COO"}, as in
+#'   \code{\link{psolve}}. The session default that \code{"AUTO"} falls back
+#'   to is the option \code{CVXR.default_canon_backend} (see
+#'   \code{\link{CVXR-options}}).
 #' @param ... Additional solver options.
 #' @returns A list with components \code{data}, \code{chain}, and
 #'   \code{inverse_data}.
 #' @seealso \code{\link{problem_data}}
 #' @export
 get_problem_data <- new_generic("get_problem_data", "x",
-  function(x, solver = NULL, gp = FALSE, enforce_dpp = FALSE, ignore_dpp = FALSE, ...)
+  function(x, solver = NULL, gp = FALSE, enforce_dpp = FALSE, ignore_dpp = FALSE,
+           canon_backend = c("AUTO", "CPP", "COO"), ...)
     S7_dispatch())

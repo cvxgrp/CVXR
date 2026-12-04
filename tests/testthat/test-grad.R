@@ -384,15 +384,12 @@ test_that("Dotsort: sorted-w placed at indices of sorted x", {
   expect_equal(as.numeric(g[[1L]]), c(1, 3, 2), tolerance = 1e-10)
 })
 
-## RECORDED DIVERGENCE (ADR D_PORT.10, `better-in-r`): CVXPY 1.9.3 dotsort._grad
-## (dotsort.py:65-82) flattens a matrix X in C order and places sorted w at the argsort
-## positions of THAT vector, while every other gradient (its own sum_largest and the
-## affine atoms included) is column-major. Measured 2026-10-10 (claims audit C0162): for
-## the X below CVXPY returns (1, 4, 3, 6, 2, 5), which matches a row-major finite
-## difference, not the column-major one its chain rule consumes. CVXR's column-major
-## gradient matches the column-major finite difference. Vectors are unaffected.
+## CVXPY 1.9.3 flattened a matrix X in C order here and returned (1, 4, 3, 6, 2, 5)
+## for the X below; this was the recorded divergence D_PORT.10. CVXPY 1.9.4 (#3607)
+## flattens in column-major order and returns (1, 6, 4, 2, 3, 5), as CVXR does
+## (measured on 1.9.4, 2026-11-28).
 ## @cvxpy test_grad.py::TestMultiVarAtomGradients::test_multi_var_atom[dotsort]
-test_that("Dotsort: matrix argument gradient is column-major (decision 23, D_PORT.10)", {
+test_that("Dotsort: matrix argument gradient is column-major", {
   X <- Variable(c(2, 3))   # .set_value() flattens to a column; set the matrix directly
   value(X) <- matrix(c(1, 7, 3, 9, 2, 8), 2, 3, byrow = TRUE)
   w <- 1:6
@@ -791,7 +788,7 @@ test_that("OneMInusPos: -I diagonal", {
 test_that("Multiply (elementwise): diag(other arg)", {
   x <- .set_value(Variable(3), c(1, 2, 3))
   y <- .set_value(Variable(3), c(4, 5, 6))
-  g <- grad(suppressWarnings(multiply(x, y)))
+  g <- grad(x * y)
   expect_equal(diag(as.matrix(g[[as.character(x@id)]])),
                c(4, 5, 6), tolerance = 1e-10)
   expect_equal(diag(as.matrix(g[[as.character(y@id)]])),

@@ -23,6 +23,7 @@ psolve(
   enforce_dpp = FALSE,
   ignore_dpp = FALSE,
   solver_path = NULL,
+  canon_backend = c("AUTO", "CPP", "COO"),
   ...
 )
 ```
@@ -37,7 +38,10 @@ psolve(
 - solver:
 
   Character string naming the solver to use (e.g., `"CLARABEL"`,
-  `"SCS"`, `"OSQP"`, `"HIGHS"`), or `NULL` for automatic selection.
+  `"SCS"`, `"OSQP"`, `"HIGHS"`), or `NULL` for automatic selection
+  (whether it tries installed commercial solvers first is a global
+  option; see
+  [`CVXR-options`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)).
 
 - gp:
 
@@ -91,6 +95,20 @@ psolve(
   messages. Cannot be combined with `solver`. Mirrors CVXPY's
   `solver_path` argument.
 
+- canon_backend:
+
+  Canonicalization backend: `"AUTO"` (the default) to let CVXR choose,
+  `"CPP"`, or `"COO"`. With `"AUTO"`, a DPP problem whose parameters
+  have 1000 or more entries in total is compiled with `"COO"`; every
+  other problem uses the session default, which is `"CPP"` unless
+  changed with `options(CVXR.default_canon_backend = "COO")` or the
+  environment variable `CVXR_DEFAULT_CANON_BACKEND` (see
+  [`CVXR-options`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
+  and
+  [`canon-backend-constants`](https://www.cvxgrp.org/CVXR/reference/canon-backend-constants.md)).
+  The backend is fixed when a problem is first compiled for a solver; a
+  later call that names a different one reuses that compilation.
+
 - ...:
 
   Solver options passed to
@@ -113,7 +131,8 @@ infeasible / unbounded problems.
 [`Problem`](https://www.cvxgrp.org/CVXR/reference/Problem.md),
 [`status`](https://www.cvxgrp.org/CVXR/reference/status.md),
 [`solver_stats`](https://www.cvxgrp.org/CVXR/reference/solver_stats.md),
-[`solver_default_param`](https://www.cvxgrp.org/CVXR/reference/solver_default_param.md)
+[`solver_default_param`](https://www.cvxgrp.org/CVXR/reference/solver_default_param.md),
+[`CVXR-options`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
 
 ## Examples
 

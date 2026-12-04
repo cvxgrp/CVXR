@@ -13,6 +13,7 @@ rsrc_tree/utilities/power_tools.R
 rsrc_tree/utilities/grad.R
 rsrc_tree/utilities/solver_context.R
 rsrc_tree/utilities/psd_utils.R
+rsrc_tree/utilities/linalg.R
 rsrc_tree/utilities/bounds.R
 rsrc_tree/settings.R
 rsrc_tree/lin_ops/LinOp.R
@@ -293,6 +294,7 @@ rsrc_tree/reductions/solvers/qp_solvers/cplex_qpif.R
 rsrc_tree/reductions/solvers/qp_solvers/piqp_qpif.R
 rsrc_tree/reductions/solvers/qp_solvers/xpress_qpif.R
 rsrc_tree/problems/problem_form.R
+rsrc_tree/reductions/solvers/solving_chain_utils.R
 rsrc_tree/reductions/solvers/solving_chain.R
 rsrc_tree/reductions/solvers/nlp_solving_chain.R
 rsrc_tree/zzz_R_specific/visualize_annotations.R
@@ -306,3 +308,4 @@ rsrc_tree/zzz_R_specific/masking.R
 rsrc_tree/zzz_R_specific/aliases.R
 rsrc_tree/zzz_R_specific/data.R
 rsrc_tree/zzz_R_specific/grad_delta_attrs.R
+rsrc_tree/zzz_R_specific/fast_dispatch.R

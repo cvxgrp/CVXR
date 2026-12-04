@@ -9,7 +9,7 @@ along with the reduction chain and inverse data for solution retrieval."><meta p
 
     <a class="navbar-brand me-2" href="../index.html">CVXR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.9.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,7 @@ along with the reduction chain and inverse data for solution retrieval.</p>
 <span>  gp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  enforce_dpp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  ignore_dpp <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  canon_backend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AUTO"</span>, <span class="st">"CPP"</span>, <span class="st">"COO"</span><span class="op">)</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -81,6 +82,14 @@ parametrized problem is not DPP instead of compiling it as non-DPP.</p></dd>
 <dt id="arg-ignore-dpp">ignore_dpp<a class="anchor" aria-label="anchor" href="#arg-ignore-dpp"></a></dt>
 <dd><p>Logical; if <code>TRUE</code>, treat a DPP problem as non-DPP
 (skip the DPP fast path).</p></dd>
+
+
+<dt id="arg-canon-backend">canon_backend<a class="anchor" aria-label="anchor" href="#arg-canon-backend"></a></dt>
+<dd><p>Canonicalization backend: <code>"AUTO"</code> (the default)
+to let CVXR choose, <code>"CPP"</code>, or <code>"COO"</code>, as in
+<code><a href="psolve.html">psolve</a></code>. The session default that <code>"AUTO"</code> falls back
+to is the option <code>CVXR.default_canon_backend</code> (see
+<code><a href="CVXR-options.html">CVXR-options</a></code>).</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

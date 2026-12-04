@@ -53,7 +53,10 @@ test_that("problem_data: the non-DPP path raises in eval_params.py:15 words", {
   require_solver("CLARABEL")
   q1 <- Parameter(name = "q1"); q2 <- Parameter(name = "q2"); t1 <- Variable()
   prob <- Problem(Minimize(q1 * q2 * t1), list(t1 >= 1))
-  expect_error(suppressWarnings(problem_data(prob, solver = "CLARABEL")),
-               "Problem contains unspecified parameters.", fixed = TRUE,
-               class = "ParameterError")
+  ## The problem is not DPP: the warning comes first, then the error.
+  expect_warning(
+    expect_error(problem_data(prob, solver = "CLARABEL"),
+                 "Problem contains unspecified parameters.", fixed = TRUE,
+                 class = "ParameterError"),
+    class = "DPPWarning")
 })

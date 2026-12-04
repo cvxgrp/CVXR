@@ -80,6 +80,14 @@ Solving problems and extracting results
   [`include_solvers()`](https://www.cvxgrp.org/CVXR/reference/available_solvers.md)
   [`set_excluded_solvers()`](https://www.cvxgrp.org/CVXR/reference/available_solvers.md)
   : List available solvers
+- [`CVXR-options`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
+  [`CVXR.default_canon_backend`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
+  [`CVXR.default_to_commercial_solvers`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
+  [`CVXR.fast_dispatch`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)
+  : Global Options
+- [`CPP_CANON_BACKEND`](https://www.cvxgrp.org/CVXR/reference/canon-backend-constants.md)
+  [`COO_CANON_BACKEND`](https://www.cvxgrp.org/CVXR/reference/canon-backend-constants.md)
+  : Canonicalization Backend Constants
 - [`residual()`](https://www.cvxgrp.org/CVXR/reference/residual.md) :
   Get the Residual of a Constraint
 - [`violation()`](https://www.cvxgrp.org/CVXR/reference/violation.md) :
@@ -186,7 +194,7 @@ Functions applied element-by-element
 - [`huber()`](https://www.cvxgrp.org/CVXR/reference/huber.md) : Create a
   Huber loss atom
 - [`inv_pos()`](https://www.cvxgrp.org/CVXR/reference/inv_pos.md) :
-  Inverse position: \\x^{-1}\\ (for x \> 0)
+  Inverse position: \\(x^{-1}\\) (for x \> 0)
 - [`kl_div()`](https://www.cvxgrp.org/CVXR/reference/kl_div.md) : KL
   Divergence: x\*log(x/y) - x + y
 - [`log1p_atom()`](https://www.cvxgrp.org/CVXR/reference/log1p_atom.md)
@@ -275,7 +283,7 @@ Norm functions and related atoms
 - [`norm_nuc()`](https://www.cvxgrp.org/CVXR/reference/norm_nuc.md) :
   Nuclear norm (sum of singular values)
 - [`mixed_norm()`](https://www.cvxgrp.org/CVXR/reference/mixed_norm.md)
-  : Mixed norm (\\L\_{p,q}\\ norm): column-wise p-norm, then q-norm
+  : Mixed norm (\\(L\_{p,q}\\) norm): column-wise p-norm, then q-norm
 - [`quad_form()`](https://www.cvxgrp.org/CVXR/reference/quad_form.md) :
   Quadratic form x^T P x
 - [`quad_over_lin()`](https://www.cvxgrp.org/CVXR/reference/quad_over_lin.md)

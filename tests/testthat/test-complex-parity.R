@@ -705,7 +705,7 @@ test_that("test_complex_qp: QP with complex variable", {
 
   ## Unconstrained
   prob <- Problem(objective)
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  psolve(prob, solver = "SCS")
   expect_equal(status(prob), "optimal")
 
   ## Constrained (X >= 0)
@@ -715,7 +715,7 @@ test_that("test_complex_qp: QP with complex variable", {
   objective2 <- Minimize(quad_over_lin(residual2, Constant(1)))
   con_nn <- (X2 >= 0)
   prob2 <- Problem(objective2, list(con_nn))
-  suppressWarnings(psolve(prob2, solver = "SCS"))
+  psolve(prob2, solver = "SCS")
   expect_equal(status(prob2), "optimal")
   d <- dual_value(con_nn)
   expect_true(!is.null(d))
@@ -882,5 +882,5 @@ test_that("test_illegal_complex_args: complex args rejected by cone constraints"
   ## CVXR warns once per session; "verbose" lifts the limit so the test sees it
   ## whatever ran before (as in test-phase2e-constraints.R).
   rlang::local_options(rlib_warning_verbosity = "verbose")
-  expect_warning(expect_error(NonPos(x)), "deprecated")
+  expect_warning(expect_error(NonPos(x)), class = "CvxpyDeprecationWarning")
 })

@@ -8,6 +8,7 @@
 <url><loc>https://www.cvxgrp.org/CVXR/index.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/news/index.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/And.html</loc></url>
+<url><loc>https://www.cvxgrp.org/CVXR/reference/CVXR-options.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/CVXR-package.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/CallbackParam.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/Constant.html</loc></url>
@@ -44,6 +45,7 @@
 <url><loc>https://www.cvxgrp.org/CVXR/reference/backward.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/bmat.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/broadcast_args.html</loc></url>
+<url><loc>https://www.cvxgrp.org/CVXR/reference/canon-backend-constants.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/canonical_form.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/canonicalize.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/cdiac.html</loc></url>
@@ -118,7 +120,6 @@
 <url><loc>https://www.cvxgrp.org/CVXR/reference/installed_solvers.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/intf_convert.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/intf_is_hermitian.html</loc></url>
-<url><loc>https://www.cvxgrp.org/CVXR/reference/intf_is_psd.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/intf_is_skew_symmetric.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/intf_is_sparse.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/intf_is_sparse_skew_symmetric.html</loc></url>
@@ -189,9 +190,11 @@
 <url><loc>https://www.cvxgrp.org/CVXR/reference/length_expr.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_args_push_back.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_new.html</loc></url>
+<url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_axis.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_data_ndim.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_dense_data.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_linop_data.html</loc></url>
+<url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_size.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_sparse_data.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_set_type.html</loc></url>
 <url><loc>https://www.cvxgrp.org/CVXR/reference/linop_size_push_back.html</loc></url>

@@ -14,7 +14,8 @@ test_that("init: diagonal variable solves without crashing", {
   D <- Variable(c(n, n), diag = TRUE)
   prob <- Problem(Maximize(sum_entries(log(exp(D)))))
   ## CVXPY only checks that this does not crash (max_iter caps the unbounded max).
-  .de_ipopt_solve(prob, max_iter = 10)
+  ## The iteration limit is hit, so the solve warns.
+  expect_warning(.de_ipopt_solve(prob, max_iter = 10), "Solution may be inaccurate")
   expect_true(status(prob) %in% c("optimal", "optimal_inaccurate", "user_limit",
                                   "unbounded", "solver_error"))
 })

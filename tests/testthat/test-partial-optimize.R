@@ -183,13 +183,15 @@ test_that("partial_optimize: grad is returned when the inner solve hits a user l
   ## Clarabel stops after one iteration -> MaxIterations -> user_limit,
   ## with a (rough) primal/dual point present.
   inner <- Problem(Maximize(entr(a)), list(x + a >= c(5, 8), x == c(0, 0)))
-  suppressWarnings(psolve(inner, solver = "CLARABEL", max_iter = 1L))
+  expect_warning(psolve(inner, solver = "CLARABEL", max_iter = 1L),
+                 "Solution may be inaccurate")
   expect_equal(status(inner), "user_limit")
 
   expr <- partial_optimize(prob, opt_vars = list(a), solver = "CLARABEL",
                            max_iter = 1L)
   value(x) <- c(0, 0)
-  g <- suppressWarnings(grad(expr))
+  ## The inner solve stops at the same limit, with the same warning.
+  expect_warning(g <- grad(expr), "Solution may be inaccurate")
   gx <- g[[as.character(x@id)]]
   expect_false(is.null(gx))
   expect_length(as.numeric(as.matrix(gx)), 2L)

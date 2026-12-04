@@ -15,7 +15,7 @@ parameters using a least squares criterion.
 We generate synthetic data where we know the true model:
 
 ``` math
- Y = X\beta + \epsilon 
+Y = X\beta + \epsilon
 ```
 
 where $`Y`$ is a $`100 \times 1`$ vector, $`X`$ is a $`100 \times 10`$
@@ -119,16 +119,17 @@ nonnegative:
 \
 `problem`` ``<-`` `[`Problem`](https://www.cvxgrp.org/CVXR/reference/Problem.md)`(``objective``, constraints ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``constraint1``, ``constraint2``)``)`\
 `result`` ``<-`` `[`psolve`](https://www.cvxgrp.org/CVXR/reference/psolve.md)`(``problem``, solver ``=`` ``"CLARABEL"``, verbose ``=`` ``TRUE``)`` ``## verbose = TRUE for details`\
-`#> ────────────────────────────────── CVXR v1.9.3 ─────────────────────────────────`\
+`#> ────────────────────────────────── CVXR v1.9.4 ─────────────────────────────────`\
 `#> ``ℹ`` Problem: 1 variable, 2 constraints (QP)`\
+`#> ``ℹ`` Your problem is compiled with the CPP canonicalization backend.`\
 `#> ``ℹ`` Compilation: ``"CLARABEL"`` via CVXR::Dcp2Cone -> CVXR::CvxAttr2Constr -> CVXR::ConeMatrixStuffing -> CVXR::Clarabel_Solver`\
-`#> ``ℹ`` Compile time: 0.005s`\
+`#> ``ℹ`` Compile time: 0.003s`\
 `#> ─────────────────────────────── Numerical solver ───────────────────────────────`\
 `#> ──────────────────────────────────── Summary ───────────────────────────────────`\
 `#> ``✔`` Status: optimal`\
 `#> ``✔`` Optimal value: 1287.63`\
-`#> ``ℹ`` Compile time: 0.005s`\
-`#> ``ℹ`` Solver time: 0.017s`\
+`#> ``ℹ`` Compile time: 0.003s`\
+`#> ``ℹ`` Solver time: 0.015s`\
 [`round`](https://rdrr.io/r/base/Round.html)`(`[`value`](https://www.cvxgrp.org/CVXR/reference/value.md)`(``betaHat``)``, ``3``)`\
 `#>         [,1]`\
 `#>  [1,]  0.000`\
@@ -197,9 +198,9 @@ and `news(package = "CVXR")` for the full details.
 
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`\
-`#> R version 4.6.1 (2026-06-24)`\
+`#> R version 4.6.2 (2026-10-29)`\
 `#> Platform: aarch64-apple-darwin23`\
-`#> Running under: macOS Tahoe 26.6.2`\
+`#> Running under: macOS Golden Gate 27.2.1`\
 `#> `\
 `#> Matrix products: default`\
 `#> BLAS:   /Library/Frameworks/R.framework/Versions/4.6/Resources/lib/libRblas.0.dylib `\
@@ -215,19 +216,19 @@ and `news(package = "CVXR")` for the full details.
 `#> [1] stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] CVXR_1.9.3`\
+`#> [1] CVXR_1.9.4`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
-`#>  [1] piqp_0.6.2        Matrix_1.7-6      jsonlite_2.0.0    compiler_4.6.1   `\
-`#>  [5] highs_1.14.0-2    Rcpp_1.1.2        slam_0.1-56       cccp_0.3-3       `\
+`#>  [1] piqp_0.6.4.1      Matrix_1.7-6      jsonlite_2.0.0    compiler_4.6.2   `\
+`#>  [5] highs_1.15.1-2    Rcpp_1.1.2        slam_0.1-56       cccp_0.3-3       `\
 `#>  [9] jquerylib_0.1.4   systemfonts_1.3.2 textshaping_1.0.5 yaml_2.3.12      `\
 `#> [13] fastmap_1.2.0     clarabel_0.11.3   lattice_0.23-1    R6_2.6.1         `\
-`#> [17] scip_1.10.0-4     knitr_1.52        htmlwidgets_1.6.4 backports_1.5.1  `\
+`#> [17] scip_1.10.1-1     knitr_1.52        htmlwidgets_1.6.4 backports_1.5.1  `\
 `#> [21] Rcplex_0.3-8      checkmate_2.3.4   gurobi_13.0-3     desc_1.4.3       `\
 `#> [25] osqp_1.0.0        bslib_0.12.0      rlang_1.3.0       cachem_1.1.0     `\
-`#> [29] xfun_0.61         fs_2.1.0          sass_0.4.10       S7_0.2.2         `\
-`#> [33] otel_0.2.0        cli_3.6.6         pkgdown_2.2.1     Rglpk_0.6-5.1    `\
-`#> [37] digest_0.6.39     grid_4.6.1        xpress_9.8.2      gmp_0.7-5.1      `\
-`#> [41] lifecycle_1.0.5   ECOSolveR_0.6.1   scs_3.2.7         evaluate_1.0.5   `\
+`#> [29] xfun_0.62         fs_2.1.0          sass_0.4.10       S7_1.0.0         `\
+`#> [33] otel_0.3.0        cli_3.6.6         pkgdown_2.2.1     Rglpk_0.6-5.1    `\
+`#> [37] digest_0.6.39     grid_4.6.2        xpress_9.8.2      gmp_0.7-5.1      `\
+`#> [41] lifecycle_1.0.5   ECOSolveR_0.6.2   scs_3.3.2         evaluate_1.0.5   `\
 `#> [45] codetools_0.2-20  ragg_1.5.2        Rmosek_11.2.0     rmarkdown_2.32   `\
-`#> [49] tools_4.6.1       htmltools_0.5.9`
+`#> [49] tools_4.6.2       htmltools_0.5.9`

@@ -41,19 +41,25 @@ test_that("an explicit zero bisection endpoint still brackets the solution", {
   ## from. With the bare `low * 2` it could not: low stayed at 0 for all
   ## max_iters and the solve died. Measured pre-fix: "Unable to find suitable
   ## interval for bisection." CVXPY 1.9.2 returns -4 for all three spellings.
+  ## Sub-solves fail near the optimum, in CVXPY as here, and each one warns.
   h <- .ratio_prob()
-  expect_equal(as.numeric(psolve(h$prob, qcp = TRUE, solver = "CLARABEL", low = 0)),
-               -4, tolerance = 1e-4)
+  suppressWarnings(
+    val <- psolve(h$prob, qcp = TRUE, solver = "CLARABEL", low = 0),
+    classes = "BisectionWarning")
+  expect_equal(as.numeric(val), -4, tolerance = 1e-4)
 
   h2 <- .ratio_prob()
-  expect_equal(as.numeric(psolve(h2$prob, qcp = TRUE, solver = "CLARABEL", high = 0)),
-               -4, tolerance = 1e-4)
+  suppressWarnings(
+    val2 <- psolve(h2$prob, qcp = TRUE, solver = "CLARABEL", high = 0),
+    classes = "BisectionWarning")
+  expect_equal(as.numeric(val2), -4, tolerance = 1e-4)
 })
 
 test_that("the ordinary bisection path is unchanged", {
   h <- .ratio_prob()
-  expect_equal(as.numeric(psolve(h$prob, qcp = TRUE, solver = "CLARABEL")),
-               -4, tolerance = 1e-4)
+  suppressWarnings(val <- psolve(h$prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
+  expect_equal(as.numeric(val), -4, tolerance = 1e-4)
   expect_equal(as.numeric(value(h$x)), -4, tolerance = 1e-3)
   expect_equal(as.numeric(value(h$y)), 1, tolerance = 1e-3)
 })

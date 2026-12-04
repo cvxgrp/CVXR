@@ -58,6 +58,32 @@ test_that("norm1: shape, curvature (CVXPY test_norm1)", {
 })
 
 # ═══════════════════════════════════════════════════════════════════════
+# test_norm1_keepdims_canonicalization (test_atoms.py line 98, CVXPY 1.9.4)
+# ═══════════════════════════════════════════════════════════════════════
+
+## @cvxpy test_atoms.py::TestAtoms::test_norm1_keepdims_canonicalization
+test_that("norm1 keeps keepdims = TRUE when it is canonicalized", {
+  ## In CVXPY, without keepdims the canonicalized norm had shape (3,), the
+  ## constraint broadcast against the (3, 1) t to (3, 3), and every entry of
+  ## t was pushed up to the largest row norm. CVXR shapes are always 2-D, so
+  ## CVXR never had that defect: this test passed before `keepdims` was
+  ## forwarded in norm1_canon, too.
+  X_val <- rbind(c(1.0, -2.0), c(3.0, 0.0), c(-0.5, 0.5))
+  X <- Variable(c(3, 2))
+  t <- Variable(c(3, 1))
+  expr <- cvxr_norm(X, 1, axis = 1, keepdims = TRUE)
+  expect_equal(expr@shape, c(3L, 1L))
+  canonical_expr <- norm1_canon(expr, expr@args)[[1L]]
+  expect_equal(canonical_expr@shape, c(3L, 1L))
+  prob <- Problem(Minimize(sum(t)), list(X == X_val, expr <= t))
+  psolve(prob, solver = "CLARABEL")
+  expect_identical(status(prob), "optimal")
+  ## np.linalg.norm(X_val, 1, axis=1, keepdims=True); assertItemsAlmostEqual
+  ## rounds each difference to 5 places.
+  expect_lt(max(abs(as.numeric(value(t)) - rowSums(abs(X_val)))), 0.5e-5)
+})
+
+# ═══════════════════════════════════════════════════════════════════════
 # test_power (test_atoms.py line 151)
 # ═══════════════════════════════════════════════════════════════════════
 
@@ -1724,7 +1750,7 @@ test_that("length_expr and log_det evaluate on a sparse value", {
   expect_s4_class(value(Vp), "dgCMatrix")
   expect_equal(as.numeric(value(log_det(Constant(P)))), 3.091042453358316)
   expect_equal(value(log_det(Vp)), value(log_det(Constant(P))))
-  ## CVXPY 1.9.3 crashes on a sparse Constant here (log_det.py:115, np.allclose
+  ## CVXPY 1.9.4 crashes on a sparse Constant here (log_det.py:116, np.allclose
   ## on a scipy sparse); the sparsity Variable above is the number it gives.
   expect_equal(value(log_det(Constant(Ps))), value(log_det(Constant(P))))
   expect_equal(value(log_det(Constant(Matrix::forceSymmetric(Ps)))),
@@ -3281,7 +3307,7 @@ test_that("perspective: trace(P) with PSD variable (CVXPY parity)", {
 
 ## @cvxpy test_perspective.py::test_psd_mf_persp
 test_that("perspective: matrix_frac with PSD variable (CVXPY parity)", {
-  skip_if_not_installed("scs")
+  skip_if_not_installed("clarabel")
   ## matrix_frac is homogenous of degree 1, so its perspective is itself.
   ## n=3 picked as a representative non-trivial size from CVXPY's [2, 3, 11].
   n <- 3L
@@ -3289,14 +3315,14 @@ test_that("perspective: matrix_frac with PSD variable (CVXPY parity)", {
   ref_P <- Variable(c(n, n), PSD = TRUE)
   ref_prob <- Problem(Minimize(matrix_frac(ref_x, ref_P)),
                       list(ref_x == 5, ref_P == diag(n)))
-  ref_val <- psolve(ref_prob, solver = "SCS")
+  ref_val <- psolve(ref_prob, solver = "CLARABEL")
 
   x <- Variable(n)
   P <- Variable(c(n, n), PSD = TRUE)
   s <- Variable(nonneg = TRUE)
   prob <- Problem(Minimize(perspective(matrix_frac(x, P), s)),
                   list(x == 5, P == diag(n), s == 1))
-  val <- psolve(prob, solver = "SCS")
+  val <- psolve(prob, solver = "CLARABEL")
   expect_equal(val, ref_val, tolerance = 1e-2)
 })
 

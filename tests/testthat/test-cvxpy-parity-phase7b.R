@@ -234,10 +234,17 @@ test_that("NonNeg constraint solve", {
 
 ## @cvxpy test_constraints.py::TestConstraints::test_nonpos
 test_that("NonPos constraint solve", {
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where the constraint is built. The
+  ## solve warns too: canonicalization copies the constraint, which builds it
+  ## again. CVXPY 1.9.4 does the same (measured with every warning recorded).
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
   cc <- 0:2
-  p <- Problem(Maximize(sum(x)), list(NonPos(x - cc)))
-  psolve(p, solver = CLARABEL_SOLVER, verbose = FALSE)
+  expect_warning(con <- NonPos(x - cc), class = "CvxpyDeprecationWarning")
+  p <- Problem(Maximize(sum(x)), list(con))
+  expect_warning(psolve(p, solver = CLARABEL_SOLVER, verbose = FALSE),
+                 class = "CvxpyDeprecationWarning")
   expect_equal(as.numeric(value(x)), cc, tolerance = 1e-4)
 })
 

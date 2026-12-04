@@ -84,3 +84,22 @@ test_that("partial_optimize preserves constant objective offsets", {
   value(x) <- 0
   expect_equal(as.numeric(value(f)), 1000, tolerance = 1e-6)
 })
+
+## @cvxpy NONE
+## CVXPY has no test of ConicSolver.get_spacing_matrix (conic_solver.py:127-155).
+## The expected rows are what CVXPY 1.9.4 returns for the same arguments: the
+## 0-based row of the single 1 in each column of its CSC matrix.
+test_that("get_spacing_matrix places its ones where upstream does", {
+  check <- function(shape, spacing, streak, num_blocks, offset, rows) {
+    M <- CVXR:::get_spacing_matrix(shape, spacing, streak, num_blocks, offset)
+    expect_equal(dim(M), shape)
+    expect_equal(M@i, rows)
+    expect_equal(diff(M@p), rep(1L, shape[2L]))
+    expect_equal(M@x, rep(1, length(rows)))
+  }
+  check(c(8L, 2L), 3L, 1L, 2L, 0L, c(0L, 4L))                 # SOC t, 2 cones of dim 4
+  check(c(8L, 6L), 1L, 3L, 2L, 1L, c(1L, 2L, 3L, 5L, 6L, 7L)) # SOC X, 2 cones of dim 4
+  check(c(6L, 2L), 2L, 1L, 2L, 1L, c(1L, 4L))                 # ExpCone arg 2, 2 cones
+  check(c(8L, 3L), 0L, 1L, 3L, 4L, c(4L, 5L, 6L))             # PowConeND column 2, m = 3
+  check(c(4L, 0L), 2L, 1L, 0L, 0L, integer(0))                # no blocks
+})

@@ -1,8 +1,8 @@
 # Create an N-Dimensional Power Cone Constraint
 
-Constrains \\(W, z)\\ to lie in the N-dimensional power cone: \$\$\prod
-W_i^{\alpha_i} \ge \|z\|, \quad W \ge 0\$\$ where \\\alpha_i \> 0\\ and
-\\\sum \alpha_i = 1\\.
+Constrains \\((W, z)\\) to lie in the N-dimensional power cone:
+\$\$\prod W_i^{\alpha_i} \ge \|z\|, \quad W \ge 0\$\$ where \\(\alpha_i
+\> 0\\) and \\(\sum \alpha_i = 1\\).
 
 ## Usage
 

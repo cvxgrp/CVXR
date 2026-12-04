@@ -5,8 +5,6 @@
 ## a duplicate of the translation rule with no production callers; it
 ## was deleted and the tests re-pointed at the live path.)
 
-context("Standard Solver Parameters")
-
 # ── Unit tests for .build_solver_params() ──────────────────────────
 
 ## @cvxpy NONE

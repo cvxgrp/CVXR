@@ -98,6 +98,12 @@ reset_expr_id <- function() {
   ## demoting the S4 generic that Matrix creates. See conflicts/README.md.
   registerS3method("t", "CVXR::Expression", function(x) Transpose(x))
   registerS3method("mean", "CVXR::Expression", .cvxr_mean_Expression)
+  ## CVXR's own S7 generics are built with a faster dispatch body
+  ## (zzz_R_specific/fast_dispatch.R); options(CVXR.fast_dispatch = FALSE)
+  ## before loading gives them S7's body back.
+  if (isFALSE(getOption("CVXR.fast_dispatch", TRUE))) {
+    .set_dispatch_bodies(topenv(), .cvxr_s7_generic_names, fast = FALSE)
+  }
 }
 
 ## mean() is a generic: trim and na.rm belong to mean.default, and the

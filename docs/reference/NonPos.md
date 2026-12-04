@@ -1,6 +1,6 @@
 # Create a Non-Positive Constraint
 
-Constrains an expression to be non-positive elementwise: \\x \le 0\\.
+Constrains an expression to be non-positive elementwise: \\(x \le 0\\).
 
 ## Usage
 

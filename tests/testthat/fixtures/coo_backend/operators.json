@@ -1,0 +1,12673 @@
+{
+ "cvxpy_version": "1.9.4",
+ "generator": "scripts/dump_coo_fixtures.py",
+ "group": "operators",
+ "cases": [
+  {
+   "name": "TestBackends/test_neg",
+   "source": "test_python_backends.py::TestBackends::test_neg",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "neg",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "neg",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_transpose",
+   "source": "test_python_backends.py::TestBackends::test_transpose",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "transpose",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null
+      ]
+     }
+    }
+   ],
+   "types": [
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     6,
+     9,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_upper_tri",
+   "source": "test_python_backends.py::TestBackends::test_upper_tri",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "upper_tri",
+     "shape": [
+      1,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "upper_tri",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     5,
+     2
+    ],
+    "row": [
+     2
+    ],
+    "col": [
+     1
+    ],
+    "values": [
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_index/2d",
+   "source": "test_python_backends.py::TestBackends::test_index",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      2,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 2,
+        "step": 1
+       },
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 1,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     10,
+     2
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_index/1d",
+   "source": "test_python_backends.py::TestBackends::test_index",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 1,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     5,
+     2
+    ],
+    "row": [
+     0
+    ],
+    "col": [
+     1
+    ],
+    "values": [
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_diag_mat",
+   "source": "test_python_backends.py::TestBackends::test_diag_mat",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "diag_mat",
+     "shape": [
+      2,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 0
+     }
+    }
+   ],
+   "types": [
+    "diag_mat",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     10,
+     2
+    ],
+    "row": [
+     0,
+     7
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_diag_mat_with_offset",
+   "source": "test_python_backends.py::TestBackends::test_diag_mat_with_offset",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "diag_mat",
+     "shape": [
+      1,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 1
+     }
+    }
+   ],
+   "types": [
+    "diag_mat",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     5,
+     2
+    ],
+    "row": [
+     2
+    ],
+    "col": [
+     1
+    ],
+    "values": [
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_diag_vec",
+   "source": "test_python_backends.py::TestBackends::test_diag_vec",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "diag_vec",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 0
+     }
+    }
+   ],
+   "types": [
+    "diag_vec",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     7
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_diag_vec_with_offset",
+   "source": "test_python_backends.py::TestBackends::test_diag_vec_with_offset",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "diag_vec",
+     "shape": [
+      3,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 1
+     }
+    }
+   ],
+   "types": [
+    "diag_vec",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     45,
+     2
+    ],
+    "row": [
+     3,
+     16
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_sum_entries",
+   "source": "test_python_backends.py::TestBackends::test_sum_entries",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null,
+       {
+        "kind": "bool",
+        "value": true
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     5,
+     2
+    ],
+    "row": [
+     0,
+     1
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_promote",
+   "source": "test_python_backends.py::TestBackends::test_promote",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "promote",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "promote",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     15,
+     2
+    ],
+    "row": [
+     0,
+     1,
+     2
+    ],
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_broadcast_to_rows",
+   "source": "test_python_backends.py::TestBackends::test_broadcast_to_rows",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "broadcast_to",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": true,
+      "items": [
+       {
+        "kind": "int",
+        "value": 2
+       },
+       {
+        "kind": "int",
+        "value": 3
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     30,
+     2
+    ],
+    "row": [
+     0,
+     1,
+     8,
+     9,
+     16,
+     17
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_broadcast_to_cols",
+   "source": "test_python_backends.py::TestBackends::test_broadcast_to_cols",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "broadcast_to",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": true,
+      "items": [
+       {
+        "kind": "int",
+        "value": 2
+       },
+       {
+        "kind": "int",
+        "value": 3
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     30,
+     2
+    ],
+    "row": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     11
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_hstack",
+   "source": "test_python_backends.py::TestBackends::test_hstack",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 1
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "hstack",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "hstack",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     10,
+     2
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_vstack",
+   "source": "test_python_backends.py::TestBackends::test_vstack",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "vstack",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "variable",
+    "vstack"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     6,
+     9,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_concatenate/axis1",
+   "source": "test_python_backends.py::TestBackends::test_concatenate",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      1,
+      4
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_concatenate/axis0",
+   "source": "test_python_backends.py::TestBackends::test_concatenate",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     6,
+     9,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_mul",
+   "source": "test_python_backends.py::TestBackends::test_mul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     10,
+     11,
+     14,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     3.0,
+     2.0,
+     4.0,
+     1.0,
+     3.0,
+     2.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_rmul",
+   "source": "test_python_backends.py::TestBackends::test_rmul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2
+        ],
+        "values": [
+         1.0,
+         2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     10,
+     2
+    ],
+    "row": [
+     0,
+     3,
+     4,
+     7
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_mul_elementwise",
+   "source": "test_python_backends.py::TestBackends::test_mul_elementwise",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2
+        ],
+        "values": [
+         2.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     10,
+     2
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_div",
+   "source": "test_python_backends.py::TestBackends::test_div",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     2
+    ],
+    "row": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     0.3333333333333333,
+     0.5,
+     0.25
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_trace",
+   "source": "test_python_backends.py::TestBackends::test_trace",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "trace",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "trace",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     5,
+     2
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_conv",
+   "source": "test_python_backends.py::TestBackends::test_conv",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3
+        ],
+        "values": [
+         1.0,
+         2.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     25,
+     2
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     6,
+     7,
+     8,
+     12,
+     13,
+     14
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     2.0,
+     3.0,
+     1.0,
+     2.0,
+     3.0,
+     1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_kron_r",
+   "source": "test_python_backends.py::TestBackends::test_kron_r",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "kron_r",
+     "shape": [
+      4,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         1
+        ],
+        "values": [
+         1.0,
+         2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_r",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     40,
+     2
+    ],
+    "row": [
+     0,
+     2,
+     9,
+     11,
+     20,
+     22,
+     29,
+     31
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "TestBackends/test_kron_l",
+   "source": "test_python_backends.py::TestBackends::test_kron_l",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 2
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 1
+    },
+    "param_to_col": {
+     "3": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "kron_l",
+     "shape": [
+      2,
+      4
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        1,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         1,
+         2
+        ],
+        "values": [
+         1.0,
+         2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_l",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     40,
+     2
+    ],
+    "row": [
+     0,
+     2,
+     9,
+     11,
+     20,
+     22,
+     29,
+     31
+    ],
+    "col": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     1.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_diag_vec",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_diag_vec",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "diag_vec",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 0
+     }
+    }
+   ],
+   "types": [
+    "diag_vec",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     12,
+     4
+    ],
+    "row": [
+     0,
+     7
+    ],
+    "col": [
+     0,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_diag_vec_with_offset",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_diag_vec_with_offset",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "diag_vec",
+     "shape": [
+      3,
+      3
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 1
+     }
+    }
+   ],
+   "types": [
+    "diag_vec",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     27,
+     4
+    ],
+    "row": [
+     3,
+     16
+    ],
+    "col": [
+     0,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_sum_entries",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_sum_entries",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      1
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null,
+       {
+        "kind": "bool",
+        "value": true
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     3,
+     4
+    ],
+    "row": [
+     0,
+     1
+    ],
+    "col": [
+     0,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_mul",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_mul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 4
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 4
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     5
+    ],
+    "row": [
+     0,
+     10,
+     1,
+     11,
+     4,
+     14,
+     5,
+     15
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_rhs_mul",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_rhs_mul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 4
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 4
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     5
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     10,
+     11,
+     14,
+     15
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    "values": [
+     1.0,
+     3.0,
+     2.0,
+     4.0,
+     1.0,
+     3.0,
+     2.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_rmul",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_rmul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 2
+    },
+    "param_size_plus_one": 3,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "param",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     10,
+     3
+    ],
+    "row": [
+     0,
+     3,
+     4,
+     7
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_rhs_rmul",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_rhs_rmul",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 4
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 4
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "param",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     5
+    ],
+    "row": [
+     0,
+     2,
+     5,
+     7,
+     8,
+     10,
+     13,
+     15
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ],
+    "values": [
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     3.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_mul_elementwise_parametrized",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_mul_elementwise_parametrized",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 2
+    },
+    "param_size_plus_one": 3,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     6,
+     3
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     0,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_div",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_div",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 4
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 4
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         2.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     5
+    ],
+    "row": [
+     0,
+     5,
+     10,
+     15
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "values": [
+     1.0,
+     0.3333333333333333,
+     0.5,
+     0.25
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_parametrized_trace",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_parametrized_trace",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 4
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 4
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "trace",
+     "shape": [],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "trace",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     5,
+     5
+    ],
+    "row": [
+     0,
+     3
+    ],
+    "col": [
+     0,
+     3
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "TestParametrizedBackends/test_mul_1d_param_1d_var",
+   "source": "test_python_backends.py::TestParametrizedBackends::test_mul_1d_param_1d_var",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "3": 4
+    },
+    "param_to_col": {
+     "-1": 0,
+     "3": 1
+    },
+    "param_size_plus_one": 5,
+    "var_length": 4
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        4
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 3
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     5,
+     5
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "col": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/dense_fast_path",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         -2.0,
+         1.0,
+         -1.0,
+         2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     9,
+     14,
+     15,
+     18,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/sparse_fast_path",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         2,
+         3
+        ],
+        "row": [
+         0,
+         1,
+         0,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         2,
+         2
+        ],
+        "values": [
+         2.0,
+         0.0,
+         4.0,
+         -1.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     8,
+     9,
+     14,
+     22,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     2.0,
+     4.0,
+     -1.0,
+     2.0,
+     4.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/const_1d_lhs",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3
+        ],
+        "values": [
+         1.0,
+         0.0,
+         -2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     0,
+     4,
+     7,
+     11
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     1.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/const_expression",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "neg",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "neg",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     9,
+     14,
+     15,
+     18,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     2.0,
+     -1.0,
+     1.0,
+     -2.0,
+     -3.0,
+     2.0,
+     -1.0,
+     1.0,
+     -2.0,
+     -3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/const_sum_duplicates",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        },
+        {
+         "type": "sparse_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "sparse",
+          "shape": [
+           2,
+           3
+          ],
+          "row": [
+           0,
+           1,
+           0,
+           1
+          ],
+          "col": [
+           0,
+           0,
+           2,
+           2
+          ],
+          "values": [
+           2.0,
+           0.0,
+           4.0,
+           -1.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "sparse_const",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     1,
+     4,
+     5,
+     8,
+     9,
+     15,
+     18,
+     19,
+     22,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -1.0,
+     2.0,
+     4.0,
+     2.0,
+     1.0,
+     -1.0,
+     2.0,
+     4.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/vector_variable",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         -2.0,
+         1.0,
+         -1.0,
+         2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/param_expression",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "neg",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "neg",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     14,
+     1,
+     15,
+     4,
+     18,
+     5,
+     19,
+     8,
+     22,
+     9,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "values": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/param_plus_const",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "param",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     14,
+     1,
+     15,
+     4,
+     18,
+     5,
+     19,
+     8,
+     22,
+     9,
+     23,
+     0,
+     1,
+     4,
+     5,
+     9,
+     14,
+     15,
+     18,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/matmul_param_expression_lhs",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 3
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 3
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "mul",
+       "shape": [
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "dense_const",
+         "shape": [
+          3,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           3,
+           3
+          ],
+          "values": [
+           1.0,
+           1.0,
+           1.0,
+           0.0,
+           1.0,
+           1.0,
+           0.0,
+           0.0,
+           1.0
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     4,
+     4
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/broadcast_param_lhs",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 2
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 2
+    },
+    "param_size_plus_one": 3,
+    "var_length": 2
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "broadcast_to",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 2
+         },
+         {
+          "kind": "int",
+          "value": 2
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "mul",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     6,
+     3
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul/of_parametric_view",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         -2.0,
+         1.0,
+         -1.0,
+         2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     9,
+     14,
+     15,
+     18,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5
+    ],
+    "values": [
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/dense_fast_path",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         5.0,
+         2.0,
+         4.0,
+         6.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     2,
+     5,
+     7,
+     8,
+     10,
+     13,
+     15,
+     16,
+     18,
+     21,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     5.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/sparse_fast_path",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         3,
+         2
+        ],
+        "row": [
+         0,
+         2,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         1
+        ],
+        "values": [
+         1.5,
+         -2.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "rmul",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     5,
+     10,
+     15,
+     16,
+     21
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.5,
+     1.5,
+     3.0,
+     3.0,
+     -2.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/const_expression",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "neg",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           3,
+           2
+          ],
+          "values": [
+           1.0,
+           3.0,
+           5.0,
+           2.0,
+           4.0,
+           6.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "neg",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     2,
+     5,
+     7,
+     8,
+     10,
+     13,
+     15,
+     16,
+     18,
+     21,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -1.0,
+     -2.0,
+     -1.0,
+     -2.0,
+     -3.0,
+     -4.0,
+     -3.0,
+     -4.0,
+     -5.0,
+     -6.0,
+     -5.0,
+     -6.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/vector_variable",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         5.0,
+         2.0,
+         4.0,
+         6.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/param_2d",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "param",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     5,
+     8,
+     13,
+     16,
+     21,
+     2,
+     7,
+     10,
+     15,
+     18,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/param_expression",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "neg",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "neg",
+    "param",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     5,
+     8,
+     13,
+     16,
+     21,
+     2,
+     7,
+     10,
+     15,
+     18,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "values": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/rmul/of_parametric_view",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "rmul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3,
+         2
+        ],
+        "values": [
+         1.0,
+         3.0,
+         5.0,
+         2.0,
+         4.0,
+         6.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "param",
+    "rmul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     7
+    ],
+    "row": [
+     0,
+     2,
+     5,
+     7,
+     8,
+     10,
+     13,
+     15,
+     16,
+     18,
+     21,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5
+    ],
+    "values": [
+     1.0,
+     2.0,
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     5.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul_elem/sparse_stored_zero",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         2,
+         3
+        ],
+        "row": [
+         0,
+         1,
+         0,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         2,
+         2
+        ],
+        "values": [
+         2.0,
+         0.0,
+         4.0,
+         -1.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0
+    ],
+    "values": [
+     2.0,
+     4.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul_elem/const_sum_duplicates",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -4.0,
+     2.0,
+     -2.0,
+     4.0,
+     6.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul_elem/param_plus_const",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "param",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     7
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     0,
+     7,
+     14,
+     21,
+     35
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul_elem/promoted_param",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 1
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "promote",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          1,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "promote",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     2
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/mul_elem/of_sum_with_constant",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         -2.0,
+         1.0,
+         -1.0,
+         2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul_elem",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     35,
+     36,
+     37,
+     38,
+     39,
+     41
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0,
+     4.0,
+     1.0,
+     1.0,
+     4.0,
+     9.0
+    ]
+   }
+  },
+  {
+   "name": "extra/div/dense",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         1.0,
+         -0.5,
+         2.0,
+         8.0,
+         4.0,
+         0.25
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     0.5,
+     0.125,
+     0.25,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "extra/div/sum_of_constants",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           1.0,
+           -0.5,
+           2.0,
+           8.0,
+           4.0,
+           0.25
+          ]
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           1.0,
+           -0.5,
+           2.0,
+           8.0,
+           4.0,
+           0.25
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     0.5,
+     -1.0,
+     0.25,
+     0.0625,
+     0.125,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "extra/div/sparse_full",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         2,
+         3
+        ],
+        "row": [
+         0,
+         1,
+         0,
+         1,
+         0,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         1,
+         1,
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         -0.5,
+         2.0,
+         8.0,
+         4.0,
+         0.25
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "div",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     0.5,
+     0.125,
+     0.25,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "extra/div/of_sum_with_constant",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         1.0,
+         -0.5,
+         2.0,
+         8.0,
+         4.0,
+         0.25
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     36,
+     37,
+     38,
+     39,
+     41
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     0.5,
+     0.125,
+     0.25,
+     4.0,
+     -2.0,
+     -2.0,
+     -0.5,
+     0.25,
+     12.0
+    ]
+   }
+  },
+  {
+   "name": "error/div/explicit_zero",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         2,
+         3
+        ],
+        "row": [
+         0,
+         1,
+         0,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         2,
+         2
+        ],
+        "values": [
+         2.0,
+         0.0,
+         4.0,
+         -1.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "div",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "ValueError",
+    "message": "Division by zero encountered in divisor (explicit zero)"
+   }
+  },
+  {
+   "name": "error/div/implicit_zero",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         3
+        ],
+        "values": [
+         -2.0,
+         1.0,
+         -1.0,
+         2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "div",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "ValueError",
+    "message": "Division by zero encountered in divisor (sparse with implicit zeros)"
+   }
+  },
+  {
+   "name": "error/div/parametrized_divisor",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "div",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "div",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": "div doesn't support parametrized divisor"
+   }
+  },
+  {
+   "name": "extra/sum_entries/axis0",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     7,
+     10,
+     14,
+     17
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/axis1",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 1
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     4,
+     7,
+     8,
+     11
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/axis_negative",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": -1
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     4,
+     7,
+     8,
+     11
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/axis_tuple",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 0
+         }
+        ]
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     7,
+     10,
+     14,
+     17
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/keepdims",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      1,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       },
+       {
+        "kind": "bool",
+        "value": true
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     7,
+     10,
+     14,
+     17
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/no_data",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     7,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/sum_entries/parametric",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     21,
+     7
+    ],
+    "row": [
+     0,
+     3,
+     7,
+     10,
+     14,
+     17
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "error/sum_entries/all_axes",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 0
+         },
+         {
+          "kind": "int",
+          "value": 1
+         }
+        ]
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "error": {
+    "type": "IndexError",
+    "message": "index 1 is out of bounds for axis 0 with size 1"
+   }
+  },
+  {
+   "name": "error/sum_entries/all_axes_1d",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 0,
+   "error": {
+    "type": "IndexError",
+    "message": "index 1 is out of bounds for axis 0 with size 1"
+   }
+  },
+  {
+   "name": "error/sum_entries/axis_out_of_range",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum_entries",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 2
+       },
+       {
+        "kind": "bool",
+        "value": false
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "sum_entries",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "error": {
+    "type": "AxisError",
+    "message": "axis 2 is out of bounds for array of dimension 2"
+   }
+  },
+  {
+   "name": "extra/transpose/explicit_axes",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "transpose",
+     "shape": [
+      3,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 1
+         },
+         {
+          "kind": "int",
+          "value": 0
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     9,
+     13,
+     22,
+     26,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/transpose/identity_axes",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "transpose",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 0
+         },
+         {
+          "kind": "int",
+          "value": 1
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/transpose/negative_axes",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "transpose",
+     "shape": [
+      3,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": -1
+         },
+         {
+          "kind": "int",
+          "value": -2
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     9,
+     13,
+     22,
+     26,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/transpose/of_vector",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "transpose",
+     "shape": [
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null
+      ]
+     }
+    }
+   ],
+   "types": [
+    "transpose",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     0,
+     4,
+     8
+    ],
+    "col": [
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/index/step",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 3,
+        "step": 2
+       },
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 2,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     9,
+     14,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/index/reversed",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      3,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 2,
+        "stop": -1,
+        "step": -1
+       },
+       {
+        "kind": "slice",
+        "start": 1,
+        "stop": 2,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     11,
+     13,
+     15
+    ],
+    "col": [
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/index/empty",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      0,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 1,
+        "stop": 1,
+        "step": 1
+       },
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 2,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     0,
+     1
+    ],
+    "row": [],
+    "col": [],
+    "values": []
+   }
+  },
+  {
+   "name": "extra/index/vector",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 1,
+        "stop": 3,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     14,
+     1
+    ],
+    "row": [
+     2,
+     5
+    ],
+    "col": [
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/index/parametric",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "index",
+     "shape": [
+      1,
+      3
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "slice",
+        "start": 1,
+        "stop": 2,
+        "step": 1
+       },
+       {
+        "kind": "slice",
+        "start": 0,
+        "stop": 3,
+        "step": 1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "index",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     21,
+     7
+    ],
+    "row": [
+     3,
+     10,
+     17
+    ],
+    "col": [
+     1,
+     3,
+     5
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/reshape/variable",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "reshape",
+     "shape": [
+      3,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "reshape",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/reshape/to_vector",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "reshape",
+     "shape": [
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "reshape",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/reshape/of_product",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "reshape",
+     "shape": [
+      4
+     ],
+     "args": [
+      {
+       "type": "mul",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "reshape",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     9,
+     14,
+     15,
+     18,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0,
+     -2.0,
+     1.0,
+     -1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/reshape/parametric",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "reshape",
+     "shape": [
+      3,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "reshape",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     7
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/promote/param_scalar",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 1
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 1
+    },
+    "param_size_plus_one": 2,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "promote",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          1,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "param",
+    "promote",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     2
+    ],
+    "row": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/promote/constant",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "promote",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          1,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           1,
+           1
+          ],
+          "values": [
+           2.5
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "promote",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "name": "extra/broadcast_to/param_row",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 3
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "sum",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "broadcast_to",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "param",
+         "shape": [
+          1,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": {
+        "kind": "list",
+        "tuple": true,
+        "items": [
+         {
+          "kind": "int",
+          "value": 2
+         },
+         {
+          "kind": "int",
+          "value": 3
+         }
+        ]
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "param",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     42,
+     4
+    ],
+    "row": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/broadcast_to/scalar_0d",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "broadcast_to",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": true,
+      "items": [
+       {
+        "kind": "int",
+        "value": 2
+       },
+       {
+        "kind": "int",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     28,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "error/broadcast_to/mismatch",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "broadcast_to",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": true,
+      "items": [
+       {
+        "kind": "int",
+        "value": 2
+       },
+       {
+        "kind": "int",
+        "value": 2
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "broadcast_to",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "error": {
+    "type": "ValueError",
+    "message": "operands could not be broadcast together with remapped shapes [original->remapped]: (3,)  and requested shape (2,2)"
+   }
+  },
+  {
+   "name": "extra/diag_mat/negative_offset",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "diag_mat",
+     "shape": [
+      2,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": -1
+     }
+    }
+   ],
+   "types": [
+    "diag_mat",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     1
+    ],
+    "row": [
+     2,
+     11
+    ],
+    "col": [
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/diag_mat/positive_offset",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "diag_mat",
+     "shape": [
+      2,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": 1
+     }
+    }
+   ],
+   "types": [
+    "diag_mat",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     20,
+     1
+    ],
+    "row": [
+     6,
+     15
+    ],
+    "col": [
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/diag_vec/negative_offset",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "diag_vec",
+     "shape": [
+      3,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "int",
+      "value": -1
+     }
+    }
+   ],
+   "types": [
+    "diag_vec",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     63,
+     1
+    ],
+    "row": [
+     1,
+     14
+    ],
+    "col": [
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/upper_tri/3x3",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "upper_tri",
+     "shape": [
+      3,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "upper_tri",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     30,
+     1
+    ],
+    "row": [
+     9,
+     19,
+     23
+    ],
+    "col": [
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/trace/3x3_of_product",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "trace",
+     "shape": [],
+     "args": [
+      {
+       "type": "mul",
+       "shape": [
+        3,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "dense_const",
+         "shape": [
+          3,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           3,
+           3
+          ],
+          "values": [
+           0.0,
+           3.0,
+           6.0,
+           1.0,
+           4.0,
+           7.0,
+           2.0,
+           5.0,
+           8.0
+          ]
+         }
+        }
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "mul",
+    "trace",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     10,
+     1
+    ],
+    "row": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0
+    ]
+   }
+  },
+  {
+   "name": "extra/hstack/three_with_constant",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "hstack",
+     "shape": [
+      2,
+      5
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "dense_const",
+       "shape": [
+        2,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         1
+        ],
+        "values": [
+         1.0,
+         2.0
+        ]
+       }
+      },
+      {
+       "type": "neg",
+       "shape": [
+        2,
+        1
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           1
+          ],
+          "values": [
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "dense_const",
+    "hstack",
+    "neg",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     70,
+     1
+    ],
+    "row": [
+     0,
+     11,
+     22,
+     33,
+     44,
+     55,
+     66,
+     67,
+     69
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     2.0,
+     -3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/hstack/vectors",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "hstack",
+     "shape": [
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "neg",
+       "shape": [
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "hstack",
+    "neg",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     7,
+     10,
+     14,
+     17
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -1.0,
+     1.0,
+     -1.0,
+     1.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/vstack/vectors",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 3
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "vstack",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "variable",
+    "vstack"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     8,
+     16,
+     19,
+     27,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/vstack/matrix_and_row",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 6
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "vstack",
+     "shape": [
+      3,
+      3
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "reshape",
+       "shape": [
+        1,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "reshape",
+    "variable",
+    "vstack"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     90,
+     1
+    ],
+    "row": [
+     0,
+     10,
+     21,
+     31,
+     42,
+     52,
+     56,
+     68,
+     80
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/vstack/parametric",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "vstack",
+     "shape": [
+      4,
+      3
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": null
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "variable",
+    "vstack"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     84,
+     7
+    ],
+    "row": [
+     0,
+     13,
+     28,
+     41,
+     56,
+     69,
+     2,
+     15,
+     30,
+     43,
+     58,
+     71
+    ],
+    "col": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/concatenate/axis_none",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 6
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      9
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       null
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     90,
+     1
+    ],
+    "row": [
+     0,
+     12,
+     19,
+     31,
+     38,
+     50,
+     60,
+     70,
+     80
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/concatenate/axis_negative",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      2,
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": -1
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     84,
+     1
+    ],
+    "row": [
+     0,
+     6,
+     13,
+     19,
+     26,
+     32,
+     39,
+     45,
+     52,
+     58,
+     65,
+     71
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/concatenate/vectors",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 3
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 1,
+   "min_ndim": 1,
+   "result": {
+    "shape": [
+     42,
+     1
+    ],
+    "row": [
+     0,
+     7,
+     14,
+     21,
+     28,
+     35
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "error/concatenate/rank_mismatch",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0,
+     "2": 6
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 9
+   },
+   "lin_ops": [
+    {
+     "type": "concatenate",
+     "shape": [
+      9
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      },
+      {
+       "type": "variable",
+       "shape": [
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     ],
+     "data": {
+      "kind": "list",
+      "tuple": false,
+      "items": [
+       {
+        "kind": "int",
+        "value": 0
+       }
+      ]
+     }
+    }
+   ],
+   "types": [
+    "concatenate",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 1,
+   "error": {
+    "type": "ValueError",
+    "message": "all the input arrays must have same number of dimensions, but the array at index 0 has 2 dimension(s) and the array at index 1 has 1 dimension(s)"
+   }
+  },
+  {
+   "name": "extra/conv/column_kernel_fast_path",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3,
+         1
+        ],
+        "values": [
+         1.0,
+         0.0,
+         -2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     35,
+     1
+    ],
+    "row": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     1.0,
+     -2.0,
+     1.0,
+     -2.0
+    ]
+   }
+  },
+  {
+   "name": "extra/conv/row_kernel",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        1,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         1,
+         3
+        ],
+        "values": [
+         1.0,
+         2.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     35,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     6,
+     7,
+     8,
+     12,
+     13,
+     14
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     2.0,
+     3.0,
+     1.0,
+     2.0,
+     3.0,
+     1.0,
+     2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/conv/sparse_kernel",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         3,
+         1
+        ],
+        "row": [
+         0,
+         1,
+         2
+        ],
+        "col": [
+         0,
+         0,
+         0
+        ],
+        "values": [
+         1.0,
+         0.0,
+         4.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     35,
+     1
+    ],
+    "row": [
+     0,
+     2,
+     6,
+     8,
+     12,
+     14
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     4.0,
+     1.0,
+     4.0,
+     1.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "extra/conv/kernel_expression",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "neg",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [
+        {
+         "type": "dense_const",
+         "shape": [
+          3,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           3,
+           1
+          ],
+          "values": [
+           1.0,
+           2.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "neg",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     35,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     2,
+     6,
+     7,
+     8,
+     12,
+     13,
+     14
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     -1.0,
+     -2.0,
+     -3.0,
+     -1.0,
+     -2.0,
+     -3.0,
+     -1.0,
+     -2.0,
+     -3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/conv/scalar_kernel",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      3,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [],
+        "values": [
+         2.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 0,
+   "result": {
+    "shape": [
+     21,
+     1
+    ],
+    "row": [
+     0,
+     4,
+     8
+    ],
+    "col": [
+     0,
+     0,
+     0
+    ],
+    "values": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "error/conv/parametrized_kernel",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 3
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 3
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": "conv doesn't support parametrized kernel"
+   }
+  },
+  {
+   "name": "error/conv/parametrized_input",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 3
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 3
+    },
+    "param_size_plus_one": 4,
+    "var_length": 3
+   },
+   "lin_ops": [
+    {
+     "type": "conv",
+     "shape": [
+      5,
+      1
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          3,
+          1
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        3,
+        1
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         3,
+         1
+        ],
+        "values": [
+         1.0,
+         2.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "conv",
+    "dense_const",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": "conv doesn't support parametrized input"
+   }
+  },
+  {
+   "name": "extra/kron_r/2x2",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_r",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         -2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_r",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     168,
+     1
+    ],
+    "row": [
+     0,
+     2,
+     14,
+     25,
+     27,
+     39,
+     52,
+     54,
+     66,
+     77,
+     79,
+     91,
+     104,
+     106,
+     118,
+     129,
+     131,
+     143
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     3.0,
+     1.0,
+     -2.0,
+     3.0,
+     1.0,
+     -2.0,
+     3.0,
+     1.0,
+     -2.0,
+     3.0,
+     1.0,
+     -2.0,
+     3.0,
+     1.0,
+     -2.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/kron_l/2x2",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_l",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         -2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_l",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     168,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     26,
+     27,
+     30,
+     31,
+     56,
+     57,
+     60,
+     61,
+     82,
+     83,
+     86,
+     87,
+     112,
+     113,
+     116,
+     117,
+     138,
+     139,
+     142,
+     143
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "extra/kron_r/sparse",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_r",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "sparse_const",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "sparse",
+        "shape": [
+         2,
+         3
+        ],
+        "row": [
+         0,
+         1,
+         0,
+         1
+        ],
+        "col": [
+         0,
+         0,
+         2,
+         2
+        ],
+        "values": [
+         2.0,
+         0.0,
+         4.0,
+         -1.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "kron_r",
+    "sparse_const",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     168,
+     1
+    ],
+    "row": [
+     0,
+     3,
+     24,
+     25,
+     27,
+     28,
+     49,
+     50,
+     52,
+     53,
+     74,
+     77,
+     78,
+     81,
+     102,
+     103,
+     105,
+     106,
+     127,
+     128,
+     130,
+     131,
+     152,
+     155
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     2.0,
+     0.0,
+     4.0,
+     2.0,
+     -1.0,
+     0.0,
+     4.0,
+     2.0,
+     -1.0,
+     0.0,
+     4.0,
+     -1.0,
+     2.0,
+     0.0,
+     4.0,
+     2.0,
+     -1.0,
+     0.0,
+     4.0,
+     2.0,
+     -1.0,
+     0.0,
+     4.0,
+     -1.0
+    ]
+   }
+  },
+  {
+   "name": "extra/kron_l/of_sum_with_constant",
+   "source": "hand-built LinOp tree",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_l",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "sum",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        },
+        {
+         "type": "dense_const",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "dense",
+          "shape": [
+           2,
+           3
+          ],
+          "values": [
+           -2.0,
+           1.0,
+           -1.0,
+           2.0,
+           0.0,
+           3.0
+          ]
+         }
+        }
+       ],
+       "data": null
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         -2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_l",
+    "sum",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "result": {
+    "shape": [
+     168,
+     1
+    ],
+    "row": [
+     0,
+     1,
+     4,
+     5,
+     26,
+     27,
+     30,
+     31,
+     56,
+     57,
+     60,
+     61,
+     82,
+     83,
+     86,
+     87,
+     112,
+     113,
+     116,
+     117,
+     138,
+     139,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     162,
+     163,
+     166,
+     167
+    ],
+    "col": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     1.0,
+     -2.0,
+     0.0,
+     3.0,
+     -2.0,
+     4.0,
+     1.0,
+     -2.0,
+     -0.0,
+     -6.0,
+     0.0,
+     3.0,
+     -1.0,
+     2.0,
+     2.0,
+     -4.0,
+     -0.0,
+     -3.0,
+     0.0,
+     6.0,
+     3.0,
+     -6.0,
+     0.0,
+     9.0
+    ]
+   }
+  },
+  {
+   "name": "error/kron_r/parametrized_input",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_r",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "dense_const",
+       "shape": [
+        2,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "dense",
+        "shape": [
+         2,
+         2
+        ],
+        "values": [
+         1.0,
+         -2.0,
+         0.0,
+         3.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "dense_const",
+    "kron_r",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": "kron doesn't support parametrized input"
+   }
+  },
+  {
+   "name": "error/kron_l/parametrized_operand",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "kron_l",
+     "shape": [
+      4,
+      6
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "kron_l",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": "kron doesn't support parametrized operands"
+   }
+  },
+  {
+   "name": "error/mul/both_parametric",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          3,
+          2
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "KeyError",
+    "message": "-1"
+   }
+  },
+  {
+   "name": "error/mul_elem/both_parametric",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1,
+     "2": 6
+    },
+    "param_to_col": {
+     "2": 0,
+     "-1": 6
+    },
+    "param_size_plus_one": 7,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul_elem",
+     "shape": [
+      2,
+      3
+     ],
+     "args": [
+      {
+       "type": "mul_elem",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [
+        {
+         "type": "variable",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 1
+         }
+        }
+       ],
+       "data": {
+        "kind": "linop",
+        "node": {
+         "type": "param",
+         "shape": [
+          2,
+          3
+         ],
+         "args": [],
+         "data": {
+          "kind": "int",
+          "value": 2
+         }
+        }
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "param",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 2
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul_elem",
+    "param",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "KeyError",
+    "message": "-1"
+   }
+  },
+  {
+   "name": "error/mul/variable_in_data",
+   "source": "hand-built LinOp tree, upstream raises",
+   "order": "F",
+   "backend": {
+    "id_to_col": {
+     "1": 0
+    },
+    "param_to_size": {
+     "-1": 1
+    },
+    "param_to_col": {
+     "-1": 0
+    },
+    "param_size_plus_one": 1,
+    "var_length": 6
+   },
+   "lin_ops": [
+    {
+     "type": "mul",
+     "shape": [
+      2,
+      2
+     ],
+     "args": [
+      {
+       "type": "variable",
+       "shape": [
+        3,
+        2
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     ],
+     "data": {
+      "kind": "linop",
+      "node": {
+       "type": "variable",
+       "shape": [
+        2,
+        3
+       ],
+       "args": [],
+       "data": {
+        "kind": "int",
+        "value": 1
+       }
+      }
+     }
+    }
+   ],
+   "types": [
+    "mul",
+    "variable"
+   ],
+   "max_ndim": 2,
+   "min_ndim": 2,
+   "error": {
+    "type": "AssertionError",
+    "message": ""
+   }
+  }
+ ]
+}

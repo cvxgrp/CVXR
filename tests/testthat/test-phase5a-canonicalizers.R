@@ -53,6 +53,32 @@ test_that("maximum_canon with 3 args", {
   expect_equal(length(result[[2L]]), 3L)
 })
 
+## @cvxpy NONE
+## A signed t is wrapped in nonneg_wrap/nonpos_wrap, as CVXPY's
+## maximum_canon.py:33-36 does. A sign attribute on t would cost one extra
+## row per element (CvxAttr2Constr). The row counts are CVXPY 1.9.4's for the
+## same problems.
+test_that("maximum_canon wraps a signed t and adds no sign rows", {
+  x <- Variable(5)
+  rows <- function(prob) nrow(problem_data(prob, solver = "SCS")$data$A)
+  lb <- list(x >= -10)
+  expect_equal(rows(Problem(Minimize(sum_entries(pos(x))), lb)), 15L)
+  expect_equal(rows(Problem(Minimize(sum_entries(max_elemwise(x, 1))), lb)), 15L)
+  expect_equal(rows(Problem(Maximize(sum_entries(min_elemwise(x, 0))),
+                            list(x <= 10))), 15L)
+  expect_equal(rows(Problem(Minimize(0), c(lb, list(pos(x) <= 1)))), 20L)
+
+  e <- min_elemwise(x, 0)
+  res <- minimum_canon(e, e@args)
+  expect_true(is_nonpos(res[[1L]]))
+  e <- pos(x)
+  res <- maximum_canon(e, e@args)
+  expect_true(S7_inherits(res[[1L]], nonneg_wrap))
+  t <- res[[1L]]@args[[1L]]
+  expect_true(S7_inherits(t, Variable))
+  expect_false(is_nonneg(t))
+})
+
 # ── minimum_canon ──────────────────────────────────────────────────
 
 ## @cvxpy NONE

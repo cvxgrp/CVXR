@@ -129,7 +129,7 @@ visualize(prob, solver = TRUE)           # Stages 0-5, default solver
 #>   K = R+^3 x Q^4
 #> 
 #>   Variable Mapping:
-#>     x[1:1]  aux_781       auxiliary (canonicalization)
+#>     x[1:1]  aux_805       auxiliary (canonicalization)
 #>     x[2:4]  x             user variable (3x1)
 #> 
 #>   Block Structure of A:
@@ -165,7 +165,7 @@ visualize(prob, solver = "CLARABEL")     # Stages 0-5, specific solver
 #>   K = R+^3 x Q^4
 #> 
 #>   Variable Mapping:
-#>     x[1:1]  aux_798       auxiliary (canonicalization)
+#>     x[1:1]  aux_822       auxiliary (canonicalization)
 #>     x[2:4]  x             user variable (3x1)
 #> 
 #>   Block Structure of A:

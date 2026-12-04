@@ -445,7 +445,7 @@ test_that("test_complex_qp: Quadratic form with complex entries", {
 
   ## Unconstrained solve
   prob <- Problem(objective)
-  suppressWarnings(result <- psolve(prob, solver = "SCS"))
+  result <- psolve(prob, solver = "SCS")
   expect_equal(status(prob), "optimal")
 
   ## Verify variable values (the actual solution)
@@ -469,7 +469,7 @@ test_that("test_complex_qp: Quadratic form with complex entries", {
   objective2 <- Minimize(quad_over_lin(residual2, Constant(1)))
   con_nn <- (X2 >= 0)
   prob2 <- Problem(objective2, list(con_nn))
-  suppressWarnings(result2 <- psolve(prob2, solver = "SCS"))
+  result2 <- psolve(prob2, solver = "SCS")
   expect_equal(status(prob2), "optimal")
 
   ## Verify constrained solution matches unconstrained

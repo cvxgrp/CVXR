@@ -53,25 +53,32 @@
 ## table), and that failure is the trigger to turn this off.
 ## ---------------------------------------------------------------------------
 
-## The bodies CVXR's generics are written with: S7's dispatch and nothing
-## else. A generic whose body is anything else keeps it.
-.S7_DISPATCH_BODIES <- list(quote(S7::S7_dispatch()), quote(S7_dispatch()),
-                            quote({ S7_dispatch() }), quote({ S7::S7_dispatch() }))
+## WHICH GENERICS: every S7 generic in CVXR's namespace, except those named
+## here, which keep the body they were written with (none today). The choice is
+## made by class and by this list, never by reading a generic's body: a body's
+## form varies with how it was written and installed (braces; source
+## references under R_KEEP_PKG_SOURCE=yes), and a check that compared bodies
+## skipped 10 generics without a word on GitHub CI (2026-12-03).
+.FAST_DISPATCH_KEEP_BODY <- character(0)
 
-.is_s7_dispatch_body <- function(b) {
-  for (d in .S7_DISPATCH_BODIES) if (identical(b, d)) return(TRUE)
-  FALSE
-}
-
-## The new body for generic `gen` (bound to `name`), or NULL when the generic
-## is not one this applies to; it then keeps S7's dispatch.
+## The new body for generic `gen` (bound to `name`). A generic that cannot take
+## it stops the build with an error naming it, so that no generic is left on
+## S7's dispatch without anyone knowing.
 .fast_dispatch_body <- function(name, gen) {
   fm <- names(formals(gen))
   tbl <- attr(gen, "methods", exact = TRUE)
-  if (!.is_s7_dispatch_body(body(gen)) || !is.environment(tbl) ||
-      !identical(attr(gen, "dispatch_args", exact = TRUE), fm[1L]) ||
-      any(c(name, ".cls", ".k") %in% fm)) {
-    return(NULL)
+  bad <- if (!is.environment(tbl)) {
+    "its {.code methods} attribute is not an environment."
+  } else if (!identical(attr(gen, "dispatch_args", exact = TRUE), fm[1L])) {
+    "it does not dispatch on its first argument alone."
+  } else if (any(c(name, ".cls", ".k") %in% fm)) {
+    "one of its arguments is named {.code {name}}, {.code .cls} or {.code .k}."
+  }
+  if (!is.null(bad)) {
+    cli_abort(c(
+      paste("S7 generic {.fn {name}} cannot take CVXR's fast dispatch body:", bad),
+      "i" = "Change the generic, or name it in {.code .FAST_DISPATCH_KEEP_BODY} (zzz_R_specific/fast_dispatch.R, ADR D_PERF.13)."
+    ))
   }
   arg <- as.name(fm[1L])
   meth <- as.name(name)
@@ -108,24 +115,21 @@
   if (is.function(m)) m else NULL
 }
 
-## Give each generic named in `names` a new body in `env`: the fast one
-## (fast = TRUE), or S7's own back (fast = FALSE). Attributes and the
-## environment are kept. Returns the number of generics changed.
+## Give each S7 generic named in `names`, except those in
+## .FAST_DISPATCH_KEEP_BODY, a new body in `env`: the fast one (fast = TRUE),
+## or S7's own back (fast = FALSE). The environment and the attributes are
+## kept, except `srcref`, which would show the old source as the body. Returns
+## the number of generics given a body.
 .set_dispatch_bodies <- function(env, names, fast = TRUE) {
   n <- 0L
-  for (nm in names) {
+  for (nm in setdiff(names, .FAST_DISPATCH_KEEP_BODY)) {
     gen <- get0(nm, envir = env, inherits = FALSE)
     if (!inherits(gen, "S7_generic")) next
-    is_s7 <- .is_s7_dispatch_body(body(gen))
-    b <- if (fast) {
-      if (is_s7) .fast_dispatch_body(nm, gen)
-    } else if (!is_s7) {
-      quote(S7::S7_dispatch())
-    }
-    if (is.null(b)) next
     f <- gen
-    body(f) <- b
-    attributes(f) <- attributes(gen)
+    body(f) <- if (fast) .fast_dispatch_body(nm, gen) else quote(S7::S7_dispatch())
+    a <- attributes(gen)
+    a$srcref <- NULL
+    attributes(f) <- a
     environment(f) <- environment(gen)
     assign(nm, f, envir = env)
     n <- n + 1L

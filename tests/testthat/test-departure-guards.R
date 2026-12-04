@@ -197,57 +197,70 @@ test_that("D_PORT.22: the user's logger and print_solution win", {
 ## highs::highs_control()'s `threads = 1`, so after such a run it resets the
 ## pool and runs the solver again. Temporary: the row goes when the R highs
 ## package does this itself (ADR D_PORT.23, "Revisit").
+##
+## COMMENTED OUT on all platforms (user decision, 2026-12-04). On Windows,
+## resetting a HiGHS thread pool that has more than one thread kills R
+## (0xC0000005), and each of these four tests does that: the first, second and
+## fourth when `threads` goes from 2 back to 1, the third once UNO's HiGHS has
+## made a pool of half the cores. Measured on GitHub's Windows runner with
+## highs 1.15.1-2, where R dies inside hi_reset_global_scheduler(TRUE), and with
+## highs 1.16.1-1, whose own automatic reset dies the same way; macOS and Linux
+## pass. A pool of one thread resets safely, so CVXR gets there only after a
+## solve has left the pool with more than one thread: one with `threads` above
+## 1, or UNO starting the pool. Uncomment these tests, as they are, when a
+## highs release resets a multi-thread pool safely on Windows (ADR D_PORT.23,
+## "Windows"). Until then D_PORT.23 has no running guard.
 
-.d_port23_lp <- function(...) {
-  x <- Variable(2)
-  psolve(Problem(Minimize(sum(x)), list(x >= 1)), solver = "HIGHS", ...)
-}
-.d_port23_qp <- function(...) {
-  x <- Variable(2)
-  psolve(Problem(Minimize(sum_squares(x)), list(x >= 1)), solver = "HIGHS", ...)
-}
-
-## @cvxpy NONE
-test_that("D_PORT.23: HIGHS solves after `threads` changes, conic interface", {
-  require_solver("HIGHS")
-  expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
-  expect_equal(.d_port23_lp(threads = 2L), 2, tolerance = 1e-6)
-  expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
-})
-
-## @cvxpy NONE
-test_that("D_PORT.23: HIGHS solves after `threads` changes, QP interface", {
-  require_solver("HIGHS")
-  expect_equal(.d_port23_qp(), 2, tolerance = 1e-6)
-  expect_equal(.d_port23_qp(threads = 2L), 2, tolerance = 1e-6)
-  expect_equal(.d_port23_qp(), 2, tolerance = 1e-6)
-})
-
-## @cvxpy NONE
-test_that("D_PORT.23: HIGHS solves after UNO has started HiGHS's thread pool", {
-  require_solver("HIGHS")
-  skip_if_not_installed("sparsediff")
-  skip_if_not_installed("Uno")
-  ## Start from no pool, so that UNO's HiGHS creates it, with HiGHS's default
-  ## thread count (half the cores) instead of CVXR's 1.
-  highs::hi_reset_global_scheduler(TRUE)
-  x <- Variable(2)
-  prob <- Problem(Minimize(sum(exp(x))), list(x >= 1))
-  psolve(prob, solver = "UNO", nlp = TRUE, preset = "filtersqp")
-  expect_equal(status(prob), "optimal")
-  expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
-})
-
-## @cvxpy NONE
-test_that("D_PORT.23: a verbose solve that is run again prints the second run's log only", {
-  require_solver("HIGHS")
-  expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
-  ## `threads = 2` after a solve at 1: the first run is refused, and its log
-  ## (HiGHS's "ERROR: Option 'threads' is set to 2 but ...") is not shown.
-  output <- capture.output(
-    suppressMessages(val <- .d_port23_lp(threads = 2L, verbose = TRUE)))
-  expect_equal(val, 2, tolerance = 1e-6)
-  expect_true(any(grepl("Model status", output, fixed = TRUE)))
-  expect_false(any(grepl("ERROR", output, fixed = TRUE)))
-  expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
-})
+# .d_port23_lp <- function(...) {
+#   x <- Variable(2)
+#   psolve(Problem(Minimize(sum(x)), list(x >= 1)), solver = "HIGHS", ...)
+# }
+# .d_port23_qp <- function(...) {
+#   x <- Variable(2)
+#   psolve(Problem(Minimize(sum_squares(x)), list(x >= 1)), solver = "HIGHS", ...)
+# }
+#
+# ## @cvxpy NONE
+# test_that("D_PORT.23: HIGHS solves after `threads` changes, conic interface", {
+#   require_solver("HIGHS")
+#   expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
+#   expect_equal(.d_port23_lp(threads = 2L), 2, tolerance = 1e-6)
+#   expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
+# })
+#
+# ## @cvxpy NONE
+# test_that("D_PORT.23: HIGHS solves after `threads` changes, QP interface", {
+#   require_solver("HIGHS")
+#   expect_equal(.d_port23_qp(), 2, tolerance = 1e-6)
+#   expect_equal(.d_port23_qp(threads = 2L), 2, tolerance = 1e-6)
+#   expect_equal(.d_port23_qp(), 2, tolerance = 1e-6)
+# })
+#
+# ## @cvxpy NONE
+# test_that("D_PORT.23: HIGHS solves after UNO has started HiGHS's thread pool", {
+#   require_solver("HIGHS")
+#   skip_if_not_installed("sparsediff")
+#   skip_if_not_installed("Uno")
+#   ## Start from no pool, so that UNO's HiGHS creates it, with HiGHS's default
+#   ## thread count (half the cores) instead of CVXR's 1.
+#   highs::hi_reset_global_scheduler(TRUE)
+#   x <- Variable(2)
+#   prob <- Problem(Minimize(sum(exp(x))), list(x >= 1))
+#   psolve(prob, solver = "UNO", nlp = TRUE, preset = "filtersqp")
+#   expect_equal(status(prob), "optimal")
+#   expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
+# })
+#
+# ## @cvxpy NONE
+# test_that("D_PORT.23: a verbose solve that is run again prints the second run's log only", {
+#   require_solver("HIGHS")
+#   expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
+#   ## `threads = 2` after a solve at 1: the first run is refused, and its log
+#   ## (HiGHS's "ERROR: Option 'threads' is set to 2 but ...") is not shown.
+#   output <- capture.output(
+#     suppressMessages(val <- .d_port23_lp(threads = 2L, verbose = TRUE)))
+#   expect_equal(val, 2, tolerance = 1e-6)
+#   expect_true(any(grepl("Model status", output, fixed = TRUE)))
+#   expect_false(any(grepl("ERROR", output, fixed = TRUE)))
+#   expect_equal(.d_port23_lp(), 2, tolerance = 1e-6)
+# })

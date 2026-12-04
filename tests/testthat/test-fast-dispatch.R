@@ -139,21 +139,50 @@ test_that("an error inside a method reports the generic's name", {
 })
 
 ## @cvxpy NONE
-test_that(".set_dispatch_bodies switches a generic each way, once", {
+test_that(".set_dispatch_bodies switches a generic each way, and again gives the same body", {
   set_bodies <- get(".set_dispatch_bodies", envir = ns)
   env <- new.env()
   assign("is_dcp", get("is_dcp", envir = ns), envir = env)
   ## Back to S7's body (what options(CVXR.fast_dispatch = FALSE) does at load).
   expect_identical(set_bodies(env, "is_dcp", fast = FALSE), 1L)
   expect_identical(body(env$is_dcp), quote(S7::S7_dispatch()))
-  expect_identical(set_bodies(env, "is_dcp", fast = FALSE), 0L)
   expect_true(inherits(env$is_dcp, "S7_generic"))
-  ## And fast again.
+  ## And fast again; a second pass gives the same body.
   expect_identical(set_bodies(env, "is_dcp", fast = TRUE), 1L)
-  expect_false(identical(body(env$is_dcp), quote(S7::S7_dispatch())))
-  expect_identical(set_bodies(env, "is_dcp", fast = TRUE), 0L)
+  fast_body <- body(env$is_dcp)
+  expect_true(".cls" %in% all.names(fast_body))
+  set_bodies(env, "is_dcp", fast = TRUE)
+  expect_identical(body(env$is_dcp), fast_body)
   expect_true(inherits(env$is_dcp, "S7_generic"))
   expect_identical(attr(env$is_dcp, "methods"), attr(get("is_dcp", envir = ns), "methods"))
+})
+
+## @cvxpy NONE
+test_that("a generic written with braces and kept source gets the fast body", {
+  ## R_KEEP_PKG_SOURCE=yes (GitHub CI) gives a `{ S7_dispatch() }` body source
+  ## references; the generic must get the fast body all the same.
+  set_bodies <- get(".set_dispatch_bodies", envir = ns)
+  env <- new.env()
+  env$fd_srcref <- eval(parse(keep.source = TRUE, text = paste(
+    'S7::new_generic("fd_srcref", "x", function(x, ...) {',
+    '  S7::S7_dispatch()',
+    '})', sep = "\n")))
+  expect_false(is.null(attr(body(env$fd_srcref), "srcref")))
+  Fd <- S7::new_class("FdSrcref", package = "cvxrfdtest")
+  S7::method(env$fd_srcref, Fd) <- function(x, ...) "found"
+  expect_identical(set_bodies(env, "fd_srcref", fast = TRUE), 1L)
+  expect_true(".cls" %in% all.names(body(env$fd_srcref)))
+  expect_null(attr(env$fd_srcref, "srcref"))
+  expect_identical(env$fd_srcref(Fd()), "found")
+})
+
+## @cvxpy NONE
+test_that("a generic that cannot take the fast body stops with an error naming it", {
+  set_bodies <- get(".set_dispatch_bodies", envir = ns)
+  env <- new.env()
+  env$fd_two_args <- S7::new_generic("fd_two_args", c("x", "y"))
+  expect_error(set_bodies(env, "fd_two_args", fast = TRUE),
+               "fd_two_args.*cannot take CVXR's fast dispatch body")
 })
 
 ## @cvxpy NONE

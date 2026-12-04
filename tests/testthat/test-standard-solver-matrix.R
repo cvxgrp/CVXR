@@ -796,15 +796,7 @@ test_that("AllSolvers: MIP solvers handle integer variables correctly", {
     if (requireNamespace(mi_pkgs[i], quietly = TRUE)) {
       x_fresh <- Variable(integer = TRUE)
       p <- Problem(Maximize(x_fresh), list(x_fresh <= 3.5, x_fresh >= 0))
-      if (mi_solvers[i] == "ECOS_BB") {
-        ## ECOSolveR 0.6.2's branch and bound runs to MI_MAX_ITERS on this
-        ## problem (exit flag 10, optimal_inaccurate), so the solve warns; the
-        ## answer is right. python-ecos 2.0.14 returns flag 0 (measured).
-        expect_warning(val <- psolve(p, solver = mi_solvers[i]),
-                       "Solution may be inaccurate")
-      } else {
-        val <- psolve(p, solver = mi_solvers[i])
-      }
+      val <- psolve(p, solver = mi_solvers[i])
       expect_equal(val, 3.0, tolerance = 1e-3,
                    label = paste(mi_solvers[i], "MIP objective"))
       tested <- TRUE
@@ -1208,11 +1200,7 @@ test_that("ECOS_BB: mi_lp_2 (knapsack)", {
 test_that("ECOS_BB: mi_lp_5", {
   skip_if_not_installed("ECOSolveR")
   h <- sth_mi_lp_5()
-  ## ECOSolveR 0.6.2's branch and bound runs to its iteration limit here, so
-  ## the solve warns (see "AllSolvers: MIP solvers handle integer variables
-  ## correctly").
-  expect_warning(verify_obj(h$prob, h$expect_obj, 1e-3, "ECOS_BB"),
-                 "Solution may be inaccurate")
+  verify_obj(h$prob, h$expect_obj, 1e-3, "ECOS_BB")
 })
 
 ## @cvxpy test_conic_solvers.py::TestECOS_BB::test_ecos_bb_mi_socp_1

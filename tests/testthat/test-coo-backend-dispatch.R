@@ -82,8 +82,12 @@ test_that("an unknown backend name is rejected by match.arg", {
   ## 'Unknown backend' is
   expect_error(with_canon_default("SCIPY", NULL, .resolve_canon_backend(NULL)),
                "should be one of")
-  expect_error(with_canon_default(NULL, "", .resolve_canon_backend(NULL)),
-               "should be one of")
+  ## An empty variable exists only on Unix-alikes: on Windows,
+  ## Sys.setenv(FOO = "") unsets FOO (?Sys.setenv).
+  if (.Platform$OS.type != "windows") {
+    expect_error(with_canon_default(NULL, "", .resolve_canon_backend(NULL)),
+                 "should be one of")
+  }
   x <- Variable(2L)
   lin <- CVXR:::canonical_form(2 * x)[[1L]]
   ids <- dispatch_id_to_col(list(x))

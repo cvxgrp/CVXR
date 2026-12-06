@@ -217,7 +217,8 @@ test_that("CVXPY parity: concave_multiply — sqrt(x)*sqrt(y)", {
   expect_false(is_quasiconvex(expr))
 
   problem <- Problem(Maximize(expr), list(x <= 4, y <= 9))
-  psolve(problem, solver = "SCS", qcp = TRUE)
+  ## Sub-solves warn on some platforms (helper-solvers.R).
+  expect_solver_warnings(psolve(problem, solver = "SCS", qcp = TRUE))
   expect_lt(abs(as.numeric(value(problem@objective)) - 6), 0.05)
   expect_lt(abs(as.numeric(value(x)) - 4), 0.05)
   expect_lt(abs(as.numeric(value(y)) - 9), 0.05)
@@ -748,9 +749,10 @@ test_that("CVXPY parity: psd_constraint_bug — DQCP with PSD constraint", {
   expect_true(is_dqcp(problem))
 
   ## Solving should hit max iters or fail to find interval or solver error
-  ## (problem is essentially unbounded in the nonneg_wrap'd variables)
+  ## (problem is essentially unbounded in the nonneg_wrap'd variables).
+  ## Sub-solves warn first on some platforms (helper-solvers.R).
   expect_error(
-    psolve(problem, qcp = TRUE, solver = "SCS", max_iters = 1),
+    expect_solver_warnings(psolve(problem, qcp = TRUE, solver = "SCS", max_iters = 1)),
     "Max iter|Unable to find|Solver failed"
   )
 })

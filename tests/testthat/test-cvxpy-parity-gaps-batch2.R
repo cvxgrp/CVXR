@@ -68,7 +68,8 @@ test_that("numpy_scalars: QP with random data, dual value shapes", {
   )
 
   p <- Problem(objective, constraints)
-  psolve(p, solver = "CLARABEL")
+  ## Clarabel ends `optimal_inaccurate` here on some platforms (helper-solvers.R).
+  expect_solver_warnings(psolve(p, solver = "CLARABEL"), p)
 
   ## Check that dual values have the right type (scalar)
   lam1 <- dual_value(constraints[[1]])

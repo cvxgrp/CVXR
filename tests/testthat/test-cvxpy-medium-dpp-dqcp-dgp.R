@@ -607,9 +607,10 @@ test_that("DQCP medium: PSD constraint bug", {
 
   expect_true(is_dqcp(problem))
 
-  ## CVXPY: expect SolverError with max_iters=1
+  ## CVXPY: expect SolverError with max_iters=1. Sub-solves warn first on
+  ## some platforms (helper-solvers.R).
   expect_error(
-    psolve(problem, qcp = TRUE, solver = "SCS", max_iters = 1),
+    expect_solver_warnings(psolve(problem, qcp = TRUE, solver = "SCS", max_iters = 1)),
     "Max iter|Unable to find|Solver|solver"
   )
 })

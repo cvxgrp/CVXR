@@ -2,7 +2,7 @@ Package: CVXR
 Type: Package
 Title: Disciplined Convex Optimization
 Version: 1.9.4
-Date: 2026-12-05
+Date: 2026-12-06
 Authors@R: c(
     person("Anqi", "Fu",
            role = c("aut", "cre"),

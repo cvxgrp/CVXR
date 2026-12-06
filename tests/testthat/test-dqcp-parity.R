@@ -126,7 +126,8 @@ test_that("DQCP parity: minimize x/y ratio", {
   x <- Variable()
   y <- Variable(nonneg = TRUE)
   prob <- Problem(Minimize(x / y), list(x == 12, y <= 6, y >= 1))
-  result <- psolve(prob, qcp = TRUE, low = 0, high = 20)
+  ## Sub-solves warn on some platforms (helper-solvers.R).
+  expect_solver_warnings(result <- psolve(prob, qcp = TRUE, low = 0, high = 20))
 
   expect_equal(status(prob), "optimal")
   expect_equal(as.numeric(result), 2.0, tolerance = 1e-2)

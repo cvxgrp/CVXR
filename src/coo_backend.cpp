@@ -15,6 +15,17 @@
 
 namespace cvxr_backends {
 
+namespace {
+// Appends src to dst without vector::insert, whose reallocating branch GCC 13
+// on aarch64 flags with a false -Wstringop-overflow.
+template <typename T>
+void append_to(std::vector<T> &dst, const std::vector<T> &src) {
+  const std::size_t k = dst.size();
+  dst.resize(k + src.size());
+  std::copy(src.begin(), src.end(), dst.begin() + k);
+}
+}  // namespace
+
 // CVXPY SOURCE: coo_backend.py:52-82
 void compute_indptr(const std::vector<int64_t> &indices, int64_t size,
                     std::vector<int64_t> &indptr, std::vector<int64_t> &sort_perm) {
@@ -273,10 +284,10 @@ void CooTensor::add(CooTensor &other) {
     col.swap(other.col);
     param_idx.swap(other.param_idx);
   } else {
-    data.insert(data.end(), other.data.begin(), other.data.end());
-    row.insert(row.end(), other.row.begin(), other.row.end());
-    col.insert(col.end(), other.col.begin(), other.col.end());
-    param_idx.insert(param_idx.end(), other.param_idx.begin(), other.param_idx.end());
+    append_to(data, other.data);
+    append_to(row, other.row);
+    append_to(col, other.col);
+    append_to(param_idx, other.param_idx);
   }
   std::vector<double>().swap(other.data);
   std::vector<int64_t>().swap(other.row);

@@ -79,7 +79,7 @@
   in the problem too, as in CVXPY. It used to change only the caller's copy.
 * SCS now runs with SCS's own acceleration defaults, as in CVXPY (CVXR had set
   `acceleration_interval = 10`; SCS's default is 5). CVXR now requires scs
-  3.3.1 or later.
+  3.3.2 or later.
 * `max_denom` in `geo_mean()`, `power()` and `p_norm()` can now exceed 2^30,
   as in CVXPY. Larger values used to fail with an error.
 * `solver = "UNO"` could fail at the starting point, for example on

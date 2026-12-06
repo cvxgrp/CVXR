@@ -2,7 +2,7 @@ Package: CVXR
 Type: Package
 Title: Disciplined Convex Optimization
 Version: 1.9.4
-Date: 2026-12-03
+Date: 2026-12-05
 Authors@R: c(
     person("Anqi", "Fu",
            role = c("aut", "cre"),
@@ -41,7 +41,7 @@ Imports:
     gmp (>= 0.7),
     highs (>= 1.14),
     osqp (>= 1.0),
-    scs (>= 3.3.1),
+    scs (>= 3.3.2),
     slam (>= 0.1)
 Suggests:
     jsonlite (>= 1.9),

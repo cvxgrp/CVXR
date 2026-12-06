@@ -31,7 +31,7 @@ SCS_STATUS_MAP <- list(
 ## RECORDED DIVERGENCE (ADR D_PORT.20; 2026-08-13): CVXPY guards this with a
 ## runtime
 ## `Version(scs.__version__) >= Version('3.0.0')` probe (scs_conif.py:40). CVXR
-## does not, because DESCRIPTION requires `scs (>= 3.3.1)` -- the pre-3.0 arm is
+## does not, because DESCRIPTION requires `scs (>= 3.3.2)` -- the pre-3.0 arm is
 ## unreachable, so the probe was dead code that read and parsed scs's
 ## DESCRIPTION off disk on every solve. (CVXPY's own pin is `scs >= 3.2.4.post1`
 ## in pyproject.toml:86, so its check is equally vestigial; behavior is
@@ -154,7 +154,7 @@ method(solve_via_data, SCS_Solver) <- function(x, data, warm_start = FALSE, verb
   cone <- dims_to_solver_dict_scs(data[[SD_DIMS]])
 
   ## Parse solver options. SCS 3.x tolerance names; the pre-3.0 `eps` arm is
-  ## unreachable under DESCRIPTION's `scs (>= 3.3.1)` -- see the note on
+  ## unreachable under DESCRIPTION's `scs (>= 3.3.2)` -- see the note on
   ## dims_to_solver_dict_scs above.
   opts <- solver_opts
   ## CVXPY SOURCE: scs_conif.py:206-209 -- under SCS >= 3.0 the legacy `eps`

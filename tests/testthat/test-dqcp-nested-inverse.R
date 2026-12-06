@@ -89,35 +89,30 @@ test_that("DQCP nested inverse chain: hypersonic wedge matches CVXPY", {
 ## So 1e-3 would fail upstream too; 3e-3 is the tightest bar CVXPY clears with
 ## every solver, and it still catches the pre-fix answers, which were 1.5-1.8
 ## (an order of magnitude out, not a tolerance question).
-## COMMENTED OUT for 1.9.4 (user decision, 2026-12-03). R scs 3.3.2 is on CRAN,
-## but CRAN's Windows binaries are still 3.3.1, so DESCRIPTION's floor is
-## scs (>= 3.3.1) for this release. Under scs 3.3.1 SCS returns 0.119 here
-## (cvxgrp/scs#499, fixed in SCS 3.3.2). In 1.9.5: uncomment, raise the floor
-## to scs (>= 3.3.2), and re-run the check.
-# ## @cvxpy NONE -- R regression test of the canonicalize_params fix
-# test_that("DQCP nested inverse chain: answer is solver-independent", {
-#   a <- 0.05; b <- 0.65
-#   truth <- 0.14589815
-#   vals <- list()
-#   for (s in c("CLARABEL", "SCS", "ECOS")) {
-#     if (!(s %in% installed_solvers())) next
-#     x <- Variable(pos = TRUE)
-#     prob <- Problem(Minimize(sqrt(inv_pos(power(x, 2)) - 1)),
-#                     list(a * inv_pos(x) - (1 - b) * sqrt(1 - power(x, 2)) <= 0))
-#     ## Sub-solves near the optimum are inaccurate, and each one warns.
-#     suppressWarnings(
-#       vals[[s]] <- tryCatch(
-#         as.numeric(psolve(prob, qcp = TRUE, solver = s)),
-#         error = function(e) NA_real_),
-#       classes = "BisectionWarning")
-#   }
-#   skip_if(length(vals) < 2, "need at least two conic solvers")
-#   for (s in names(vals)) {
-#     expect_false(is.na(vals[[s]]), label = paste(s, "solved"))
-#     expect_equal(vals[[s]], truth, tolerance = 3e-3,
-#                  label = paste("objective from", s))
-#   }
-# })
+## @cvxpy NONE -- R regression test of the canonicalize_params fix
+test_that("DQCP nested inverse chain: answer is solver-independent", {
+  a <- 0.05; b <- 0.65
+  truth <- 0.14589815
+  vals <- list()
+  for (s in c("CLARABEL", "SCS", "ECOS")) {
+    if (!(s %in% installed_solvers())) next
+    x <- Variable(pos = TRUE)
+    prob <- Problem(Minimize(sqrt(inv_pos(power(x, 2)) - 1)),
+                    list(a * inv_pos(x) - (1 - b) * sqrt(1 - power(x, 2)) <= 0))
+    ## Sub-solves near the optimum are inaccurate, and each one warns.
+    suppressWarnings(
+      vals[[s]] <- tryCatch(
+        as.numeric(psolve(prob, qcp = TRUE, solver = s)),
+        error = function(e) NA_real_),
+      classes = "BisectionWarning")
+  }
+  skip_if(length(vals) < 2, "need at least two conic solvers")
+  for (s in names(vals)) {
+    expect_false(is.na(vals[[s]]), label = paste(s, "solved"))
+    expect_equal(vals[[s]], truth, tolerance = 3e-3,
+                 label = paste("objective from", s))
+  }
+})
 
 ## -- control: single-atom chains must be unchanged ---------------------------
 ## These invert to an affine parameter expression and were always correct. They

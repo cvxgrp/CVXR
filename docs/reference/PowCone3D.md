@@ -1,7 +1,7 @@
 # Create a 3D Power Cone Constraint
 
-Constrains \\(x, y, z)\\ to lie in the 3D power cone: \$\$x^\alpha \cdot
-y^{1-\alpha} \ge \|z\|, \quad x \ge 0, \\ y \ge 0\$\$
+Constrains \\((x, y, z)\\) to lie in the 3D power cone: \$\$x^\alpha
+\cdot y^{1-\alpha} \ge \|z\|, \quad x \ge 0, \\; y \ge 0\$\$
 
 ## Usage
 
@@ -25,7 +25,7 @@ PowCone3D(x_expr, y_expr, z_expr, alpha, constr_id = NULL)
 
 - alpha:
 
-  A CVXR expression or numeric value in \\(0, 1)\\.
+  A CVXR expression or numeric value in \\((0, 1)\\).
 
 - constr_id:
 

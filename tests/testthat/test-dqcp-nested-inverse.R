@@ -1,4 +1,4 @@
-## @cvxpy tests/test_dqcp.py
+## R regression tests: no CVXPY test is ported here; CVXPY is the measured oracle.
 ##
 ## DQCP with a NESTED inverse chain: the bisection's sublevel bound must keep
 ## depending on the bisection parameter.
@@ -29,12 +29,15 @@
 ## -- minimal nested chain ---------------------------------------------------
 ## sqrt(inv_pos(x)) = x^(-1/2) is decreasing, so over 0.1 <= x <= 4 the minimum
 ## is at x = 4, value sqrt(1/4) = 0.5. Measured pre-fix: 0.76466326 at x = 1.71.
+## @cvxpy NONE -- R regression test of the canonicalize_params fix
 test_that("DQCP nested inverse chain: sqrt(inv_pos(x)) minimizes correctly", {
   x <- Variable(pos = TRUE)
   prob <- Problem(Minimize(sqrt(inv_pos(x))), list(x <= 4, x >= 0.1))
   expect_true(is_dqcp(prob))
 
-  val <- psolve(prob, qcp = TRUE, solver = "CLARABEL")
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(val <- psolve(prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
   expect_equal(status(prob), "optimal")
   expect_equal(as.numeric(val), 0.5, tolerance = 1e-5)
   expect_equal(as.numeric(value(x)), 4, tolerance = 1e-4)
@@ -47,6 +50,7 @@ test_that("DQCP nested inverse chain: sqrt(inv_pos(x)) minimizes correctly", {
 ## objective 0.14589815; CVXPY 1.9.2 returns 0.14589882 on CLARABEL/SCS/ECOS.
 ## Measured pre-fix in CVXR: 1.5187 (CLARABEL), 1.7711 (SCS), 1.5158 (ECOS),
 ## 1.5276 (MOSEK) -- all reported `optimal`.
+## @cvxpy NONE -- R regression test of the canonicalize_params fix
 test_that("DQCP nested inverse chain: hypersonic wedge matches CVXPY", {
   a <- 0.05; b <- 0.65
   x <- Variable(pos = TRUE)
@@ -55,7 +59,9 @@ test_that("DQCP nested inverse chain: hypersonic wedge matches CVXPY", {
   prob <- Problem(Minimize(obj), con)
   expect_true(is_dqcp(prob))
 
-  val <- psolve(prob, qcp = TRUE, solver = "CLARABEL")
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(val <- psolve(prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
   ## optimal_inaccurate is the CORRECT status here, not a weakened expectation:
   ## the bisection's last subproblems sit on the boundary and CLARABEL certifies
   ## them only almost-exactly. CVXPY 1.9.2 reports the same on this problem --
@@ -83,6 +89,7 @@ test_that("DQCP nested inverse chain: hypersonic wedge matches CVXPY", {
 ## So 1e-3 would fail upstream too; 3e-3 is the tightest bar CVXPY clears with
 ## every solver, and it still catches the pre-fix answers, which were 1.5-1.8
 ## (an order of magnitude out, not a tolerance question).
+## @cvxpy NONE -- R regression test of the canonicalize_params fix
 test_that("DQCP nested inverse chain: answer is solver-independent", {
   a <- 0.05; b <- 0.65
   truth <- 0.14589815
@@ -92,9 +99,12 @@ test_that("DQCP nested inverse chain: answer is solver-independent", {
     x <- Variable(pos = TRUE)
     prob <- Problem(Minimize(sqrt(inv_pos(power(x, 2)) - 1)),
                     list(a * inv_pos(x) - (1 - b) * sqrt(1 - power(x, 2)) <= 0))
-    vals[[s]] <- tryCatch(
-      as.numeric(psolve(prob, qcp = TRUE, solver = s)),
-      error = function(e) NA_real_)
+    ## Sub-solves near the optimum are inaccurate, and each one warns.
+    suppressWarnings(
+      vals[[s]] <- tryCatch(
+        as.numeric(psolve(prob, qcp = TRUE, solver = s)),
+        error = function(e) NA_real_),
+      classes = "BisectionWarning")
   }
   skip_if(length(vals) < 2, "need at least two conic solvers")
   for (s in names(vals)) {
@@ -108,6 +118,7 @@ test_that("DQCP nested inverse chain: answer is solver-independent", {
 ## These invert to an affine parameter expression and were always correct. They
 ## guard the fix against over-reach: canonicalize_params defaults to TRUE, so
 ## nothing outside Dqcp2Dcp may change.
+## @cvxpy NONE -- R control for the canonicalize_params fix
 test_that("DQCP single-atom inverse chains still correct", {
   y <- Variable()
   p1 <- Problem(Minimize(ceiling(y)), list(y >= 2.4))
@@ -124,6 +135,7 @@ test_that("DQCP single-atom inverse chains still correct", {
 ## canonicalize_params = TRUE is what preserves parameterized constant subtrees
 ## for parametrized compilation. A DPP problem must still be DPP, still solve,
 ## and still track a changed parameter value.
+## @cvxpy NONE -- R control for the canonicalize_params fix
 test_that("parameterized (DPP) problems unaffected by canonicalize_params", {
   p <- Parameter(nonneg = TRUE)
   x <- Variable(2)

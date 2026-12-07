@@ -19,7 +19,55 @@
 #' @importFrom osqp osqp
 #' @importFrom scs scs
 #' @importFrom cli cli_abort cli_warn cli_inform cli_text cli_bullets cli_rule cli_alert_info cli_alert_success
-#' @importFrom gmp as.bigq is.bigq as.bigz is.bigz numerator denominator
+#' @importFrom gmp as.bigq is.bigq as.bigz is.bigz numerator denominator sizeinbase
 #' @importFrom Matrix sparseMatrix Matrix Diagonal t crossprod tcrossprod colSums rowSums which determinant format
 ## usethis namespace: end
+NULL
+
+#' Global Options
+#'
+#' CVXR reads three global options, set with \code{\link{options}()}. Two of
+#' them can also be set with an environment variable, which is read only when
+#' the option is unset.
+#'
+#' \describe{
+#'   \item{\code{CVXR.default_canon_backend}}{The canonicalization backend,
+#'     \code{"CPP"} (the default) or \code{"COO"}, used when
+#'     \code{canon_backend = "AUTO"}, the default of \code{\link{psolve}} and
+#'     \code{\link{problem_data}}. Under \code{"AUTO"}, a DPP problem whose
+#'     parameters have 1000 or more entries in total is compiled with
+#'     \code{"COO"} whatever this option says. Environment variable:
+#'     \code{CVXR_DEFAULT_CANON_BACKEND}. It applies to problems compiled after
+#'     it is set: a problem keeps the backend of its first compilation for a
+#'     solver. See \code{\link{canon-backend-constants}}.}
+#'   \item{\code{CVXR.default_to_commercial_solvers}}{\code{TRUE} (the default)
+#'     or \code{FALSE}: whether automatic solver selection
+#'     (\code{solver = NULL}) tries the installed commercial solvers, MOSEK,
+#'     GUROBI, CPLEX and XPRESS in that order, before the open-source ones.
+#'     Environment variable: \code{CVXR_DEFAULT_TO_COMMERCIAL_SOLVERS}, where
+#'     \code{"0"}, \code{"false"}, \code{"no"} and \code{"off"} mean
+#'     \code{FALSE}. A solver named with \code{solver} is not affected; to
+#'     keep a solver out of automatic selection, see
+#'     \code{\link{exclude_solvers}}.}
+#'   \item{\code{CVXR.fast_dispatch}}{\code{TRUE} (the default) or
+#'     \code{FALSE}: whether CVXR's own S7 generics find their methods directly
+#'     in S7's method tables, which makes compiling a problem faster.
+#'     \code{FALSE} keeps S7's own dispatch. It is read when CVXR is loaded, so
+#'     set it before that, for example in \file{.Rprofile}. No environment
+#'     variable.}
+#' }
+#'
+#' @examples
+#' ## compile with the COO backend until the option is restored
+#' old <- options(CVXR.default_canon_backend = "COO")
+#' x <- Variable(2)
+#' prob <- Problem(Minimize(sum_squares(x - c(1, 2))))
+#' psolve(prob, solver = "CLARABEL")
+#' options(old)
+#'
+#' @seealso \code{\link{psolve}}, \code{\link{canon-backend-constants}},
+#'   \code{\link{exclude_solvers}}
+#' @name CVXR-options
+#' @aliases CVXR.default_canon_backend CVXR.default_to_commercial_solvers CVXR.fast_dispatch
+#' @returns No return value; this page documents options.
 NULL

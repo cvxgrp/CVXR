@@ -46,3 +46,54 @@ with_imports_solvers <- function(code) {
   on.exit(CVXR::set_excluded_solvers(old), add = TRUE)
   force(code)
 }
+
+## The warnings of a DQCP solve. Bisection ends within `eps` of the optimum,
+## and just past the optimum the feasibility sub-problem is infeasible by less
+## than the solver can certify. Clarabel then returns InsufficientProgress or
+## NumericalError (both SOLVER_ERROR), or AlmostPrimalInfeasible. A failed
+## sub-solve warns twice (bisection.py:38-43 and :147-151); an inaccurate one
+## warns once. CVXPY 1.9.4 raises the same warnings, in the same numbers, on
+## the problems measured at 1.9.3.9147 (minimize x / y: 59; maximize x * y: 80);
+## the number depends on the solver build and the platform. All of them carry
+## class BisectionWarning, so a test about the ANSWER of a DQCP solve muffles
+## that class and nothing else:
+##     suppressWarnings(val <- psolve(prob, qcp = TRUE), classes = "BisectionWarning")
+## This is the one use of suppressWarnings() in the suite. What the warnings
+## say, and how many there are, is tested in test-bisection-solver-failure.R.
+
+## A solve whose outcome depends on the platform. SCS and Clarabel follow
+## different iterates under different BLAS builds and CPUs, so the same
+## problem can end `optimal` on one machine and `optimal_inaccurate` on
+## another (CI, 2026-12-06: the SCS solve in test-matrix-frac-conditioning.R
+## warned on macOS and on GitHub's arm64 runner, not on ubuntu-latest). Such a
+## solve may or may not warn, so neither expect_warning() nor a bare call is
+## right everywhere. Wrap it:
+##     expect_solver_warnings(val <- psolve(prob, solver = "SCS"), prob)
+## Any warning other than InaccurateSolutionWarning and BisectionWarning fails
+## the test. With `prob`, "Solution may be inaccurate" is required exactly when
+## status(prob) is inaccurate after the solve. Without it, for a DQCP solve
+## (its final status says nothing about the sub-solves) or a solve expected to
+## error, those two classes are allowed and not required.
+expect_solver_warnings <- function(code, prob = NULL) {
+  warned <- FALSE
+  value <- withCallingHandlers(code, warning = function(w) {
+    if (inherits(w, "InaccurateSolutionWarning")) {
+      warned <<- TRUE
+    } else if (!inherits(w, "BisectionWarning")) {
+      testthat::fail(paste("Unexpected warning:", conditionMessage(w)))
+    }
+    invokeRestart("muffleWarning")
+  })
+  if (!is.null(prob)) {
+    st <- CVXR::status(prob)
+    if (is.null(st)) {
+      testthat::fail("The problem has no status after the solve.")
+    } else {
+      testthat::expect(
+        identical(st %in% CVXR:::INACCURATE_STATUS, warned),
+        sprintf("status is \"%s\" but \"Solution may be inaccurate\" was %s",
+                st, if (warned) "raised" else "not raised"))
+    }
+  }
+  invisible(value)
+}

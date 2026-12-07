@@ -4,6 +4,9 @@
 
 ## R-SPECIFIC: fast concrete-class membership test (perf swap for S7_inherits)
 ##
+## RECORDED DIVERGENCE (ADR D_PERF.5): class-membership checks bypass
+## S7_inherits; registry row D_PERF.5, notes/audit/departures.tsv.
+##
 ## ## PERF-S7IS ---------------------------------------------------------------
 ## WHY: S7_inherits(x, ConcreteCls) costs ~2.5us/call because it rebuilds the
 ## class name through S7's internal S7_class_name -> paste() on EVERY call. For a

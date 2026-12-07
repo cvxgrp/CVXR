@@ -1,7 +1,7 @@
 # Create a Second-Order Cone Constraint
 
-Constrains \\\\X_i\\\_2 \le t_i\\ for each column or row \\i\\, where
-`t` is a vector and `X` is a matrix.
+Constrains \\(\\\|X_i\\\|\_2 \le t_i\\) for each column or row \\(i\\),
+where `t` is a vector and `X` is a matrix.
 
 ## Usage
 

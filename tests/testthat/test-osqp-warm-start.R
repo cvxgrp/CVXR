@@ -215,6 +215,13 @@ test_that("OSQP warm-start matches CVXPY test_warm_start pattern", {
 ## the cold path taking over. CVXPY keeps a fixed pattern through ReducedMat
 ## and never sees this. The problem is
 ##   max x1 + x2 - 0.01 * (x1^2 + x2^2)  s.t.  p1 x1 + p2 x2 <= 1, 0 <= x <= 5.
+##
+## Since 1.9.3.9118 a DPP problem keeps one pattern in CVXR too (ReducedMat
+## port, second half), so on the DPP path these now go through the in-place
+## update. The guard stays for a parametric problem that is recompiled on
+## every solve, and each test therefore runs a second time with
+## `ignore_dpp = TRUE`, where the pattern still changes (measured:
+## notes/reduced_mat_stage0/stage6/guards_nondpp.txt).
 
 .osqp_pattern_prob <- function() {
   x <- Variable(2)
@@ -227,49 +234,55 @@ test_that("OSQP warm-start matches CVXPY test_warm_start pattern", {
 
 ## @cvxpy NONE
 test_that("OSQP warm-start re-solves when the pattern of A changes, nnz equal", {
-  pp <- .osqp_pattern_prob()
-  value(pp$p1) <- 1
-  value(pp$p2) <- 0
-  r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(status(pp$prob), "optimal")
-  expect_equal(r1, 5.74, tolerance = 1e-4)
+  for (ignore_dpp in c(FALSE, TRUE)) {
+    pp <- .osqp_pattern_prob()
+    value(pp$p1) <- 1
+    value(pp$p2) <- 0
+    r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(pp$prob), "optimal")
+    expect_equal(r1, 5.74, tolerance = 1e-4)
 
-  value(pp$p1) <- 0
-  value(pp$p2) <- 1
-  r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(status(pp$prob), "optimal")
-  expect_equal(r2, 5.74, tolerance = 1e-4)
-  expect_equal(as.numeric(value(pp$x)), c(5, 1), tolerance = 1e-4)
+    value(pp$p1) <- 0
+    value(pp$p2) <- 1
+    r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(pp$prob), "optimal")
+    expect_equal(r2, 5.74, tolerance = 1e-4)
+    expect_equal(as.numeric(value(pp$x)), c(5, 1), tolerance = 1e-4)
+  }
 })
 
 ## @cvxpy NONE
 test_that("OSQP warm-start re-solves when the nnz of A drops", {
-  pp <- .osqp_pattern_prob()
-  value(pp$p1) <- 1
-  value(pp$p2) <- 1
-  r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(r1, 0.995, tolerance = 1e-4)
+  for (ignore_dpp in c(FALSE, TRUE)) {
+    pp <- .osqp_pattern_prob()
+    value(pp$p1) <- 1
+    value(pp$p2) <- 1
+    r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(r1, 0.995, tolerance = 1e-4)
 
-  value(pp$p1) <- 1
-  value(pp$p2) <- 0
-  r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(status(pp$prob), "optimal")
-  expect_equal(r2, 5.74, tolerance = 1e-4)
-  expect_equal(as.numeric(value(pp$x)), c(1, 5), tolerance = 1e-4)
+    value(pp$p1) <- 1
+    value(pp$p2) <- 0
+    r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(pp$prob), "optimal")
+    expect_equal(r2, 5.74, tolerance = 1e-4)
+    expect_equal(as.numeric(value(pp$x)), c(1, 5), tolerance = 1e-4)
+  }
 })
 
 ## @cvxpy NONE
 test_that("OSQP warm-start re-solves when the nnz of A grows", {
-  pp <- .osqp_pattern_prob()
-  value(pp$p1) <- 1
-  value(pp$p2) <- 0
-  r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(r1, 5.74, tolerance = 1e-4)
+  for (ignore_dpp in c(FALSE, TRUE)) {
+    pp <- .osqp_pattern_prob()
+    value(pp$p1) <- 1
+    value(pp$p2) <- 0
+    r1 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(r1, 5.74, tolerance = 1e-4)
 
-  value(pp$p1) <- 1
-  value(pp$p2) <- 1
-  r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE)
-  expect_equal(status(pp$prob), "optimal")
-  expect_equal(r2, 0.995, tolerance = 1e-4)
-  expect_equal(as.numeric(value(pp$x)), c(0.5, 0.5), tolerance = 1e-3)
+    value(pp$p1) <- 1
+    value(pp$p2) <- 1
+    r2 <- psolve(pp$prob, solver = "OSQP", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(pp$prob), "optimal")
+    expect_equal(r2, 0.995, tolerance = 1e-4)
+    expect_equal(as.numeric(value(pp$x)), c(0.5, 0.5), tolerance = 1e-3)
+  }
 })

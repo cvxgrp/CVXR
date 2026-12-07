@@ -1,6 +1,6 @@
 # Create a Non-Negative Constraint
 
-Constrains an expression to be non-negative elementwise: \\x \ge 0\\.
+Constrains an expression to be non-negative elementwise: \\(x \ge 0\\).
 
 ## Usage
 

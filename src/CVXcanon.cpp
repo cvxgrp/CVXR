@@ -37,10 +37,38 @@
 void add_matrix_to_vectors(const Matrix &block, std::vector<double> &V,
                            std::vector<int>  &I, std::vector<int> &J,
                            int vert_offset, int horiz_offset){
-	auto number_of_nonzeros = block.nonZeros();
-	V.reserve(V.size() + number_of_nonzeros);
-	I.reserve(I.size() + number_of_nonzeros);
-	J.reserve(J.size() + number_of_nonzeros);
+	// =====================================================================
+	// =====================================================================
+	// RECORDED DIVERGENCE (ADR D_PERF.18)
+	// CVXR DEPARTS FROM CVXPY HERE. THE FOUR LINES BELOW ARE COMMENTED OUT
+	// ON PURPOSE. DO NOT RESTORE THEM WHEN SYNCING WITH UPSTREAM CVXCORE.
+	//
+	// Upstream (cvxpy/cvxcore/src/cvxcore.cpp:39-42, CVXPY 1.9.4) reserves
+	// exactly V.size() + nnz before appending each block. This function is
+	// called once per block of every constraint, on vectors that accumulate
+	// over the whole problem. reserve() to an exact size allocates exactly
+	// that size, so every call reallocates and copies everything gathered
+	// so far, and push_back's geometric growth never takes effect: the
+	// assembly is quadratic in the size of the problem.
+	//
+	// Without them, push_back grows the vectors geometrically (amortized
+	// linear time) and appends the same entries in the same order, so the
+	// output is unchanged.
+	//
+	// Measured on 1.9.4.9003 against the same build without these lines
+	// (notes/many_cons_2026-11-30.md, section 8.7):
+	//   8,000 dense constraints (100 nonzeros each): build_matrix
+	//     1,405 ms -> 77 ms; the whole solve 7,853 ms -> 6,460 ms (-17.7%)
+	//   16,000 constraints of one nonzero: build_matrix 175 ms -> 34 ms
+	//
+	// Guard: test-reduced-mat.R compares this path's output with CVXPY's.
+	// Revisit: whenever upstream changes add_matrix_to_vectors.
+	// =====================================================================
+	// =====================================================================
+	// auto number_of_nonzeros = block.nonZeros();
+	// V.reserve(V.size() + number_of_nonzeros);
+	// I.reserve(I.size() + number_of_nonzeros);
+	// J.reserve(J.size() + number_of_nonzeros);
 
 	for ( int k = 0; k < block.outerSize(); ++k ) {
 		for ( Matrix::InnerIterator it(block, k); it; ++it ){

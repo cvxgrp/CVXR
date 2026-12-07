@@ -32,6 +32,8 @@ library(CVXR)
 
 ## @cvxpy test_kron_canon.py::TestKronRightVar::test_gen_kronr_param
 test_that("kron: gen_kronr_param — kron(Parameter, Variable) across c_dims", {
+  ## kron with a Parameter argument is not DPP, in CVXPY as here, so the first
+  ## solve of each problem warns (measured on CVXPY 1.9.4).
   ## c_dims = (1,1): C=0.55, L=[[0.72,0.60],[0.54,0.42]]
   C_param <- Parameter(c(1, 1))
   value(C_param) <- matrix(0.55, 1, 1)
@@ -39,7 +41,7 @@ test_that("kron: gen_kronr_param — kron(Parameter, Variable) across c_dims", {
   Z <- Variable(c(2, 2))
   prob <- Problem(Minimize(sum_entries(Z)),
                   list(kron(C_param, Z) >= kron(C_param, Constant(L)), Z >= 0))
-  val <- psolve(prob, solver = CLARABEL_SOLVER)
+  expect_warning(val <- psolve(prob, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob), OPTIMAL)
   expect_equal(val, sum(L), tolerance = 1e-3)
   expect_equal(value(Z), L, tolerance = 1e-3)
@@ -51,7 +53,7 @@ test_that("kron: gen_kronr_param — kron(Parameter, Variable) across c_dims", {
   Z2 <- Variable(c(2, 2))
   prob2 <- Problem(Minimize(sum_entries(Z2)),
                    list(kron(C_param2, Z2) >= kron(C_param2, Constant(L2)), Z2 >= 0))
-  val2 <- psolve(prob2, solver = CLARABEL_SOLVER)
+  expect_warning(val2 <- psolve(prob2, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob2), OPTIMAL)
   expect_equal(val2, sum(L2), tolerance = 1e-3)
   expect_equal(value(Z2), L2, tolerance = 1e-3)
@@ -63,7 +65,7 @@ test_that("kron: gen_kronr_param — kron(Parameter, Variable) across c_dims", {
   Z3 <- Variable(c(2, 2))
   prob3 <- Problem(Minimize(sum_entries(Z3)),
                    list(kron(C_param3, Z3) >= kron(C_param3, Constant(L3)), Z3 >= 0))
-  val3 <- psolve(prob3, solver = CLARABEL_SOLVER)
+  expect_warning(val3 <- psolve(prob3, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob3), OPTIMAL)
   expect_equal(val3, sum(L3), tolerance = 1e-3)
   expect_equal(value(Z3), L3, tolerance = 1e-3)
@@ -75,7 +77,7 @@ test_that("kron: gen_kronr_param — kron(Parameter, Variable) across c_dims", {
   Z4 <- Variable(c(2, 2))
   prob4 <- Problem(Minimize(sum_entries(Z4)),
                    list(kron(C_param4, Z4) >= kron(C_param4, Constant(L4)), Z4 >= 0))
-  val4 <- psolve(prob4, solver = CLARABEL_SOLVER)
+  expect_warning(val4 <- psolve(prob4, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob4), OPTIMAL)
   expect_equal(val4, sum(L4), tolerance = 1e-3)
   expect_equal(value(Z4), L4, tolerance = 1e-3)
@@ -122,8 +124,10 @@ test_that("kron: symvar_kronl_param — kron(symmetric Var, Parameter)", {
   U <- matrix(c(10, 12, 11, 13), 2, 2)  # col-major: [[10,11],[12,13]]
   kronX <- kron(X, b)
 
+  ## kron with a Parameter argument is not DPP, in CVXPY as here, so the first
+  ## solve of each problem warns (measured on CVXPY 1.9.4).
   prob_min <- Problem(Minimize(sum_entries(X)), list(U >= kronX, kronX >= L))
-  val_min <- psolve(prob_min, solver = CLARABEL_SOLVER)
+  expect_warning(val_min <- psolve(prob_min, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob_min), OPTIMAL)
   ## X_min = [[0.5, 2], [2, 3]] / 1.5 = [[0.333, 1.333], [1.333, 2.0]]
   ## (symmetry forces off-diagonal = max(1, 2)/1.5 = 1.333)
@@ -138,7 +142,7 @@ test_that("kron: symvar_kronl_param — kron(symmetric Var, Parameter)", {
   value(b2) <- matrix(1.5, 1, 1)
   kronX2 <- kron(X2, b2)
   prob_max <- Problem(Maximize(sum_entries(X2)), list(U >= kronX2, kronX2 >= L))
-  val_max <- psolve(prob_max, solver = CLARABEL_SOLVER)
+  expect_warning(val_max <- psolve(prob_max, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob_max), OPTIMAL)
   ## X_max = [[10, 11], [11, 13]] / 1.5 (symmetry forces off-diag to min(11,12)/1.5)
   Xval_max <- value(X2)
@@ -188,8 +192,10 @@ test_that("kron: scalar_kronl_param — kron(scalar Var, Parameter)", {
   krony <- kron(y, A)
 
   ## Min y s.t. U >= kron(y, A) >= L
+  ## kron with a Parameter argument is not DPP, in CVXPY as here, so the first
+  ## solve of each problem warns (measured on CVXPY 1.9.4).
   prob_min <- Problem(Minimize(y), list(U >= krony, krony >= L))
-  val_min <- psolve(prob_min, solver = CLARABEL_SOLVER)
+  expect_warning(val_min <- psolve(prob_min, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob_min), OPTIMAL)
   ## y_min = max(L / A_val) = max(0.5/1, 2/3, 1/2, 3/4) = 0.75
   expect_equal(val_min, 0.75, tolerance = 1e-3)
@@ -198,7 +204,7 @@ test_that("kron: scalar_kronl_param — kron(scalar Var, Parameter)", {
   y2 <- Variable(c(1, 1))
   krony2 <- kron(y2, A)
   prob_max <- Problem(Maximize(y2), list(U >= krony2, krony2 >= L))
-  val_max <- psolve(prob_max, solver = CLARABEL_SOLVER)
+  expect_warning(val_max <- psolve(prob_max, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob_max), OPTIMAL)
   ## y_max = min(U / A_val) = min(10/1, 12/3, 11/2, 13/4) = 3.25
   expect_equal(val_max, 3.25, tolerance = 1e-3)
@@ -241,7 +247,9 @@ test_that("kron: gen_kronl_param — kron(Variable, Parameter) across c_dims", {
   Z <- Variable(c(2, 2))
   prob <- Problem(Minimize(sum_entries(Z)),
                   list(kron(Z, C_param) >= kron(Constant(L), C_param), Z >= 0))
-  val <- psolve(prob, solver = CLARABEL_SOLVER)
+  ## kron with a Parameter argument is not DPP, in CVXPY as here, so the first
+  ## solve of each problem warns (measured on CVXPY 1.9.4).
+  expect_warning(val <- psolve(prob, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob), OPTIMAL)
   expect_equal(val, sum(L), tolerance = 1e-3)
   expect_equal(value(Z), L, tolerance = 1e-3)
@@ -253,7 +261,7 @@ test_that("kron: gen_kronl_param — kron(Variable, Parameter) across c_dims", {
   Z4 <- Variable(c(2, 2))
   prob4 <- Problem(Minimize(sum_entries(Z4)),
                    list(kron(Z4, C_param4) >= kron(Constant(L4), C_param4), Z4 >= 0))
-  val4 <- psolve(prob4, solver = CLARABEL_SOLVER)
+  expect_warning(val4 <- psolve(prob4, solver = CLARABEL_SOLVER), class = "DPPWarning")
   expect_equal(status(prob4), OPTIMAL)
   expect_equal(val4, sum(L4), tolerance = 1e-3)
   expect_equal(value(Z4), L4, tolerance = 1e-3)
@@ -312,7 +320,7 @@ test_that("quad_form: Parameter as P matrix (PSD)", {
   value(P) <- diag(2)
   prob <- Problem(Minimize(cost), list(x == c(1, 2)))
   ## SCS matches CVXPY (which uses SCS for param quad_form)
-  suppressWarnings(val <- psolve(prob, solver = "SCS"))
+  val <- psolve(prob, solver = "SCS")
   ## x^T I x = 1 + 4 = 5
   expect_equal(val, 5, tolerance = 1e-1)
 })
@@ -334,10 +342,8 @@ test_that("quad_form: non-symmetric P raises error", {
 test_that("quad_form: indefinite P is not DCP for Minimize", {
   P <- matrix(c(1, 0, 0, -1), 2, 2)
   x <- Variable(2)
-  ## Forming quad_form with indefinite P warns but succeeds
-  suppressWarnings({
-    cost <- quad_form(x, P)
-  })
+  ## Forming quad_form with indefinite P succeeds, without a warning
+  cost <- quad_form(x, P)
   ## Not convex (indefinite)
   expect_false(is_convex(cost))
   ## Not concave either
@@ -361,9 +367,7 @@ test_that("quad_form: assume_PSD flag behavior (gap documentation)", {
 
   ## NSD matrix: quad_form is concave, not convex
   A_neg <- -diag(3)
-  suppressWarnings({
-    expr_neg <- quad_form(x, A_neg)
-  })
+  expr_neg <- quad_form(x, A_neg)
   expect_true(is_concave(expr_neg))
   expect_false(is_convex(expr_neg))
 

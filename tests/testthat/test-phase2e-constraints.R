@@ -177,10 +177,14 @@ test_that("Equality: copy with new args (CVXPY test)", {
 # NonPos constraint (x <= 0)
 # ═══════════════════════════════════════════════════════════════════
 
+## NonPos() is deprecated and warns once per session; in each test of the class
+## below, "verbose" lifts the limit and the warning is asserted where the
+## constraint is built.
 ## @cvxpy NONE
 test_that("NonPos: construction and naming", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3, name = "x")
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   expect_true(S7_inherits(constr, NonPos))
   expect_equal(expr_name(constr), "x <= 0")
   expect_equal(constr@shape, c(3L, 1L))
@@ -188,48 +192,54 @@ test_that("NonPos: construction and naming", {
 
 ## @cvxpy NONE
 test_that("NonPos: DCP — convex argument", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
   ## x is affine → convex → DCP
-  constr <- NonPos(x)
+  expect_warning(constr <- NonPos(x), class = "CvxpyDeprecationWarning")
   expect_true(is_dcp(constr))
 })
 
 ## @cvxpy NONE
 test_that("NonPos: DCP — concave argument is not DCP", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
   ## -x*x is concave (neg of convex non-constant product)... actually
   ## just check a known non-convex case
-  constr <- NonPos(-x)
+  expect_warning(constr <- NonPos(-x), class = "CvxpyDeprecationWarning")
   ## -x is affine → convex → DCP
   expect_true(is_dcp(constr))
 })
 
 ## @cvxpy NONE
 test_that("NonPos: residual — max(expr, 0)", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   a <- Constant(matrix(c(-1, 2, 0), 3, 1))
-  constr <- NonPos(a)
+  expect_warning(constr <- NonPos(a), class = "CvxpyDeprecationWarning")
   expect_equal(as.numeric(residual(constr)), c(0, 2, 0))
 })
 
 ## @cvxpy NONE
 test_that("NonPos: violation returns L2 norm", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   a <- Constant(matrix(c(0, 3, 4), 3, 1))
-  constr <- NonPos(a)
+  expect_warning(constr <- NonPos(a), class = "CvxpyDeprecationWarning")
   ## max(c(0,3,4), 0) = c(0,3,4), L2 norm = 5
   expect_equal(violation(constr), 5)
 })
 
 ## @cvxpy NONE
 test_that("NonPos: value TRUE when all <= 0", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   a <- Constant(matrix(c(-1, -2, 0), 3, 1))
-  constr <- NonPos(a)
+  expect_warning(constr <- NonPos(a), class = "CvxpyDeprecationWarning")
   expect_true(value(constr))
 })
 
 ## @cvxpy NONE
 test_that("NonPos: value FALSE when some > 0", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   a <- Constant(matrix(c(-1, 1, 0), 3, 1))
-  constr <- NonPos(a)
+  expect_warning(constr <- NonPos(a), class = "CvxpyDeprecationWarning")
   expect_false(value(constr))
 })
 
@@ -524,9 +534,12 @@ test_that("DCP: Zero requires affine", {
 
 ## @cvxpy NONE
 test_that("DCP: NonPos requires convex", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
-  expect_true(is_dcp(NonPos(x)))      ## affine → convex
-  expect_true(is_dcp(NonPos(2 * x)))  ## affine → convex
+  expect_warning(c1 <- NonPos(x), class = "CvxpyDeprecationWarning")
+  expect_warning(c2 <- NonPos(2 * x), class = "CvxpyDeprecationWarning")
+  expect_true(is_dcp(c1))  ## affine → convex
+  expect_true(is_dcp(c2))  ## affine → convex
 })
 
 ## @cvxpy NONE
@@ -629,8 +642,11 @@ test_that("Inequality: rejects complex expressions", {
 
 ## @cvxpy NONE
 test_that("NonPos: rejects complex input", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3, complex = TRUE)
-  expect_error(NonPos(x), "real")
+  ## The deprecation warning comes first, then the rejection.
+  expect_warning(expect_error(NonPos(x), "real"),
+                 class = "CvxpyDeprecationWarning")
 })
 
 ## @cvxpy NONE
@@ -641,20 +657,24 @@ test_that("NonNeg: rejects complex input", {
 
 ## @cvxpy NONE
 test_that("Residual is NULL when variables have no value", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3); y <- Variable(3)
   expect_null(residual(Equality(x, y)))
   expect_null(residual(Inequality(x, y)))
   expect_null(residual(Zero(x)))
-  expect_null(residual(NonPos(x)))
+  expect_warning(np <- NonPos(x), class = "CvxpyDeprecationWarning")
+  expect_null(residual(np))
   expect_null(residual(NonNeg(x)))
 })
 
 ## @cvxpy NONE
 test_that("Value errors when variables have no value", {
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3); y <- Variable(3)
   expect_error(value(Equality(x, y)), "no value")
   expect_error(value(Inequality(x, y)), "no value")
   expect_error(value(Zero(x)), "no value")
-  expect_error(value(NonPos(x)), "no value")
+  expect_warning(np <- NonPos(x), class = "CvxpyDeprecationWarning")
+  expect_error(value(np), "no value")
   expect_error(value(NonNeg(x)), "no value")
 })

@@ -22,4 +22,5 @@ expr_sign(x, ...)
 
 ## Value
 
-Character string: `"POSITIVE"`, `"NEGATIVE"`, `"ZERO"`, or `"UNKNOWN"`.
+Character string: `"NONNEGATIVE"`, `"NONPOSITIVE"`, `"ZERO"`, or
+`"UNKNOWN"`, as in CVXPY.

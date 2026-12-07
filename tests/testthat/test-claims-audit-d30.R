@@ -11,6 +11,10 @@
 ## behavior CVXR already had and cannot be seen failing; each holds the new
 ## mechanism against the reference it replaced (the Kronecker product, the
 ## per-element getters, or a closed form).
+##
+## Since 1.9.3.9116 (ReducedMat port, stage 2) A_tensor and P_tensor are reduced
+## tensors. The references are unchanged: rt_from_tall() / rt_to_tall()
+## (helper-reduced-tensor.R) convert to and from the tall Matrix they stand for.
 
 d30_kron_ref <- function(R, At, n_cols) {
   methods::as((Matrix::Diagonal(n_cols) %x% R) %*% At, "CsparseMatrix")
@@ -26,10 +30,23 @@ d30_random_tensor <- function(m, x_len, p, nnz, seed = 1) {
                        x = rnorm(nnz), dims = c(m * (x_len + 1L), p))
 }
 ## The cone-interleaving matrix format_constraints builds for a constraint list,
-## recovered by formatting an identity A (the numeric A is restruct_mat %*% A).
+## recovered by formatting a ParamConeProg whose data matrix (A | b) is the m x m
+## identity: the formatted (A | b) is then restruct_mat itself. (Through
+## 1.9.3.9123 format_constraints also took a numeric A and returned
+## restruct_mat %*% A; since 9124 it acts on the ParamConeProg only, as
+## conic_solver.py:157-313, ADR D_PORT.18 removed.)
 d30_restruct <- function(cons, m) {
-  methods::as(CVXR:::format_constraints(cons, Matrix::Diagonal(m), numeric(m),
-                                        exp_cone_order = c(0L, 1L, 2L))$A, "CsparseMatrix")
+  xv <- Variable(c(m - 1L, 1L))
+  ident <- Matrix::sparseMatrix(i = seq_len(m) + (seq_len(m) - 1L) * m,
+                                j = rep(1L, m), x = 1, dims = c(m * m, 1L))
+  pcp <- CVXR:::ParamConeProg(
+    c_tensor = Matrix::sparseMatrix(i = integer(0), j = integer(0),
+                                    x = numeric(0), dims = c(m, 1L)),
+    A_tensor = rt_from_tall(ident, m, m), x = xv, parameters = list(),
+    param_id_to_col = list(`-1` = 0L), param_to_size = list(`-1` = 1L),
+    variables = list(xv), var_id_to_col = list(), constraints = cons)
+  ap <- CVXR:::apply_parameters(CVXR:::format_constraints(pcp, c(0L, 1L, 2L)))
+  methods::as(cbind(ap$A, ap$b), "CsparseMatrix")
 }
 
 # -- (A) the signed row permutation ---------------------------------------------
@@ -39,7 +56,11 @@ test_that("A: a Zero-then-NonNeg block (signed identity) keeps the CSC pattern a
   expect_true(is.function(CVXR:::.restructure_A_tensor))      # absent on 9164
   R <- Matrix::bdiag(list(-Matrix::Diagonal(2), Matrix::Diagonal(3)))
   At <- d30_random_tensor(m = 5L, x_len = 2L, p = 3L, nnz = 9L)
-  out <- CVXR:::.restructure_A_tensor(R, At, 3L)
+  red_in <- rt_from_tall(At, 5L, 3L)
+  red_out <- CVXR:::.restructure_A_tensor(R, red_in, 3L)
+  ## a signed identity leaves the reduced tensor's index as it was
+  expect_identical(red_out[c("i", "p", "dim")], red_in[c("i", "p", "dim")])
+  out <- rt_to_tall(red_out)
   ref <- d30_kron_ref(R, At, 3L)
   expect_true(d30_same_csc(out, ref))
   ## the pattern is the input's, only the values changed
@@ -61,7 +82,11 @@ test_that("A: the ExpCone and PowCone3D interleavings equal the Kronecker produc
     ## a real permutation, not the identity
     expect_false(isTRUE(all.equal(as.matrix(R), diag(m), check.attributes = FALSE)))
     At <- d30_random_tensor(m = m, x_len = 6L, p = 4L, nnz = 2L * m)
-    expect_true(d30_same_csc(CVXR:::.restructure_A_tensor(R, At, 7L), d30_kron_ref(R, At, 7L)))
+    out <- CVXR:::.restructure_A_tensor(R, rt_from_tall(At, m, 7L), 7L)
+    expect_true(d30_same_csc(rt_to_tall(out), d30_kron_ref(R, At, 7L)))
+    ## the reduced rows stay in column-major order of the data matrix
+    flat <- out$i + rep.int(seq_len(7L) - 1L, diff(out$p)) * out$dim[1L]
+    expect_false(is.unsorted(flat, strictly = TRUE))
   }
 })
 
@@ -69,12 +94,24 @@ test_that("A: the ExpCone and PowCone3D interleavings equal the Kronecker produc
 test_that("A: a block that is not a signed permutation falls back to the general product", {
   R <- Matrix::Matrix(c(1, 1, 0, 2), 2, 2, sparse = TRUE)   # column 1 has two nonzeros
   At <- d30_random_tensor(m = 2L, x_len = 3L, p = 2L, nnz = 6L, seed = 2)
-  out <- CVXR:::.restructure_A_tensor(R, At, 4L)
-  expect_equal(as.matrix(out), as.matrix(d30_kron_ref(R, At, 4L)))
-  ## and the empty-constraint edge case goes the same way
-  expect_equal(dim(CVXR:::.restructure_A_tensor(Matrix::Matrix(0, 0, 0, sparse = TRUE),
-                                                Matrix::Matrix(0, 0, 2, sparse = TRUE), 4L)),
-               c(0L, 2L))
+  out <- CVXR:::.restructure_A_tensor(R, rt_from_tall(At, 2L, 4L), 4L)
+  expect_equal(as.matrix(rt_to_tall(out)), as.matrix(d30_kron_ref(R, At, 4L)))
+  ## a rectangular one that also drops a row and merges two (3 rows from 4)
+  R2 <- Matrix::sparseMatrix(i = c(1, 1, 3, 2, 3), j = c(1, 2, 2, 4, 4),
+                             x = c(1, -1, 2, 0.5, 3), dims = c(3L, 4L))
+  for (seed in 1:5) {
+    At2 <- d30_random_tensor(m = 4L, x_len = 5L, p = 3L, nnz = 20L, seed = seed)
+    out2 <- CVXR:::.restructure_A_tensor(R2, rt_from_tall(At2, 4L, 6L), 6L)
+    expect_identical(out2$dim, c(3L, 6L))
+    expect_equal(as.matrix(rt_to_tall(out2)), as.matrix(d30_kron_ref(R2, At2, 6L)))
+  }
+  ## and the empty-constraint edge case
+  empty <- CVXR:::.restructure_A_tensor(
+    Matrix::Matrix(0, 0, 0, sparse = TRUE),
+    CVXR:::.reduced_tensor_from_triplets(numeric(0), integer(0), numeric(0),
+                                         0L, 4L, 2L), 4L)
+  expect_identical(empty$dim, c(0L, 4L))
+  expect_identical(dim(empty$red), c(0L, 2L))
 })
 
 ## @cvxpy reductions/solvers/conic_solvers/conic_solver.py::ConicSolver.format_constraints problems/param_prob.py::ParamConeProg.apply_parameters
@@ -98,6 +135,47 @@ test_that("A: an ExpCone DPP problem re-solves through its formatted tensor to t
   expect_equal(v1, psolve(mk(q1)$prob, solver = "CLARABEL"), tolerance = 1e-12)
 })
 
+## Registry row D_PORT.15/runs: format_constraints builds one diagonal block per
+## run of consecutive Zero / NonNeg / PSD / SvecPSD constraints, where upstream
+## appends one operator per constraint (conic_solver.py:192-195, :267-270). The
+## reference is what it replaced: one block per constraint, block-diagonal. A
+## result pin; seen failing on 2026-11-30 with the signs of a run dropped (every
+## block +1), and with a run given the sign of its first constraint.
+## @cvxpy NONE
+test_that("A: runs of identity blocks give the matrix of one block per constraint", {
+  x <- Variable(2L); y <- Variable(2L); z <- Variable(2L); tt <- Variable(1L)
+  X <- Variable(c(2L, 2L))
+  identity_like <- function(cn) inherits(cn, c("CVXR::Zero", "CVXR::NonNeg", "CVXR::PSD"))
+  height <- function(cn) {
+    if (identity_like(cn)) as.integer(CVXR:::constr_size(cn))
+    else sum(vapply(cn@args, CVXR:::expr_size, integer(1L)))
+  }
+  block <- function(cn) {
+    h <- height(cn)
+    if (inherits(cn, "CVXR::Zero")) -diag(h)
+    else if (identity_like(cn)) diag(h)
+    else as.matrix(d30_restruct(list(cn), h))      # the cone's own interleaving
+  }
+  panels <- list(
+    one_run       = list(Zero(x), NonNeg(y), NonNeg(z), Zero(z - 1)),
+    around_a_cone = list(NonNeg(x), ExpCone(x, y, z), Zero(z - 1), NonNeg(y)),
+    cones_at_ends = list(ExpCone(x, y, z), Zero(x), PSD(X), NonNeg(y), SOC(tt, x),
+                         NonNeg(z), PowCone3D(x, y, z, 0.3)),
+    no_identity   = list(SOC(tt, x), ExpCone(x, y, z)),
+    single        = list(Zero(x)))
+  for (nm in names(panels)) {
+    cons <- panels[[nm]]
+    m <- sum(vapply(cons, height, integer(1L)))
+    R <- as.matrix(d30_restruct(cons, m))
+    ref <- as.matrix(Matrix::bdiag(lapply(cons, block)))
+    expect_identical(dim(R), c(m, m), info = nm)
+    expect_equal(unname(R), unname(ref), info = nm)
+  }
+  ## the signs are those of the constraints, in order
+  R <- as.matrix(d30_restruct(panels$one_run, 8L))
+  expect_equal(unname(diag(R)), c(-1, -1, 1, 1, 1, 1, -1, -1))
+})
+
 # -- (B) a parameter-free P is read as its value ----------------------------------
 
 ## @cvxpy utilities/coeff_extractor.py::CoeffExtractor.extract_quadratic_coeffs
@@ -114,7 +192,7 @@ test_that("B: dense, dgCMatrix and dsCMatrix P give the same P tensor, whose con
     prob <- Problem(Minimize(quad_form(x, Ps[[nm]]) + t(q) %*% x), list(x >= -2))
     v1 <- psolve(prob, solver = "CLARABEL")
     pp <- prob@.cache$param_prog
-    tensors[[nm]] <- methods::as(pp@P_tensor, "CsparseMatrix")
+    tensors[[nm]] <- rt_to_tall(pp@P_tensor)
     value(q) <- c(-1, 0, 1)
     objs[[nm]] <- c(v1, psolve(prob, solver = "CLARABEL"))
   }
@@ -138,7 +216,7 @@ test_that("B: a parametric P still goes through the tensor extraction", {
   prob <- Problem(Minimize(quad_form(x, Pp) - sum(x)), list(x <= 1))
   v1 <- psolve(prob, solver = "CLARABEL")
   pp <- prob@.cache$param_prog
-  Pt <- methods::as(pp@P_tensor, "CsparseMatrix")
+  Pt <- rt_to_tall(pp@P_tensor)
   ## columns: the parameter's tensor slices, then the constant slice (a symmetric
   ## parameter is carried by its free elements, so not n * n columns)
   const_col <- pp@param_id_to_col[["-1"]] + 1L

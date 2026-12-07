@@ -1,7 +1,7 @@
 # Create a Positive Semidefinite Constraint
 
 Constrains a square matrix expression to be positive semidefinite (PSD):
-\\X \succeq 0\\. The expression must be square.
+\\(X \succeq 0\\). The expression must be square.
 
 ## Usage
 

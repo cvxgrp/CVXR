@@ -12,6 +12,7 @@ problem_data(
   gp = FALSE,
   enforce_dpp = FALSE,
   ignore_dpp = FALSE,
+  canon_backend = c("AUTO", "CPP", "COO"),
   ...
 )
 ```
@@ -40,6 +41,15 @@ problem_data(
 
   Logical; if `TRUE`, treat a DPP problem as non-DPP (skip the DPP fast
   path).
+
+- canon_backend:
+
+  Canonicalization backend: `"AUTO"` (the default) to let CVXR choose,
+  `"CPP"`, or `"COO"`, as in
+  [`psolve`](https://www.cvxgrp.org/CVXR/reference/psolve.md). The
+  session default that `"AUTO"` falls back to is the option
+  `CVXR.default_canon_backend` (see
+  [`CVXR-options`](https://www.cvxgrp.org/CVXR/reference/CVXR-options.md)).
 
 - ...:
 

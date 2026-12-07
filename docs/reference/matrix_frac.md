@@ -1,6 +1,6 @@
 # Matrix fractional function
 
-Computes \\\mathrm{trace}(X^T P^{-1} X)\\. If P is a constant matrix,
+Computes \\(\mathrm{trace}(X^T P^{-1} X)\\). If P is a constant matrix,
 uses a QuadForm shortcut for efficiency.
 
 ## Usage
@@ -21,4 +21,4 @@ matrix_frac(X, P)
 
 ## Value
 
-An expression representing \\\mathrm{trace}(X^T P^{-1} X)\\
+An expression representing \\(\mathrm{trace}(X^T P^{-1} X)\\)

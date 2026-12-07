@@ -44,10 +44,21 @@
 ## attribute deduplication, full recursive validate().  Hot-path microbench:
 ## 67 us per Variable(10) vs 3.4 us via .fast_new -- 20x speedup.
 ##
-## CRAN safety: this helper uses ONLY exported S7 API (`S7_object` sentinel,
-## the `@parent` / `@name` / `@package` accessors -- all part of the
-## documented `S7_class` slot interface).  No `:::` or `getNamespace()` reach
-## into S7 internals.
+## Object layout (S7 >= 1.0, see DESCRIPTION): the attributes S7's
+## new_object() writes (S7 R/class.R, new_object()), in its order:
+##   class       = the class's dispatch vector ("CVXR::Foo", ..., "S7_object"),
+##                 which S7 caches on the class as attribute `S7_dispatch`;
+##   _S7_version = 1L;
+##   _S7_class   = the class reference: an environment S7 binds as
+##                 `.S7_class_ref` in the class constructor's environment;
+## then one plain attribute per property. Objects hold the reference, not the
+## class closure, so R's `[[<-` cycle check never walks class metadata
+## (walks 12-21x cheaper: notes/s7_1.0_target_2026-11-17.md).
+##
+## CRAN safety: no `:::` and no getNamespace() reach into S7. Two of the reads
+## (the `S7_dispatch` attribute, the `.S7_class_ref` binding) are S7 layout
+## that S7 does not export; test-fast-new.R compares the result with
+## new_object()'s and fails if S7 changes either.
 ##
 ## Trade-off vs new_object(): NO property validation -- relies on the
 ## constructor body to type-correct its inputs.  All CVXR constructors
@@ -55,44 +66,28 @@
 ## audit confirms zero classes in rsrc_tree use S7 property setters or
 ## validators (see notes/lever2_migration_status.md).
 ##
-## Class dispatch vector ("CVXR::Foo", "CVXR::Bar", ..., "S7_object") is
-## computed once per class via a parent-chain walk and cached in a closure-
-## captured environment.  Subsequent constructions reuse the cached vector.
-.fast_new <- local({
-  cache <- new.env(hash = TRUE, parent = emptyenv())
-
-  ## Reproduces S7's `class_dispatch()` output using only public accessors.
-  ## Walks the class's parent chain, terminating at the `S7_object` sentinel.
-  build_dispatch <- function(cls) {
-    out <- character(0L)
-    cur <- cls
-    while (inherits(cur, "S7_class") && !identical(cur, S7::S7_object)) {
-      out <- c(out, paste0(cur@package, "::", cur@name))
-      cur <- cur@parent
-    }
-    c(out, "S7_object")
-  }
-
-  function(.class, .parent, ...) {
-    cn <- .class@name
-    cd <- get0(cn, envir = cache, ifnotfound = NULL)
-    if (is.null(cd)) {
-      cd <- build_dispatch(.class)
-      assign(cn, cd, envir = cache)
-    }
-    obj <- .parent
-    attributes(obj) <- c(list(class = cd, S7_class = .class), list(...))
-    obj
-  }
-})
+## RECORDED DIVERGENCE (ADR D_PERF.3): every CVXR constructor builds through
+## this helper instead of S7's new_object(); registry row D_PERF.3,
+## notes/audit/departures.tsv.
+.fast_new <- function(.class, .parent, ...) {
+  obj <- .parent
+  ## one list: c(list(...3), list(...)) built the properties twice (2 vectors
+  ## more per object; 912 -> 480 B logged at 21 properties)
+  attributes(obj) <- list(class = attr(.class, "S7_dispatch", exact = TRUE),
+                          `_S7_version` = 1L,
+                          `_S7_class` = environment(.class)$.S7_class_ref,
+                          ...)
+  obj
+}
 
 #' Get a cached value from an expression's cache environment
 #' @param x An expression with a `.cache` property
 #' @param key Character key
 #' @returns The cached value, or `.NOT_CACHED` sentinel on miss
 #' @noRd
-## MEASUREMENT VARIANT B (2026-08-14, uncommitted -- see ADR D_PERF.8, status
-## PROPOSED). Two changes, semantics IDENTICAL to what they replace: the same
+## RECORDED DIVERGENCE (ADR D_PERF.8, adopted 2026-08-14): property reads by
+## attr() instead of `@`; registry row D_PERF.8, notes/audit/departures.tsv.
+## Two changes, semantics IDENTICAL to what they replace: the same
 ## environment, the same sentinel, the same by-reference `.cache`.
 ##
 ##   `x@.cache`  -> `attr(x, ".cache", exact = TRUE)`   0.77us -> 0.12us
@@ -153,6 +148,8 @@ cache_clear <- function(x) {
 }
 
 # -- Hot property accessors (ADR D_PERF.8) -----------------------------
+## RECORDED DIVERGENCE (ADR D_PERF.8): registry row D_PERF.8,
+## notes/audit/departures.tsv.
 ## `x@prop` costs ~533ns; `attr(x, "prop", exact = TRUE)` returns the same value
 ## in ~82ns, because the excess is S3 dispatch (`@` is a base primitive generic
 ## whose S7 method sits in baseenv()'s S3 methods table, so every `CVXR::` entry
@@ -246,6 +243,22 @@ cache_clear <- function(x) {
   null_out <- vapply(out, is.null, logical(1))
   if (any(null_out)) out <- out[!null_out]
   out
+}
+
+# -- Maps built once ---------------------------------------------------
+## CVXPY fills a dict one key at a time, at a constant cost per key. On an R
+## list `x[[key]] <- v` copies the list, so a map grown by key costs n^2:
+## 821 ms and 1,029 MB for 16,000 keys, against 1.1 ms for a list built by
+## lapply() and named once (notes/many_cons_2026-11-30.md, section 8.5.2).
+## `.named_once()` is that last step. A list of length zero comes back with no
+## names attribute, which is what growth by key from `list()` gives.
+##
+## The caller must know that `keys` are unique. Growth by key keeps one entry
+## per key, as a dict does; `names<-` keeps every entry.
+## @noRd
+.named_once <- function(x, keys) {
+  if (length(x) > 0L) names(x) <- keys
+  x
 }
 
 ## Solver interfaces attach dot-prefixed carriers to the raw solver result on

@@ -594,7 +594,10 @@ test_that("to_latex: name collision warning", {
   x1 <- Variable(2, name = "x")
   x2 <- Variable(3, name = "x")
   prob <- Problem(Minimize(sum_entries(x1) + sum_entries(x2)), list(x1 >= 0, x2 >= 0))
-  expect_warning(to_latex(prob), "disambiguating")
+  ## One warning per renamed leaf: two variables share the name, so two.
+  warns <- testthat::capture_warnings(to_latex(prob))
+  expect_length(warns, 2L)
+  expect_true(all(grepl("disambiguating", warns)))
 })
 
 

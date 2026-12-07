@@ -102,8 +102,11 @@ test_that("lower_ineq_to_nonneg converts Inequality to NonNeg", {
 
 ## @cvxpy NONE
 test_that("nonpos2nonneg converts NonPos to NonNeg", {
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where the constraint is built.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(2)
-  np <- NonPos(x)
+  expect_warning(np <- NonPos(x), class = "CvxpyDeprecationWarning")
   nn <- nonpos2nonneg(np)
   expect_true(inherits(nn, "CVXR::NonNeg"))
   expect_equal(nn@id, np@id)

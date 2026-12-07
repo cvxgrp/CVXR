@@ -89,7 +89,10 @@ test_that("ConeMatrixStuffing: LP min sum(x) s.t. x >= 1", {
   p_dcp <- reduction_apply(Dcp2Cone(), Problem(Minimize(sum_entries(x)), list(x >= 1)))[[1]]
   cms <- ConeMatrixStuffing()
   result <- reduction_apply(cms, p_dcp)
-  data <- result[[1]]
+  ## The stuffing returns a ParamConeProg (cone_matrix_stuffing.py:462-478);
+  ## its numbers come from apply_parameters(), as a solver interface's do.
+  pcp <- result[[1]]
+  data <- apply_parameters(pcp)
 
   ## ConeMatrixStuffing returns PRE-negation data: A*x + b >= 0 for NonNeg
   ## For NonNeg(x - 1): A = I, b = -1 (A*x + b = x - 1 >= 0)
@@ -98,8 +101,8 @@ test_that("ConeMatrixStuffing: LP min sum(x) s.t. x >= 1", {
   expect_equal(as.numeric(data$b), c(-1, -1, -1))
   A <- as.matrix(data$A)
   expect_equal(A, diag(3))
-  expect_equal(data$dims@nonneg, 3L)
-  expect_equal(data$dims@zero, 0L)
+  expect_equal(pcp@cone_dims@nonneg, 3L)
+  expect_equal(pcp@cone_dims@zero, 0L)
 })
 
 ## @cvxpy NONE
@@ -108,7 +111,10 @@ test_that("ConeMatrixStuffing: LP min 2*x s.t. x>=0, x<=5", {
   p <- Problem(Minimize(2 * x), list(x >= 0, x <= 5))
   p_dcp <- reduction_apply(Dcp2Cone(), p)[[1]]
   result <- reduction_apply(ConeMatrixStuffing(), p_dcp)
-  data <- result[[1]]
+  ## The stuffing returns a ParamConeProg (cone_matrix_stuffing.py:462-478);
+  ## its numbers come from apply_parameters(), as a solver interface's do.
+  pcp <- result[[1]]
+  data <- apply_parameters(pcp)
 
   ## Pre-negation: NonNeg(x) has A=I, b=0; NonNeg(5-x) has A=-I, b=5
   expect_equal(data$c, 2.0)
@@ -116,7 +122,7 @@ test_that("ConeMatrixStuffing: LP min 2*x s.t. x>=0, x<=5", {
   A <- as.matrix(data$A)
   expect_equal(A[1, 1], 1)    # x >= 0: A*x + 0 >= 0
   expect_equal(A[2, 1], -1)   # x <= 5: -x + 5 >= 0
-  expect_equal(data$dims@nonneg, 2L)
+  expect_equal(pcp@cone_dims@nonneg, 2L)
 })
 
 ## @cvxpy NONE
@@ -125,14 +131,17 @@ test_that("ConeMatrixStuffing: LP with equality", {
   p <- Problem(Minimize(sum_entries(xy)), list(xy[1] + xy[2] == 5, xy >= 0))
   p_dcp <- reduction_apply(Dcp2Cone(), p)[[1]]
   result <- reduction_apply(ConeMatrixStuffing(), p_dcp)
-  data <- result[[1]]
+  ## The stuffing returns a ParamConeProg (cone_matrix_stuffing.py:462-478);
+  ## its numbers come from apply_parameters(), as a solver interface's do.
+  pcp <- result[[1]]
+  data <- apply_parameters(pcp)
 
   ## Pre-negation: Zero(xy[1]+xy[2]-5) has A=[1,1], b=-5
   ## NonNeg(xy) has A=I, b=0
   expect_equal(data$c, c(1, 1))
   expect_equal(as.numeric(data$b), c(-5, 0, 0))
-  expect_equal(data$dims@zero, 1L)
-  expect_equal(data$dims@nonneg, 2L)
+  expect_equal(pcp@cone_dims@zero, 1L)
+  expect_equal(pcp@cone_dims@nonneg, 2L)
 })
 
 ## @cvxpy NONE
@@ -142,14 +151,17 @@ test_that("ConeMatrixStuffing: SOC constraint", {
   p <- Problem(Minimize(xv), list(SOC(xv, yz)))
   p_dcp <- reduction_apply(Dcp2Cone(), p)[[1]]
   result <- reduction_apply(ConeMatrixStuffing(), p_dcp)
-  data <- result[[1]]
+  ## The stuffing returns a ParamConeProg (cone_matrix_stuffing.py:462-478);
+  ## its numbers come from apply_parameters(), as a solver interface's do.
+  pcp <- result[[1]]
+  data <- apply_parameters(pcp)
 
   ## CVXPY: c=[1,0,0], A=-I_3, b=[0,0,0], dims={soc:[3]}
   expect_equal(length(data$c), 3L)
   expect_equal(data$c[1], 1)
   expect_equal(sum(abs(data$c[2:3])), 0)
   expect_equal(as.numeric(data$b), c(0, 0, 0))
-  expect_equal(data$dims@soc, 3L)
+  expect_equal(pcp@cone_dims@soc, 3L)
 })
 
 ## @cvxpy NONE
@@ -158,10 +170,13 @@ test_that("ConeMatrixStuffing constant offset", {
   p <- Problem(Minimize(x + 10))
   p_dcp <- reduction_apply(Dcp2Cone(), p)[[1]]
   result <- reduction_apply(ConeMatrixStuffing(), p_dcp)
-  data <- result[[1]]
+  ## The stuffing returns a ParamConeProg (cone_matrix_stuffing.py:462-478);
+  ## its numbers come from apply_parameters(), as a solver interface's do.
+  pcp <- result[[1]]
+  data <- apply_parameters(pcp)
 
   expect_equal(data$c, 1.0)
-  expect_equal(as.numeric(data$offset), 10.0)
+  expect_equal(as.numeric(data$d), 10.0)
 })
 
 ## CVXPY 1.9.3 (#3446) fixed its Python backends, which kept one entry of A per
@@ -186,5 +201,22 @@ test_that("ConeMatrixStuffing keeps every entry of A in a parametric matmul LHS"
   y <- Variable(2)
   prob <- Problem(Minimize(sum((matrix(1, 2, 1) %*% t(q)) %*% y) + sum_squares(y)))
   c_vec <- problem_data(prob, solver = "CLARABEL")$data$c
+  expect_equal(as.numeric(c_vec)[1:2], as.numeric(2 * value(q)))
+
+  ## Upstream parametrizes this test over its Python backends. The COO leg
+  ## (CVXR 1.9.3.9109, ported backend): fresh problems, since the compile
+  ## cache key excludes the backend.
+  p <- Parameter(3)
+  value(p) <- c(1, 2, 3)
+  x <- Variable(3)
+  prob <- Problem(Minimize(t(A %*% p) %*% x + sum_squares(x)))
+  c_vec <- problem_data(prob, solver = "CLARABEL", canon_backend = "COO")$data$c
+  expect_equal(as.numeric(c_vec)[1:3], as.numeric(A %*% value(p)))
+
+  q <- Parameter(2)
+  value(q) <- c(1, 2)
+  y <- Variable(2)
+  prob <- Problem(Minimize(sum((matrix(1, 2, 1) %*% t(q)) %*% y) + sum_squares(y)))
+  c_vec <- problem_data(prob, solver = "CLARABEL", canon_backend = "COO")$data$c
   expect_equal(as.numeric(c_vec)[1:2], as.numeric(2 * value(q)))
 })

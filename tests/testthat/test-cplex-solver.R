@@ -465,3 +465,28 @@ test_that("CPLEX matches HiGHS on MIP values", {
 
   expect_equal(val_cplex, val_highs, tolerance = 1e-4)
 })
+
+## @cvxpy NONE
+test_that("CPLEX gets no quadratic objective when every entry of P is zero", {
+  ## CVXPY SOURCE: cplex_qpif.py:162 -- the quadratic objective is set only
+  ## if P.count_nonzero(). At g = 0 this problem is an LP with a non-unique
+  ## optimum, while P keeps its stored entries, all zero. Handed that zero Q,
+  ## CPLEX solves a QP (barrier) and returns another optimal point than the
+  ## LP (notes/reduced_mat_stage6_2026-11-16.md, section 7.1).
+  skip_if_not_installed("Rcplex")
+  set.seed(7)
+  m <- 30; n <- 20
+  A <- matrix(rnorm(m * n), m, n); b <- runif(m, 1, 2)
+  x <- Variable(n); g <- Parameter(nonneg = TRUE); value(g) <- 0
+  prob <- Problem(Minimize(g * sum_squares(x) + sum(x[1:5])),
+                  list(A %*% x <= b, x >= -1, x <= 1))
+  val <- psolve(prob, solver = "CPLEX")
+  d <- problem_data(prob, solver = "CPLEX")$data
+  expect_true(length(d$P@x) > 0L && all(d$P@x == 0))
+  lp <- Rcplex::Rcplex(cvec = d$q, Amat = methods::as(d$F_ineq, "dgCMatrix"),
+                       bvec = d$g_ineq, lb = rep(-Inf, n), ub = rep(Inf, n),
+                       control = list(trace = 0), objsense = "min",
+                       sense = rep("L", nrow(d$F_ineq)))
+  expect_equal(val, lp$obj, tolerance = 1e-6)
+  expect_equal(as.numeric(value(x)), lp$xopt, tolerance = 1e-6)
+})

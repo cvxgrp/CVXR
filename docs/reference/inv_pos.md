@@ -1,6 +1,6 @@
-# Inverse position: \\x^{-1}\\ (for x \> 0)
+# Inverse position: \\(x^{-1}\\) (for x \> 0)
 
-Inverse position: \\x^{-1}\\ (for x \> 0)
+Inverse position: \\(x^{-1}\\) (for x \> 0)
 
 ## Usage
 

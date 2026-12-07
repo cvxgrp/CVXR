@@ -87,7 +87,11 @@ test_that("quad_form: parameter P solve", {
   value(P) <- matrix(c(2, 0.5, 0.5, 1), 2, 2)
   x <- Variable(2)
   prob <- Problem(Minimize(quad_form(x, P)), list(x >= 1))
-  result <- psolve(prob)
+  ## Auto-selection is scoped to the Imports solvers. A parameter P in the
+  ## objective is DPP for a solver that takes a quadratic objective (OSQP
+  ## here, as in CVXPY); on a machine with MOSEK licensed, MOSEK was chosen,
+  ## the problem was not DPP for it, and the solve warned.
+  result <- with_imports_solvers(psolve(prob))
   expect_equal(result, 4.0, tolerance = 1e-3)
 })
 
@@ -119,7 +123,8 @@ test_that("kron: parameter times variable", {
   expect_equal(expr@shape, c(4L, 4L))
   expect_true(is_affine(expr))
   prob <- Problem(Minimize(sum_entries(expr)), list(x >= 1))
-  result <- psolve(prob)
+  ## kron with a Parameter argument is not DPP, in CVXPY as here.
+  expect_warning(result <- psolve(prob), class = "DPPWarning")
   ## kron(I_2, ones(2,2)) = block diagonal with two [[1,1],[1,1]]
   ## sum = 4 + 4 = 8
   expect_equal(result, 8.0, tolerance = 1e-3)

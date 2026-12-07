@@ -1,6 +1,6 @@
 # Create an Equality Constraint
 
-Constrains two expressions to be equal elementwise: \\lhs = rhs\\.
+Constrains two expressions to be equal elementwise: \\(lhs = rhs\\).
 Typically created via the `==` operator on CVXR expressions.
 
 ## Usage

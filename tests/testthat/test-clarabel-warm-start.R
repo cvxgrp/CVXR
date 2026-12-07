@@ -303,23 +303,32 @@ test_that("Clarabel warm-start re-solves when the pattern of A changes", {
   ## checking it (CVXPY keeps a fixed pattern through ReducedMat and Python
   ## clarabel raises, so it never sees this). With p = (1, 0) -> (0, 1) the
   ## nnz is unchanged and the warm path returned 5 (the first optimum) for 6.
-  x <- Variable(2)
-  p1 <- Parameter()
-  p2 <- Parameter()
-  prob <- Problem(Maximize(x[1] + x[2]),
-                  list(p1 * x[1] + p2 * x[2] <= 1, x >= 0, x <= 5))
+  ##
+  ## Since 1.9.3.9118 a DPP problem keeps one pattern in CVXR too (ReducedMat
+  ## port, second half), so on the DPP path this now goes through the
+  ## in-place update. The guard stays for a parametric problem that is
+  ## recompiled on every solve: the second pass, with `ignore_dpp = TRUE`, is
+  ## where the pattern still changes (measured:
+  ## notes/reduced_mat_stage0/stage6/guards_nondpp.txt).
+  for (ignore_dpp in c(FALSE, TRUE)) {
+    x <- Variable(2)
+    p1 <- Parameter()
+    p2 <- Parameter()
+    prob <- Problem(Maximize(x[1] + x[2]),
+                    list(p1 * x[1] + p2 * x[2] <= 1, x >= 0, x <= 5))
 
-  value(p1) <- 1
-  value(p2) <- 0
-  r1 <- psolve(prob, solver = "CLARABEL", warm_start = TRUE)
-  expect_equal(status(prob), "optimal")
-  expect_equal(r1, 6, tolerance = 1e-6)
-  expect_equal(as.numeric(value(x)), c(1, 5), tolerance = 1e-5)
+    value(p1) <- 1
+    value(p2) <- 0
+    r1 <- psolve(prob, solver = "CLARABEL", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(prob), "optimal")
+    expect_equal(r1, 6, tolerance = 1e-6)
+    expect_equal(as.numeric(value(x)), c(1, 5), tolerance = 1e-5)
 
-  value(p1) <- 0
-  value(p2) <- 1
-  r2 <- psolve(prob, solver = "CLARABEL", warm_start = TRUE)
-  expect_equal(status(prob), "optimal")
-  expect_equal(r2, 6, tolerance = 1e-6)
-  expect_equal(as.numeric(value(x)), c(5, 1), tolerance = 1e-5)
+    value(p1) <- 0
+    value(p2) <- 1
+    r2 <- psolve(prob, solver = "CLARABEL", warm_start = TRUE, ignore_dpp = ignore_dpp)
+    expect_equal(status(prob), "optimal")
+    expect_equal(r2, 6, tolerance = 1e-6)
+    expect_equal(as.numeric(value(x)), c(5, 1), tolerance = 1e-5)
+  }
 })

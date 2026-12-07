@@ -238,9 +238,7 @@ test_that("Matrix multiplication, shape, curvature (CVXPY parity)", {
   expect_equal(exp@shape, c(1L, 1L))
 
   ## Affine times affine is quadratic
-  suppressWarnings({
-    q <- A %*% B
-  })
+  q <- A %*% B
   expect_true(is_quadratic(q))
 
   ## Constant expression matmul: T_const is (3,2), B is (2,2), result is (3,2)
@@ -544,12 +542,12 @@ test_that("Broadcasting in multiply (CVXPY parity)", {
 
   ## Column scaling: (m x n) * (1 x n) => (m x n)
   col_scale <- Variable(c(1L, n))
-  C_expr <- multiply(A, col_scale)
+  C_expr <- A * col_scale
   expect_equal(C_expr@shape, c(m, n))
 
   ## Row scaling: (m x n) * (m x 1) => (m x n)
   row_scale <- Variable(c(m, 1L))
-  R_expr <- multiply(A, row_scale)
+  R_expr <- A * row_scale
   expect_equal(R_expr@shape, c(m, n))
 
   ## Solve: Constant(3,1) * Variable(1,3) => (3,3)
@@ -557,7 +555,7 @@ test_that("Broadcasting in multiply (CVXPY parity)", {
   y_val <- matrix(0:2, 3, 1)
   z <- Variable(c(1L, 3L))
   z_val <- matrix(c(-1, 0, 1), 1, 3)
-  expr <- multiply(Constant(y_val), z)
+  expr <- Constant(y_val) * z
   expect_equal(expr@shape, c(3L, 3L))
   prob <- Problem(Minimize(sum(expr)), list(z == z_val))
   psolve(prob, solver = "CLARABEL")
@@ -810,11 +808,12 @@ test_that("Parameter in objective/constraints (CVXPY parity)", {
   g <- xSquared - y
   obj <- abs(x - 1)
   prob <- Problem(Minimize(obj), list(g == 0))
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  ## Not DPP (x0 * x0): the first solve warns; the re-solve does not.
+  expect_warning(psolve(prob, solver = "SCS"), class = "DPPWarning")
 
   ## Re-solve with x0 = 1
   value(x0) <- 1
-  suppressWarnings(psolve(prob, solver = "SCS"))
+  psolve(prob, solver = "SCS")
   ## With x0=1: xSquared = 1 + 2*(x-1) = 2x - 1
   ## g = 2x - 1 - y = 0 => y = 2x - 1
   ## min |x-1| => x=1, y=1, g=0
@@ -823,9 +822,9 @@ test_that("Parameter in objective/constraints (CVXPY parity)", {
   ## Multiplication with parameter
   prob2 <- Problem(Minimize(x0 * x), list(x == 1))
   value(x0) <- 2
-  suppressWarnings(psolve(prob2, solver = "SCS"))
+  psolve(prob2, solver = "SCS")
   value(x0) <- 1
-  suppressWarnings(psolve(prob2, solver = "SCS"))
+  psolve(prob2, solver = "SCS")
   expect_equal(value(prob2), 1, tolerance = 1e-2)
 })
 
@@ -1156,7 +1155,7 @@ test_that("quad_form with Parameter as P matrix (CVXPY parity)", {
   cost <- quad_form(x, P)
   value(P) <- Q
   prob <- Problem(Minimize(cost), list(x == c(1, 2)))
-  suppressWarnings(result <- psolve(prob, solver = "SCS"))
+  result <- psolve(prob, solver = "SCS")
   ## 1^2 + 2^2 = 5
   expect_equal(result, 5, tolerance = 1e-2)
 })
@@ -1176,10 +1175,8 @@ test_that("Non-symmetric P detection (CVXPY parity)", {
 test_that("Non-PSD P handling (CVXPY parity)", {
   P <- matrix(c(1, 0, 0, -1), 2, 2)
   x <- Variable(2)
-  ## Forming quad_form is okay (with warning about indefinite)
-  suppressWarnings({
-    cost <- quad_form(x, P)
-  })
+  ## Forming quad_form is okay; it raises no warning for an indefinite P
+  cost <- quad_form(x, P)
   prob <- Problem(Minimize(cost), list(x == c(1, 2)))
   ## Should fail DCP: indefinite quad form is not convex
   expect_error(psolve(prob, solver = "SCS"), "DCP")
@@ -1198,9 +1195,7 @@ test_that("assume_PSD flag (CVXPY parity - not implemented)", {
 
   ## Negative definite P => quad_form is concave, not convex
   A_neg <- -diag(3)
-  suppressWarnings({
-    expr_neg <- quad_form(x, A_neg)
-  })
+  expr_neg <- quad_form(x, A_neg)
   expect_true(is_concave(expr_neg))
   expect_false(is_convex(expr_neg))
 })
@@ -1421,18 +1416,27 @@ test_that("NonNeg constraint through conic and QP paths (CVXPY parity)", {
 
 ## @cvxpy test_constraints.py::TestConstraints::test_nonpos
 test_that("NonPos constraint through conic and QP paths (CVXPY parity)", {
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where each constraint is built. The
+  ## solve warns too: canonicalization copies the constraint, which builds it
+  ## again. CVXPY 1.9.4 does the same (measured with every warning recorded).
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable(3)
   c_val <- 0:2
 
   ## Conic path
-  prob <- Problem(Maximize(sum(x)), list(NonPos(x - c_val)))
-  psolve(prob, solver = "CLARABEL")
+  expect_warning(con <- NonPos(x - c_val), class = "CvxpyDeprecationWarning")
+  prob <- Problem(Maximize(sum(x)), list(con))
+  expect_warning(psolve(prob, solver = "CLARABEL"),
+                 class = "CvxpyDeprecationWarning")
   expect_equal(as.numeric(value(x)), c_val, tolerance = 1e-4)
 
   ## QP path
   x2 <- Variable(3)
-  prob2 <- Problem(Maximize(sum(x2)), list(NonPos(x2 - c_val)))
-  psolve(prob2, solver = "OSQP")
+  expect_warning(con2 <- NonPos(x2 - c_val), class = "CvxpyDeprecationWarning")
+  prob2 <- Problem(Maximize(sum(x2)), list(con2))
+  expect_warning(psolve(prob2, solver = "OSQP"),
+                 class = "CvxpyDeprecationWarning")
   expect_equal(as.numeric(value(x2)), c_val, tolerance = 1e-3)
 })
 
@@ -2003,9 +2007,7 @@ test_that("quadratic: power atom curvature properties (CVXPY parity)", {
   expect_true(is_quadratic(x))
 
   ## power(x.T @ y, 0) is constant, affine, quadratic
-  suppressWarnings({
-    s <- power(t(x) %*% y, 0)
-  })
+  s <- power(t(x) %*% y, 0)
   expect_true(is_constant(s))
   expect_true(is_affine(s))
   expect_true(is_quadratic(s))
@@ -2042,9 +2044,7 @@ test_that("quadratic: matrix multiplication curvature (CVXPY parity)", {
   expect_true(is_affine(x))
   expect_true(is_quadratic(x))
 
-  suppressWarnings({
-    s <- t(x) %*% y
-  })
+  s <- t(x) %*% y
   expect_false(is_constant(s))
   expect_false(is_affine(s))
   expect_true(is_quadratic(s))
@@ -2059,16 +2059,12 @@ test_that("quadratic: indefinite quadratic is_quadratic but not DCP (CVXPY parit
   x <- Variable()
   y <- Variable()
   z <- Variable()
-  suppressWarnings({
-    s <- y * z
-  })
+  s <- y * z
   expect_true(is_quadratic(s))
   expect_false(is_dcp(s))
 
   ## (x+y)^2 - y*z - z^2 is quadratic, not DCP
-  suppressWarnings({
-    tt <- (x + y)^2 - s - z * z
-  })
+  tt <- (x + y)^2 - s - z * z
   expect_true(is_quadratic(tt))
   expect_false(is_dcp(tt))
 })
@@ -2096,9 +2092,7 @@ test_that("quadratic: affine product x(3,5) %*% y(5,4) is quadratic (CVXPY parit
   ## CVXPY: x @ y is quadratic but not DCP
   x <- Variable(c(3, 5))
   y <- Variable(c(5, 4))
-  suppressWarnings({
-    s <- x %*% y
-  })
+  s <- x %*% y
   expect_false(is_constant(s))
   expect_false(is_affine(s))
   expect_true(is_quadratic(s))

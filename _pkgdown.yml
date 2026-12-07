@@ -63,6 +63,8 @@ reference:
   - solver_default_param
   - installed_solvers
   - available_solvers
+  - CVXR-options
+  - canon-backend-constants
   - residual
   - violation
   - sample_bounds

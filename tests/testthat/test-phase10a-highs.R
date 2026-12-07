@@ -506,3 +506,39 @@ test_that("HiGHS solution limit maps to user_limit, as kSolutionLimit upstream",
   expect_lte(sum(w * xv), cap + 1e-5)
   expect_equal(sum(v * xv), val, tolerance = 1e-6)
 })
+
+## -- HiGHS's own log under verbose --------------------------------------------
+## Upstream sets log_to_console = verbose (highs_conif.py:312, highs_qpif.py:211)
+## and HiGHS prints its log. highs::hi_solver_run() captures the log and prints
+## it only when its own `verbose` is TRUE, so CVXR passes `verbose` on; until
+## 1.9.4 it did not, and a verbose solve printed no HiGHS log.
+
+## @cvxpy NONE
+test_that("HiGHS prints its log when verbose and nothing otherwise, conic interface", {
+  require_solver("HIGHS")
+  mk <- function() {
+    x <- Variable(2)
+    Problem(Minimize(sum(x)), list(x >= 1))
+  }
+  out <- capture.output(
+    suppressMessages(val <- psolve(mk(), solver = HIGHS_SOLVER, verbose = TRUE)))
+  expect_true(any(grepl("Model status", out, fixed = TRUE)))
+  expect_equal(val, 2, tolerance = 1e-6)
+  out <- capture.output(val <- psolve(mk(), solver = HIGHS_SOLVER))
+  expect_identical(out, character(0))
+})
+
+## @cvxpy NONE
+test_that("HiGHS prints its log when verbose and nothing otherwise, QP interface", {
+  require_solver("HIGHS")
+  mk <- function() {
+    x <- Variable(2)
+    Problem(Minimize(sum_squares(x)), list(x >= 1))
+  }
+  out <- capture.output(
+    suppressMessages(val <- psolve(mk(), solver = HIGHS_SOLVER, verbose = TRUE)))
+  expect_true(any(grepl("Model status", out, fixed = TRUE)))
+  expect_equal(val, 2, tolerance = 1e-6)
+  out <- capture.output(val <- psolve(mk(), solver = HIGHS_SOLVER))
+  expect_identical(out, character(0))
+})

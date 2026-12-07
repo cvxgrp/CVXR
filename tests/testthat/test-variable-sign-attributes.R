@@ -99,7 +99,9 @@ test_that("pos = TRUE is honored inside a DQCP lowering", {
   x <- Variable(pos = TRUE)
   prob <- Problem(Minimize(sqrt(inv_pos(x))), list(x <= 4, x >= 0.1))
   expect_true(is_dqcp(prob))
-  val <- psolve(prob, qcp = TRUE, solver = "CLARABEL")
+  ## Sub-solves near the optimum are inaccurate, and each one warns.
+  suppressWarnings(val <- psolve(prob, qcp = TRUE, solver = "CLARABEL"),
+                   classes = "BisectionWarning")
   expect_equal(as.numeric(val), 0.5, tolerance = 1e-5)
   expect_equal(as.numeric(value(x)), 4, tolerance = 1e-4)
 })

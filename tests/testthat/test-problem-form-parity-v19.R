@@ -370,7 +370,7 @@ test_that("a named solver with both interfaces takes an LP through its conic int
   }
 })
 
-## RECORDED DIVERGENCE (user, 2026-10-14): solver selection honors
+## RECORDED DIVERGENCE (ADR D_19.8; user, 2026-10-14): solver selection honors
 ## use_quad_obj = FALSE, which CVXPY 1.9.3's can_solve ignores (it then picks
 ## a QP solver and fails on the objective's SOC; measured,
 ## notes/upstream_report_cvxpy_use_quad_obj.md). CVXR 1.9.2.9211 solved these.
@@ -433,8 +433,11 @@ test_that("with the commercial opt-out, auto-selection never picks a commercial 
     expect_equal(psolve(miqp), 0.52, tolerance = 1e-6)
     expect_false(solver_stats(miqp)@solver_name %in% CVXR:::.COMMERCIAL_CONIC_SOLVERS)
     ## SCIP has no exponential cone and ECOS_BB is never auto-selected.
-    expect_error(suppressWarnings(psolve(mi_exp)),
-                 "You need a mixed-integer solver", class = "SolverError")
+    ## The warning comes first, then the error (solving_chain.py:84-100).
+    expect_warning(
+      expect_error(psolve(mi_exp),
+                   "You need a mixed-integer solver", class = "SolverError"),
+      "mixed-integer but not an LP")
   })
   ## A named commercial solver is unaffected by the opt-out.
   require_solver("MOSEK")
@@ -444,7 +447,7 @@ test_that("with the commercial opt-out, auto-selection never picks a commercial 
     expect_equal(psolve(p2, solver = "MOSEK"), exp(2), tolerance = 1e-6))
 })
 
-## RECORDED DIVERGENCE (user, 2026-10-14): ECOS_BB is never auto-selected.
+## RECORDED DIVERGENCE (ADR D_19.8; user, 2026-10-14): ECOS_BB is never auto-selected.
 ## CVXPY's fallback can pick it, and on min exp(x), x >= 1.5, x integer it
 ## returns 1 with x = 0 and status "optimal" -- in CVXPY 1.9.3 (ecos 2.0.14)
 ## and in CVXR (ECOSolveR 0.6.1) alike (docsreg_9204/ecosbb_probe.{R,py}).
@@ -456,7 +459,7 @@ test_that("ECOS_BB is never auto-selected, only when named", {
   prob <- Problem(Minimize(sum(x)), list(x >= 1.5))
   problem_form_with_solvers(setdiff(installed_solvers(), c("ECOS", "ECOS_BB")),
                             TRUE, {
-    expect_error(suppressWarnings(psolve(prob)),
+    expect_error(psolve(prob),
                  "You need a mixed-integer solver", class = "SolverError")
     expect_equal(psolve(prob, solver = "ECOS_BB"), 4, tolerance = 1e-6)
     expect_equal(solver_stats(prob)@solver_name, "ECOS_BB")

@@ -252,7 +252,7 @@ test_that("basic GP: backward / derivative through Dgp2Dcp chain rule", {
 ## traversal only walks @args, so without explicit overrides those
 ## Parameters become invisible to parameters(problem), which in turn
 ## leaves their backward gradients empty.
-## CVXPY counterparts: power.py:233-249, huber.py:51-53, gmatmul.py:111-113.
+## CVXPY counterparts: power.py:233-249, huber.py:51-53, gmatmul.py:116-118.
 
 test_that("parameters() finds Parameter exponent in Power", {
   x <- Variable(pos = TRUE)

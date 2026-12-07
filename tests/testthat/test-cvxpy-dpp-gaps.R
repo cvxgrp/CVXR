@@ -26,19 +26,20 @@ test_that("DPP gap: quad_over_lin with parameter in denominator", {
   loss <- quad_over_lin(x, p) + x
   prob <- Problem(Minimize(loss))
 
-  ## Solve with p=1
+  ## Solve with p=1. The problem is not DPP: the first solve warns, and the
+  ## re-solves reuse the cached chain without warning again.
   value(p) <- 1
-  suppressWarnings(psolve(prob, solver = "CLARABEL"))
+  expect_warning(psolve(prob, solver = "CLARABEL"), class = "DPPWarning")
   sol1 <- as.numeric(value(x))
 
   ## Solve with p=1000 — should give very different x
   value(p) <- 1000
-  suppressWarnings(psolve(prob, solver = "CLARABEL"))
+  psolve(prob, solver = "CLARABEL")
   sol2 <- as.numeric(value(x))
 
   ## Solve again with p=1 — should recover sol1
   value(p) <- 1
-  suppressWarnings(psolve(prob, solver = "CLARABEL"))
+  psolve(prob, solver = "CLARABEL")
   sol3 <- as.numeric(value(x))
 
   expect_false(abs(sol1 - sol2) < 1e-3)  # sol1 != sol2
@@ -125,7 +126,7 @@ test_that("DPP gap: log_det with parameter works with ignore_dpp=TRUE", {
   ## (get_problem_data(OSQP, ignore_dpp=True)); match that exactly -- ignore_dpp
   ## forces EvalParams, which bakes log_det(P) to a constant so OSQP (a QP-only
   ## solver) can take the resulting true QP.
-  pd <- suppressWarnings(problem_data(problem, solver = "OSQP", ignore_dpp = TRUE))
+  pd <- problem_data(problem, solver = "OSQP", ignore_dpp = TRUE)
   chain <- pd$chain
   has_eval_params <- any(vapply(chain@reductions, function(r) {
     S7::S7_inherits(r, EvalParams)
@@ -280,7 +281,8 @@ test_that("DPP-DGP gap: non-DPP DGP problem behavior", {
                class = "DPPError")
 
   ## enforce_dpp = FALSE solves through EvalParams (with the DPP warning).
-  suppressWarnings(psolve(dgp, solver = "SCS", gp = TRUE, enforce_dpp = FALSE))
+  expect_warning(psolve(dgp, solver = "SCS", gp = TRUE, enforce_dpp = FALSE),
+                 class = "DPPWarning")
   expect_equal(as.numeric(value(x)), 1.0, tolerance = 1e-2)
 })
 
@@ -829,7 +831,7 @@ test_that("DPP-DGP gap: gmatmul in DGP-DPP", {
   expect_equal(as.numeric(value(x)), sltn, tolerance = 1e-2)
 
   ## gmatmul(A_param, X_param): BOTH A and X carry parameters, so under a
-  ## DPP scope the atom is not log-log affine (gmatmul.py:115-135): after
+  ## DPP scope the atom is not log-log affine (gmatmul.py:120-140): after
   ## Dgp2Dcp it would be A %*% log(X), a product of two parameters.
   ## CVXPY: assertFalse(expr.is_dgp(dpp=True)) and assertTrue(expr.is_dgp(dpp=False))
   x_par <- Parameter(2, pos = TRUE)
@@ -841,15 +843,16 @@ test_that("DPP-DGP gap: gmatmul in DGP-DPP", {
 ## @cvxpy test_dpp.py::TestDgp::test_gmatmul
 test_that("gmatmul with parameters in both A and X solves correctly", {
   skip_if_not_installed("clarabel")
-  ## CVXPY 1.9.3 cannot solve this case: is_dpp is False, so the problem
+  ## CVXPY 1.9.3 could not solve this case: is_dpp is False, so the problem
   ## takes the EvalParams path, where Canonical.copy (canonical.py:110,
-  ## type(self)(*(args + data))) rebuilds the atom as gmatmul(X, A) because
-  ## gmatmul's constructor takes A FIRST. It then errors "requires that X be
-  ## positive" (A nonneg) or silently solves the swapped problem (A pos).
-  ## CVXR names the get_data element so expr_copy binds A correctly.
+  ## type(self)(*(args + data))) rebuilt the atom as gmatmul(X, A) because
+  ## gmatmul's constructor takes A FIRST. It then errored "requires that X be
+  ## positive" (A nonneg) or silently solved the swapped problem (A pos).
+  ## CVXPY 1.9.4 (#3637) gives gmatmul its own copy, which CVXR ports
+  ## (method(expr_copy, Gmatmul)); this was the recorded divergence D_PORT.4.
   ## Reference: min sum(G * x) + sum(1 / x) over x > 0 has optimum
   ## 2 * sum(sqrt(G)) at x = 1 / sqrt(G), with G = exp(A %*% log(P)).
-  ## 13.838989 is also what CVXPY 1.9.3 returns for the constant-A problem.
+  ## CVXPY 1.9.4 returns 13.838989 for this problem (measured 2026-11-28).
   P <- matrix(c(2, 1, 1, 3), 2, 2)
   A <- matrix(c(0.5, 1, 2, 0.5), 2, 2)
   G <- exp(A %*% log(P))
@@ -861,7 +864,9 @@ test_that("gmatmul with parameters in both A and X solves correctly", {
   prob <- Problem(Minimize(sum_entries(gmatmul(Ap, pp) * xp) +
                            sum_entries(inv_pos(xp))))
   expect_false(is_dpp(prob, "dgp"))
-  val <- suppressWarnings(psolve(prob, gp = TRUE, solver = "CLARABEL"))
+  ## Not DPP; CVXPY 1.9.4 gives the same warning.
+  expect_warning(val <- psolve(prob, gp = TRUE, solver = "CLARABEL"),
+                 class = "DPPWarning")
   expect_equal(val, sum(2 * sqrt(G)), tolerance = 1e-4)
   expect_equal(as.numeric(value(xp)), as.numeric(1 / sqrt(G)), tolerance = 1e-3)
 
@@ -870,7 +875,8 @@ test_that("gmatmul with parameters in both A and X solves correctly", {
   A2 <- matrix(c(1, 0.5, 0.5, 1), 2, 2)
   value(pp) <- P2
   value(Ap) <- A2
-  val2 <- suppressWarnings(psolve(prob, gp = TRUE, solver = "CLARABEL"))
+  ## The re-solve reuses the cached chain and does not warn again.
+  val2 <- psolve(prob, gp = TRUE, solver = "CLARABEL")
   expect_equal(val2, sum(2 * sqrt(exp(A2 %*% log(P2)))), tolerance = 1e-4)
 })
 

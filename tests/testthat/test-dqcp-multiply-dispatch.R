@@ -97,7 +97,8 @@ test_that("a ratio DQCP problem still solves after the narrowing", {
   ## maximize a ratio, which bisection inverts through DivExpression/Multiply.
   x <- Variable(nonneg = TRUE)
   prob <- Problem(Maximize(x / (x + 1)), list(x <= 4))
-  val <- psolve(prob, qcp = TRUE)
+  ## Sub-solves warn on some platforms (helper-solvers.R).
+  expect_solver_warnings(val <- psolve(prob, qcp = TRUE))
   expect_equal(status(prob), "optimal")
   expect_equal(val, 4 / 5, tolerance = 1e-4)
 })

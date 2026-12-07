@@ -12,8 +12,8 @@ expr_sign(x, ...)
 \item{...}{Not used.}
 }
 \value{
-Character string: \code{"POSITIVE"}, \code{"NEGATIVE"},
-\code{"ZERO"}, or \code{"UNKNOWN"}.
+Character string: \code{"NONNEGATIVE"}, \code{"NONPOSITIVE"},
+\code{"ZERO"}, or \code{"UNKNOWN"}, as in CVXPY.
 }
 \description{
 Returns the sign of an expression under DCP analysis. Use this instead

@@ -94,8 +94,11 @@ test_that("is_dqcp on Expression: quasiconvex or quasiconcave", {
 
 ## @cvxpy NONE
 test_that("NonPos constraint is_dqcp when arg quasiconvex", {
+  ## NonPos() is deprecated and warns once per session; "verbose" lifts the
+  ## limit, and the warning is asserted where the constraint is built.
+  rlang::local_options(rlib_warning_verbosity = "verbose")
   x <- Variable()
-  con <- NonPos(square(x) - 1)
+  expect_warning(con <- NonPos(square(x) - 1), class = "CvxpyDeprecationWarning")
   expect_true(is_dqcp(con))
   expect_true(is_dcp(con))  # also DCP
 })

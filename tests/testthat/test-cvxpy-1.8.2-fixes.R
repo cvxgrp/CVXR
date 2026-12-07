@@ -30,7 +30,11 @@ test_that("quad_form_canon: indefinite P with assume_PSD raises error", {
   x <- Variable(2)
   expr <- quad_form(x, P, assume_PSD = TRUE)
   prob <- Problem(Minimize(expr), list(x == c(1, 2)))
-  expect_error(psolve(prob, use_quad_obj = FALSE), "indefinite")
+  ## The canonicalizer warns of the nonconvex expression, then raises, in
+  ## CVXPY as here (measured on 1.9.4).
+  expect_warning(
+    expect_error(psolve(prob, use_quad_obj = FALSE), "indefinite"),
+    "Forming a nonconvex expression")
 })
 
 ## @cvxpy test_quad_form.py::TestNonOptimal::test_quad_form_monotonicity_in_x

@@ -242,8 +242,8 @@ test_that("CVXPY parity: rank one NMF", {
   xy <- reshape_expr(xy, c(3L, 3L))
 
   R <- max_elemwise(
-    multiply(X, power(xy, -1)),
-    multiply(power(X, -1), xy)
+    X * power(xy, -1),
+    power(X, -1) * xy
   )
   objective <- sum(R)
   constraints <- list(
@@ -476,7 +476,7 @@ test_that("CVXPY parity: sum_squares vector in DGP", {
   w <- Variable(2, pos = TRUE)
   h <- Variable(2, pos = TRUE)
   prob <- Problem(Minimize(sum_squares(h)),
-                  list(multiply(w, h) >= 10, sum(w) <= 10))
+                  list(w * h >= 10, sum(w) <= 10))
   val <- psolve(prob, gp = TRUE, solver = "SCS")
   expect_equal(val, 8.0, tolerance = 0.1)
   expect_equal(as.numeric(value(h)), c(2, 2), tolerance = 0.1)
@@ -557,6 +557,56 @@ test_that("CVXPY parity: gmatmul solve", {
   ## Solution: x = exp(solve(A, log(b)))
   expected_x <- exp(solve(A, log(b)))
   expect_equal(as.numeric(value(x)), as.numeric(expected_x), tolerance = 1e-2)
+})
+
+## ── test_gmatmul_copy, test_gmatmul_parameter_ignore_dpp,
+##    test_gmatmul_non_dpp_parameters (CVXPY 1.9.4, #3637) ────────
+## CVXPY's assertItemsAlmostEqual rounds each difference to 5 places
+## (tests/base_test.py:25), an absolute tolerance of 0.5e-5.
+
+## @cvxpy test_dgp2dcp.py::TestDgp2Dcp::test_gmatmul_copy
+test_that("CVXPY parity: a copy of gmatmul keeps A as the first constructor argument", {
+  x <- Variable(2, pos = TRUE)
+  y <- Variable(2, pos = TRUE)
+  A <- matrix(c(-5, 1, 2, -3), 2, 2)  ## col-major: [[-5,2],[1,-3]]
+  expr <- gmatmul(A, x)
+  copied <- expr_copy(expr, list(y))
+  ## assertIs: the same object, by its id
+  expect_identical(copied@args[[1L]]@id, y@id)
+  expect_identical(copied@A@id, expr@A@id)
+  value(y) <- c(3, 2)
+  expect_lt(max(abs(as.numeric(value(copied)) - c(3^-5 * 2^2, 3 / 8))), 0.5e-5)
+  expect_identical(expr_copy(expr)@args[[1L]]@id, x@id)
+})
+
+## @cvxpy test_dgp2dcp.py::TestDgp2Dcp::test_gmatmul_parameter_ignore_dpp
+test_that("CVXPY parity: gmatmul with a parameter A under ignore_dpp", {
+  x <- Variable(2, pos = TRUE)
+  A_par <- Parameter(c(2, 2))
+  value(A_par) <- matrix(c(-5, 1, 2, -3), 2, 2)  ## col-major: [[-5,2],[1,-3]]
+  b <- c(3, 2)
+  prob <- Problem(Minimize(1.0), list(gmatmul(A_par, x) == b))
+  psolve(prob, solver = "CLARABEL", gp = TRUE, ignore_dpp = TRUE)
+  sltn <- exp(solve(value(A_par), log(b)))
+  expect_lt(max(abs(as.numeric(value(x)) - as.numeric(sltn))), 0.5e-5)
+  value(A_par) <- matrix(c(1, 3, 2, 1), 2, 2)    ## col-major: [[1,2],[3,1]]
+  psolve(prob, solver = "CLARABEL", gp = TRUE, ignore_dpp = TRUE)
+  sltn <- exp(solve(value(A_par), log(b)))
+  expect_lt(max(abs(as.numeric(value(x)) - as.numeric(sltn))), 0.5e-5)
+})
+
+## @cvxpy test_dgp2dcp.py::TestDgp2Dcp::test_gmatmul_non_dpp_parameters
+test_that("CVXPY parity: gmatmul with parameters in both A and X is not DPP and solves", {
+  x <- Variable(c(2, 1), pos = TRUE)
+  A <- Parameter(c(2, 2), pos = TRUE)
+  value(A) <- matrix(c(1, 0.5, 2, 1), 2, 2)      ## col-major: [[1,2],[0.5,1]]
+  P <- Parameter(c(2, 1), pos = TRUE)
+  value(P) <- matrix(c(1, 2), 2, 1)
+  prob <- Problem(Minimize(prod(x)), list(x >= gmatmul(A, P)))
+  expect_false(is_dpp(prob, "dgp"))
+  ## Not DPP; CVXPY 1.9.4 gives the same warning.
+  expect_warning(psolve(prob, solver = "CLARABEL", gp = TRUE), class = "DPPWarning")
+  expect_lt(max(abs(as.numeric(value(x)) - c(4, 2))), 0.5e-5)
 })
 
 ## ── test_xexp ───────────────────────────────────────────────────
@@ -1153,7 +1203,7 @@ test_that("CVXPY parity: gmatmul errors and curvature", {
 })
 
 ## gmatmul.py:77-80: an A that mentions a parameter must BE a Parameter, not
-## an expression of one. The DPP rule (gmatmul.py:128-133) assumes A is
+## an expression of one. The DPP rule (gmatmul.py:133-138) assumes A is
 ## parameter-affine by construction; without this check gmatmul(p * q, x)
 ## was called DPP and solved to a wrong answer (90.016 for 13; repro 15).
 ## Not covered by an upstream test; the message is CVXPY's.

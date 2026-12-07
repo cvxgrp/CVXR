@@ -840,8 +840,10 @@ test_that("CPLEX: lp_2", {
 test_that("CPLEX: lp_3 (unbounded)", {
   skip_if_not_installed("Rcplex")
   h <- sth_lp_3()
-  psolve(h$prob, solver = "CPLEX")
-  ## CPLEX may return "infeasible_or_unbounded" for unbounded LPs
+  ## CPLEX returns "infeasible_or_unbounded" for this unbounded LP, and the
+  ## solve warns that the solver cannot tell which.
+  expect_warning(psolve(h$prob, solver = "CPLEX"),
+                 "either infeasible or unbounded")
   expect_true(status(h$prob) %in% c("unbounded", "infeasible_or_unbounded"))
 })
 
@@ -1399,8 +1401,12 @@ test_that("GUROBI: time_limit_no_solution", {
                   list(sum_entries(x) <= n / 2))
   ## Set TimeLimit to nearly zero
   ## Use expect_no_error: with a near-zero time limit, Gurobi may return
-  ## any status (optimal if fast enough, or solver_error/infeasible)
-  expect_no_error(psolve(prob, solver = "GUROBI", TimeLimit = 1e-6))
+  ## any status (optimal if fast enough, or solver_error/infeasible). Measured:
+  ## the limit is hit with no solution, the status is infeasible_inaccurate,
+  ## and the solve warns.
+  expect_warning(
+    expect_no_error(psolve(prob, solver = "GUROBI", TimeLimit = 1e-6)),
+    "Solution may be inaccurate")
 })
 
 # ══════════════════════════════════════════════════════════════════

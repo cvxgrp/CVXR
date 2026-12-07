@@ -110,7 +110,7 @@
   caller’s copy.
 - SCS now runs with SCS’s own acceleration defaults, as in CVXPY (CVXR
   had set `acceleration_interval = 10`; SCS’s default is 5). CVXR now
-  requires scs 3.3.1 or later.
+  requires scs 3.3.2 or later.
 - `max_denom` in
   [`geo_mean()`](https://www.cvxgrp.org/CVXR/reference/geo_mean.md),
   [`power()`](https://www.cvxgrp.org/CVXR/reference/cvxr_power.md) and

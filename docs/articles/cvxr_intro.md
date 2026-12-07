@@ -226,9 +226,9 @@ and `news(package = "CVXR")` for the full details.
 `#> [17] scip_1.10.1-1     knitr_1.52        htmlwidgets_1.6.4 backports_1.5.1  `\
 `#> [21] Rcplex_0.3-8      checkmate_2.3.4   gurobi_13.0-3     desc_1.4.3       `\
 `#> [25] osqp_1.0.0        bslib_0.12.0      rlang_1.3.0       cachem_1.1.0     `\
-`#> [29] xfun_0.62         fs_2.1.0          sass_0.4.10       S7_1.0.0         `\
+`#> [29] xfun_0.62         fs_2.1.0          sass_0.4.10       S7_1.0.1         `\
 `#> [33] otel_0.3.0        cli_3.6.6         pkgdown_2.2.1     Rglpk_0.6-5.1    `\
 `#> [37] digest_0.6.39     grid_4.6.2        xpress_9.8.2      gmp_0.7-5.1      `\
-`#> [41] lifecycle_1.0.5   ECOSolveR_0.6.2   scs_3.3.2         evaluate_1.0.5   `\
+`#> [41] lifecycle_1.0.5   ECOSolveR_0.7.1   scs_3.3.2         evaluate_1.0.5   `\
 `#> [45] codetools_0.2-20  ragg_1.5.2        Rmosek_11.2.0     rmarkdown_2.32   `\
 `#> [49] tools_4.6.2       htmltools_0.5.9`

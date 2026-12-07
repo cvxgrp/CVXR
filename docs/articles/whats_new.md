@@ -24,7 +24,7 @@ for worked examples, visit the [CVXR website](https://cvxr.rbind.io).
 [`psolve()`](https://www.cvxgrp.org/CVXR/reference/psolve.md) takes 47%
 less time than in 1.9.3 on CVXR’s 19 benchmark problems (geometric
 mean), and a problem with parameters needs far less memory. It requires
-S7 1.0.0 or later and scs 3.3.1 or later.
+S7 1.0.0 or later and scs 3.3.2 or later.
 
 ### Fixes from CVXPY 1.9.4
 

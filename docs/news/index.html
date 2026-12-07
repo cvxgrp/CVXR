@@ -70,7 +70,7 @@
 <li>
 <code>problem_data()$data</code> now always holds <code>param_prob</code>, the compiled <code>ParamConeProg</code>, as in CVXPY. Conic solvers that do not handle integer variables no longer receive <code>bool_idx</code> and <code>int_idx</code>, as in CVXPY.</li>
 <li>A label set on a constraint after the constraint is in a problem now shows in the problem too, as in CVXPY. It used to change only the caller’s copy.</li>
-<li>SCS now runs with SCS’s own acceleration defaults, as in CVXPY (CVXR had set <code>acceleration_interval = 10</code>; SCS’s default is 5). CVXR now requires scs 3.3.1 or later.</li>
+<li>SCS now runs with SCS’s own acceleration defaults, as in CVXPY (CVXR had set <code>acceleration_interval = 10</code>; SCS’s default is 5). CVXR now requires scs 3.3.2 or later.</li>
 <li>
 <code>max_denom</code> in <code><a href="../reference/geo_mean.html">geo_mean()</a></code>, <code><a href="../reference/cvxr_power.html">power()</a></code> and <code><a href="../reference/p_norm.html">p_norm()</a></code> can now exceed 2^30, as in CVXPY. Larger values used to fail with an error.</li>
 <li>
